@@ -1,3 +1,11 @@
+# The site's only address is www.metanoiaadvisors.com. The bare domain and Cloudflare's own pages.dev addresses
+# serve the same files; they are kept out of search results (each page's canonical tag also names www).
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://metanoiaadvisors.com/*
+  X-Robots-Tag: noindex
 /*
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff

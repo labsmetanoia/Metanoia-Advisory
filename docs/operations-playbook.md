@@ -33,6 +33,19 @@ The AI first read of a pasted storyline was removed. It ran only as a Netlify fu
 - **Booking link:** put a scheduling page in `calendarUrl` (for example a free Cal.com page offering the 45-minute working session). Every "Book a working session" button and the contact page use it; while it is empty they fall back to the contact form and email.
 - **Campaign links:** add `?utm_source=linkedin&utm_campaign=…` to links you share; the values are stored for the session and attached to any form the visitor submits.
 
+## 4a. Search engines (Google and Bing)
+
+The site was not in Google's or Bing's index in late November 2026. The site's own causes were fixed on 29 November 2026 (the root page was `noindex`; every page named it as its default-language version; the bare domain and the pages.dev address served duplicate copies). What remains is done in the dashboards, once:
+
+1. **Google Search Console** (search.google.com/search-console). Add a **Domain** property for `metanoiaadvisors.com`. Google offers to add the DNS record in Cloudflare automatically; accept. Then **Sitemaps** → submit `https://www.metanoiaadvisors.com/sitemap.xml`. Then **URL inspection** for `https://www.metanoiaadvisors.com/`, `/id/` and `/en/` → **Request indexing**. (If you prefer a meta tag, put its code in `site.config.json` → `searchConsole.google`.)
+2. **Bing Webmaster Tools** (bing.com/webmasters). Sign in and choose **Import from Google Search Console**: it brings the site and the sitemap across, verified. Then **URL Submission** for the same three addresses. Bing also powers DuckDuckGo, Yahoo and the search in Microsoft Edge and Windows. (Or use the meta tag: `searchConsole.bing`.)
+3. **Crawler Hints** (Cloudflare → the domain → Caching → Configuration → Crawler Hints: on). Free. Cloudflare tells Bing and other IndexNow engines when a page changes, so updates are picked up within days instead of weeks.
+4. **One address.** Cloudflare → the account → Bulk Redirects: a redirect list with `metanoiaadvisors.com/` → `https://www.metanoiaadvisors.com/`, status 301, with **Preserve path suffix**, **Include subdomains** off, **Subpath matching** on; then a Bulk Redirect rule that uses the list. (The bare domain already tells search engines not to index it, so this is tidiness, not urgency.)
+5. **Profiles that point to the site.** A search engine trusts a new site more when other places name it: a **LinkedIn company page** (the address `linkedin.com/company/metanoia-advisory` belongs to another organisation, so choose another, such as `metanoia-advisory-id`), then put its address in `site.config.json` → `linkedin` so the site names it as the firm's profile; a **Google Business Profile** for the Jakarta office (it can show the firm's name, site and contact beside the results); and the firm's own profiles and email signatures linking to `www.metanoiaadvisors.com`.
+6. **Content.** Publish the drafts in `/admin/` (three notes, four guides). Pages that are published, linked and useful are what rank for service searches; the firm's name ranks first once the steps above are done.
+
+Expect the firm's name to appear within days to a few weeks after steps 1 and 2. Check progress in Search Console → Pages (indexed count) and Bing Webmaster Tools → Search performance. "Metanoia" is a common name (a financial planner, several consultancies), so searchers who type "Metanoia Advisory Jakarta" or the domain will find the site first; the bare name "Metanoia Advisors" follows as links and profiles accumulate.
+
 ## 5. Changing content
 
 All copy lives in JSON under `content/`: pages in `content/pages/*.json`, services in `content/services/*.json`, shared labels in `src/_data/ui.json`. Each text has `en` and `id` keys; fields ending in `M` are the shorter phone versions and are optional. The FAQ sets live in `content/pages/faq.json`; the service finder's questions and tags in `content/pages/finder.json`.

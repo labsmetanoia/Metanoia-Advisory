@@ -142,12 +142,4 @@ pageKey: home
 <section class="section fade-up"><div class="wrap"><div class="cluster">{% if site.calendarUrl %}<a class="btn btn--primary" href="{{ site.calendarUrl }}" data-event="outbound_calendar" rel="noopener">{{ ui | t(lang, "cta.talk") }}</a>{% endif %}{% if site.email %}<a class="btn btn--secondary" href="mailto:{{ site.email }}">{{ ui | t(lang, "cta.email") }}</a>{% endif %}</div></div></section>
 {% endif %}
 
-<script type="application/ld+json">{{ {
-  "@context": "https://schema.org", "@type": "ProfessionalService", "name": site.name,
-  "url": site.baseUrl + ('home' | pageUrl(lang)), "description": pageDescription,
-  "areaServed": "ID", "address": { "@type": "PostalAddress", "addressLocality": "Jakarta", "addressCountry": "ID" },
-  "sameAs": [site.linkedin] if site.linkedin else [],
-  "slogan": "Turning complex ideas into compelling business outcomes.",
-  "knowsAbout": ["Strategic storytelling", "Corporate communications", "Investor relations", "Strategic advisory", "Financial modelling", "Feasibility studies", "Indonesia market entry"],
-  "knowsLanguage": ["id", "en"]
-} | json | safe }}</script>
+{% set orgDescription = pageDescription %}{% include "components/org-ld.njk" %}

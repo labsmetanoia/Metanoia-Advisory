@@ -988,3 +988,15 @@ A new insight type, `guide` ("Guide" / "Panduan"), listed in its own section on 
 | `guide-one-page-executive-summary.json` | Ringkasan eksekutif satu halaman |
 
 All four are `draft: true`: built in preview only, not on the public site until the founder unticks Draft in `/admin/`.
+
+## 61. Search visibility (29 November 2026)
+
+The site was in neither Google's nor Bing's index. Causes found and fixed in the site:
+
+| Cause | Fix |
+| --- | --- |
+| The root page (`/`), the domain's own address, was `noindex` and only a language chooser (its inline redirect was also blocked by the site's own CSP) | `src/pages/index.njk` is now an indexable page in both languages: the firm's name, what it does, Jakarta, links into each language's practices and contact, canonical to itself, Organization and WebSite structured data. Returning visitors who chose a language before go to it (`/assets/js/root-lang.js`); first-time visitors and crawlers stay |
+| Every page's `hreflang="x-default"` pointed to that noindex root | x-default is now the page's English version; for the home pages it is the root (`base.njk`, `sitemap.njk`). The root is in the sitemap |
+| The bare domain and `*.pages.dev` served indexable duplicates | `_headers`: `X-Robots-Tag: noindex` on `https://metanoiaadvisors.com/*` and the pages.dev hosts (each page's canonical already named www). A 301 from the bare domain is a dashboard step |
+| Structured data had no stable identity, no logo and only one name | `components/org-ld.njk`: one `@id` for the organisation on the root and home pages, `alternateName` "Metanoia Advisors" (`site.config.json` → `alternateNames`), logo, image, LinkedIn when set |
+| No search engine had been told about the site | `site.config.json` → `searchConsole.google` / `.bing` print verification meta tags; `docs/operations-playbook.md` §4a lists the dashboard steps (Search Console, Bing Webmaster Tools, Crawler Hints, the apex redirect, profiles) |

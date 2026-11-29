@@ -1,0 +1,4 @@
+{# Search engine verification and the firm's identity as structured data. The organisation has one @id, so the root
+   page, the home pages and anything else that mentions it describe the same entity. #}
+{% if site.searchConsole.google %}<meta name="google-site-verification" content="{{ site.searchConsole.google }}">{% endif %}
+{% if site.searchConsole.bing %}<meta name="msvalidate.01" content="{{ site.searchConsole.bing }}">{% endif %}

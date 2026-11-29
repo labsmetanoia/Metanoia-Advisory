@@ -2162,3 +2162,12 @@ body.menu-open { overflow: hidden; }
   .portal__name { grid-column: 1 / -1; font-weight: 600; margin-bottom: 4px; }
   .portal__date { grid-column: 1; } .portal__size { grid-column: 1; } .portal__dl { grid-column: 2; grid-row: 2 / 4; align-self: center; }
 }
+
+/* The root page (src/pages/index.njk): both languages side by side, then each language's own site */
+.root-choose { padding-top: 72px; padding-bottom: 72px; }
+.root-choose h1 { margin: 40px 0 32px; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; }
+.root-choose__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px; }
+.root-choose h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); margin: 0 0 12px; }
+.root-choose__cols p { max-width: 52ch; }
+.root-choose__links { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }
+.root-choose__foot { margin-top: 56px; }

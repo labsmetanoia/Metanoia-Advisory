@@ -47,6 +47,12 @@
     "deckAudit": { "price": { "en": "", "id": "" } },
     "deckAuditQuarterly": { "price": { "en": "", "id": "" } }
   },
+  "searchConsole": {
+    "_comment": "Verification codes for Google Search Console and Bing Webmaster Tools, printed as meta tags on every page. google: the content value of the google-site-verification tag (or verify the domain by DNS in Cloudflare and leave this empty). bing: the content value of the msvalidate.01 tag (or import the site from Google Search Console and leave this empty). Not secret: the codes are public on the page by design.",
+    "google": "",
+    "bing": ""
+  },
+  "alternateNames": ["Metanoia Advisors"],
   "portal": {
     "_comment": "The client portal (/en/client-portal/, /id/portal-klien/). Leave enabled false until the R2 bucket bound as PORTAL, the Cloudflare Access application and the settings ACCESS_TEAM_DOMAIN and ACCESS_AUD exist: see docs/operations-playbook.md. enabled only adds the footer link and the privacy paragraph; the page itself is built either way and says it is not open while the function is not set up. PORTAL=1 in the build environment also switches it on.",
     "enabled": false

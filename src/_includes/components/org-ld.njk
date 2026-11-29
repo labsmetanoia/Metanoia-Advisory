@@ -1,0 +1,12 @@
+{# Organisation and website, as one JSON-LD graph. orgDescription and orgLang are set by the including page. #}
+{% if site.baseUrl %}<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [
+  { "@type": "ProfessionalService", "@id": site.baseUrl + "/#organization", "name": site.name, "alternateName": site.alternateNames,
+    "url": site.baseUrl + "/", "logo": site.baseUrl + "/apple-touch-icon.png", "image": site.baseUrl + "/assets/img/og/og-home.png",
+    "description": orgDescription, "email": site.email or undefined, "areaServed": "ID",
+    "address": { "@type": "PostalAddress", "addressLocality": "Jakarta", "addressCountry": "ID" },
+    "sameAs": [site.linkedin] if site.linkedin else [],
+    "slogan": "Turning complex ideas into compelling business outcomes.",
+    "knowsAbout": ["Strategic storytelling", "Corporate communications", "Investor relations", "Strategic advisory", "Financial modelling", "Feasibility studies", "Indonesia market entry"],
+    "knowsLanguage": ["id", "en"] },
+  { "@type": "WebSite", "@id": site.baseUrl + "/#website", "name": site.name, "alternateName": site.alternateNames, "url": site.baseUrl + "/", "inLanguage": ["id-ID", "en"], "publisher": { "@id": site.baseUrl + "/#organization" } }
+] } | json | safe }}</script>{% endif %}

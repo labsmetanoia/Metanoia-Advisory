@@ -2,21 +2,53 @@
 permalink: /index.html
 layout: false
 ---
+{# The domain's own address. It is indexable and carries the firm's name, what it does and where, in both languages,
+   so that a search for the firm's name has a page to show; it is the x-default of the home pages. #}
+{% set h = pages.home %}
 <!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ site.name }}</title>
-<meta name="robots" content="noindex">
-{% if site.baseUrl %}<link rel="alternate" hreflang="id-ID" href="{{ site.baseUrl }}/id/"><link rel="alternate" hreflang="en" href="{{ site.baseUrl }}/en/"><link rel="alternate" hreflang="x-default" href="{{ site.baseUrl }}/">{% endif %}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/main.css">
-<script>(function(){try{var p=localStorage.getItem("lang");if(!p){var n=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();p=/(^|,)(id|in)(-|,|$)/.test(n)?"id":"en";}location.replace("/"+p+"/");}catch(e){location.replace("/id/");}})();</script>
+<title>{{ site.name }} | Strategic Storytelling &amp; Corporate Communications, Jakarta</title>
+<meta name="description" content="{{ site.name }}, Jakarta: strategic storytelling and corporate communications, Indonesia market entry, and strategy and investment advisory. Bahasa Indonesia and English.">
+{% if site.baseUrl %}<link rel="canonical" href="{{ site.baseUrl }}/">
+<link rel="alternate" hreflang="id-ID" href="{{ site.baseUrl }}/id/"><link rel="alternate" hreflang="en" href="{{ site.baseUrl }}/en/"><link rel="alternate" hreflang="x-default" href="{{ site.baseUrl }}/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{{ site.name }}"><meta property="og:title" content="{{ site.name }}"><meta property="og:url" content="{{ site.baseUrl }}/">
+<meta property="og:description" content="{{ h.metaDescription.en }}"><meta property="og:image" content="{{ site.baseUrl }}/assets/img/og/og-home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{% endif %}
+{% include "components/seo-head.njk" %}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/main.css?v={{ assetVersion }}">
+<script src="/assets/js/root-lang.js?v={{ assetVersion }}"></script>
+{% set orgDescription = h.metaDescription.en %}{% include "components/org-ld.njk" %}
 </head>
 <body>
-<main class="wrap" style="padding-top:96px">
+<main class="wrap root-choose">
   <p class="wordmark" style="font-size:28px"><span class="wordmark__name">Metanoia</span><span class="wordmark__bar" aria-hidden="true"></span><span class="wordmark__sub">Advisory</span></p>
-  <h1 style="margin-top:48px">Pilih bahasa Anda <span class="muted" style="font-weight:400">/ Choose your language</span></h1>
-  <p class="cluster" style="margin-top:24px"><a class="btn btn--primary" href="/id/" lang="id">Bahasa Indonesia</a><a class="btn btn--secondary" href="/en/" lang="en">English</a></p>
+  <h1>{{ site.name }}</h1>
+  <div class="root-choose__cols">
+    <section lang="id" aria-labelledby="root-id">
+      <h2 id="root-id">{{ h.seoTitle.id }}</h2>
+      <p>{{ h.metaDescription.id }} Berbasis di Jakarta.</p>
+      <p><a class="btn btn--primary" href="/id/">Lanjutkan dalam Bahasa Indonesia</a></p>
+      <ul class="root-choose__links">
+        <li><a href="{{ 'presentation' | pageUrl('id') }}">{{ site.practiceNames.presentation.id }}</a></li>
+        <li><a href="{{ 'marketEntry' | pageUrl('id') }}">{{ site.practiceNames.marketEntry.id }}</a></li>
+        <li><a href="{{ 'advisory' | pageUrl('id') }}">{{ site.practiceNames.advisory.id }}</a></li>
+        <li><a href="{{ 'contact' | pageUrl('id') }}">Kontak</a></li>
+      </ul>
+    </section>
+    <section lang="en" aria-labelledby="root-en">
+      <h2 id="root-en">{{ h.seoTitle.en }}</h2>
+      <p>{{ h.metaDescription.en }} Based in Jakarta.</p>
+      <p><a class="btn btn--secondary" href="/en/">Continue in English</a></p>
+      <ul class="root-choose__links">
+        <li><a href="{{ 'presentation' | pageUrl('en') }}">{{ site.practiceNames.presentation.en }}</a></li>
+        <li><a href="{{ 'marketEntry' | pageUrl('en') }}">{{ site.practiceNames.marketEntry.en }}</a></li>
+        <li><a href="{{ 'advisory' | pageUrl('en') }}">{{ site.practiceNames.advisory.en }}</a></li>
+        <li><a href="{{ 'contact' | pageUrl('en') }}">Contact</a></li>
+      </ul>
+    </section>
+  </div>
+  {% if site.email %}<p class="root-choose__foot meta"><a href="mailto:{{ site.email }}">{{ site.email }}</a> · Jakarta, Indonesia</p>{% endif %}
 </main>
 </body></html>
