@@ -1,0 +1,10 @@
+/* Prospect note: the form on the left, the note on the right. */
+.pn .switch { max-width: 52vw; overflow-x: auto; scrollbar-width: none; }
+.pn__deck { display: grid; gap: 6px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; background: #fff; font-size: 12.5px; }
+.pn__deck.is-on { border-style: solid; }
+.pn__obs { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 6px; }
+.pn__obs:first-child { border-top: 0; padding-top: 0; }
+.pn__obs .check b { font-weight: 600; }
+.pn__obs.is-off .field { display: none; }
+.pn__code { color: var(--muted); font-size: 11.5px; margin-left: auto; }
+.pn__confirm { padding: 10px 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }

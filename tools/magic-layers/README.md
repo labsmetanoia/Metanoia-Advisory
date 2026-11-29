@@ -226,6 +226,19 @@ The header turns red until a backup has been saved since the last change: browse
 
 If the website's rules change (`src/assets/disclosure-calendar/calendar.js`), copy the file to `app/js/pipeline/calendar.js`; the website's tests fail until the two match.
 
+## Prospect note
+
+The **Prospect note** tab writes a private one-page note to a listed company about its own public deck: the story its titles tell, up to three observations, the timing of its next reporting moment, and how the firm could help. It is the first message to a company in the Pipeline, and it shows what the firm sees before anyone has paid for it.
+
+1. Pick the company from your **Pipeline** (its contact, role and next reporting window fill in), or type it.
+2. **Open deck**: the company's public deck as published, PowerPoint or PDF. It is read and audited on this computer and not kept.
+3. The tab offers observations from the Auditor's **structural** checks only: titles that name a topic, no summary up front, pages past 150 words, data pages without a source, no page on what comes next, pages in the other language, repeated or overlong titles. The **number checks are never used**: telling a listed company, unprompted, that its published figures do not add up is not a claim to make on an automatic reading. The first three are ticked; untick, reorder by ticking, and edit the wording of each.
+4. Fill in which deck it is, where it was published, and your name. The timing paragraph uses the usual reporting deadlines, not the company's own dates; confirm the date or untick it.
+5. Tick **I have opened the deck and checked each observation**: nothing can be saved until you do, and editing an observation clears the tick.
+6. **Note** saves a page to print to PDF; **Word** saves an editable file; **Email text** copies the note to paste into an email. Each is logged against the company in the Pipeline.
+
+The note says it was prepared from the public document without access to the company, that it is not an audit, and that it does not assess the company's financial information or disclosures.
+
 ## Carousel
 
 The **Carousel** tab turns a note into pages for a LinkedIn document post (the "carousel" readers swipe through): 1080 × 1350 portrait pages in the house typefaces, a cover, one page per point and a closing page with where to read more.

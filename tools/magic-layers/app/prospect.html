@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospect note — Metanoia Advisory</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/proposals.css">
+<link rel="stylesheet" href="/css/prospect.css">
+<script src="/vendor/jszip/jszip.min.js" defer></script>
+<script type="module" src="/js/prospect/ui.js"></script>
+</head>
+<body class="proposals pn">
+<header class="top">
+  <div class="brand" title="Metanoia Advisory"><span class="lockup"><span>Metanoia</span><i></i><b>Advisory</b></span><nav class="switch" aria-label="Tools"><a href="/">Magic Layers</a><a href="/auditor.html">Deck Auditor</a><a href="/charts.html">Chart Builder</a><a href="/proposals.html">Proposals</a><a href="/benchmark.html">Benchmark</a><a href="/pipeline.html">Pipeline</a><a href="/prospect.html" class="is-on" aria-current="page">Prospect note</a><a href="/carousel.html">Carousel</a></nav></div>
+  <div class="doc"><span id="doc-meta" class="doc__meta"></span></div>
+  <div class="actions">
+    <button class="btn" id="btn-open" title="Open the company's public deck: PowerPoint or PDF">Open deck</button>
+    <button class="btn" id="btn-text" title="Copy the note as plain text, to paste into an email">Email text</button>
+    <button class="btn" id="btn-docx" title="The note as a Word file, to edit before sending">Word</button>
+    <button class="btn btn--primary" id="btn-html" title="The note as a page: open it and print to PDF">Note</button>
+  </div>
+</header>
+<main class="pk">
+  <form class="pk__form" id="form" autocomplete="off" novalidate></form>
+  <section class="pk__view">
+    <ul class="pk__problems" id="problems" aria-live="polite"></ul>
+    <div class="pk__paper"><iframe id="preview" title="Preview of the note" sandbox="allow-same-origin"></iframe></div>
+  </section>
+</main>
+<input type="file" id="file" accept=".pptx,.pdf" hidden>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>
