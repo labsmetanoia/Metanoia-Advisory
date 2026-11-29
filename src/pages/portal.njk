@@ -1,0 +1,27 @@
+---
+pagination: { data: langPages, size: 1, alias: p, addAllPagesToCollections: true }
+pageKey: portal
+showCta: false
+---
+{% set a = pages.portal %}
+<section class="dc-hero" aria-labelledby="portal-title">
+  <div class="wrap dc-hero__inner">
+    <span class="rule-gold rule-gold--short" aria-hidden="true"></span>
+    <h1 id="portal-title" class="gold-em">{{ a.hero.title | L(lang) | mdInline | safe }}</h1>
+    <p class="lede">{{ a.hero.lede | L(lang) }}</p>
+  </div>
+</section>
+<div class="section dc">
+  <div class="wrap portal">
+    <div class="portal__bar" id="pt-bar" hidden>
+      <p class="portal__who" id="pt-who"></p>
+      <div class="field portal__client" id="pt-client-field" hidden><label for="pt-client">{{ a.strings.client | L(lang) }}</label><select id="pt-client"></select></div>
+      <a class="portal__out" href="/cdn-cgi/access/logout">{{ a.strings.signOut | L(lang) }}</a>
+    </div>
+    <p class="portal__status" id="pt-status" role="status">{{ a.strings.loading | L(lang) }}</p>
+    <div id="pt-files"></div>
+    <p class="portal__note meta" id="pt-note" hidden>{{ a.note | L(lang) }}{% if site.email %} <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}</p>
+  </div>
+</div>
+<script type="application/json" id="pt-strings">{{ a.strings | jsonFor(lang) | safe }}</script>
+<script type="module" src="/assets/portal/portal.js?v={{ assetVersion }}"></script>

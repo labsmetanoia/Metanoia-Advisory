@@ -10,6 +10,7 @@ for (const f of files) {
   for (const m of html.matchAll(/\s(?:href|src)="([^"#?]+)(?:[#?][^"]*)?"/g)) {
     const url = m[1];
     if (/^(https?:|mailto:|tel:|data:|\/\/)/.test(url)) continue;
+    if (url.startsWith("/cdn-cgi/")) continue; // served by Cloudflare itself (Access sign-out), not by the site
     let target = url.startsWith("/") ? join(root, url) : resolve(dirname(f), url);
     checked++;
     if (existsSync(target) && statSync(target).isDirectory()) target = join(target, "index.html");

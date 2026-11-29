@@ -64,7 +64,7 @@ export default {
         default: return L(pages[data.pageKey].metaDescription, lang);
       }
     }),
-    noindex: guard((data) => data.pageKey === "notfound" || data.pageKey === "thanks" || data.pageKey === "accept" || (toolMode(data) !== null && toolMode(data) !== "live") || Boolean(data.p?.item?.draft || data.p?.person?.draft)),
+    noindex: guard((data) => data.pageKey === "notfound" || data.pageKey === "thanks" || data.pageKey === "accept" || data.pageKey === "portal" || (toolMode(data) !== null && toolMode(data) !== "live") || Boolean(data.p?.item?.draft || data.p?.person?.draft)),
     ogType: guard((data) => (["article"].includes(data.pageKey) ? "article" : "website")),
     ogImage: guard((data) => {
       const map = { home: "home", hub: "hub", service: "service", deckAudit: "service", deckCheck: "service", headlineCheck: "service", disclosureCalendar: "service", article: "insight", person: "person" };

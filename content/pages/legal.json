@@ -20,6 +20,10 @@
     "uploads": {
       "en": "**Decks you attach to a form:** stored privately with Cloudflare R2 under a reference only we can look up, opened only by the people working on your request, never put into consumer AI tools, and deleted automatically {days} days after upload. Tell us if you want a file deleted sooner.",
       "id": "**Dek yang Anda lampirkan pada formulir:** disimpan secara privat di Cloudflare R2 dengan nomor rujukan yang hanya dapat kami cari, hanya dibuka oleh orang yang menangani permintaan Anda, tidak pernah dimasukkan ke alat AI konsumen, dan dihapus otomatis {days} hari setelah diunggah. Beri tahu kami jika Anda ingin berkas dihapus lebih cepat."
+    },
+    "portal": {
+      "en": "**The client portal:** files we prepare for a client are stored privately with Cloudflare R2 and shown only to the addresses that client has given us. Sign-in is by Cloudflare Access, which emails a one-time code; Cloudflare records each sign-in, and we record each download with the signed-in address. Files stay for the length of the engagement and are deleted on request or when the engagement ends, unless we have agreed otherwise in writing.",
+      "id": "**Portal klien:** berkas yang kami siapkan untuk klien disimpan secara privat di Cloudflare R2 dan hanya ditampilkan kepada alamat email yang diberikan klien tersebut kepada kami. Masuk dilakukan melalui Cloudflare Access, yang mengirimkan kode sekali pakai melalui email; Cloudflare mencatat setiap proses masuk, dan kami mencatat setiap unduhan bersama alamat yang masuk. Berkas disimpan selama masa penugasan dan dihapus atas permintaan atau ketika penugasan berakhir, kecuali disepakati lain secara tertulis."
     }
   },
   "terms": {

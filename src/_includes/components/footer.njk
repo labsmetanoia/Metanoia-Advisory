@@ -41,6 +41,7 @@
           <li><a href="{{ 'conflicts' | legalUrl(lang) }}">{{ ui | t(lang, "footer.conflicts") }}</a></li>
           <li><a href="{{ 'privacy' | legalUrl(lang) }}">{{ ui | t(lang, "footer.privacy") }}</a></li>
           <li><a href="{{ 'terms' | legalUrl(lang) }}">{{ ui | t(lang, "footer.terms") }}</a></li>
+          {% if site.portal.enabled %}<li><a href="{{ 'portal' | pageUrl(lang) }}">{{ ui | t(lang, "footer.portal") }}</a></li>{% endif %}
           <li><a href="#" data-consent-open>{{ ui | t(lang, "consent.settings") }}</a></li>
         </ul>
       </div>

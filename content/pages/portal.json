@@ -1,0 +1,121 @@
+{
+  "_comment": "The client portal: a private page per client behind Cloudflare Access. Not indexed and not in the sitemap; linked from the footer only when portal.enabled is true in site.config.json. Client names and files are never in this repository: see functions/api/portal/[[path]].js and docs/operations-playbook.md.",
+  "seoTitle": {
+    "en": "Client portal",
+    "id": "Portal klien"
+  },
+  "metaDescription": {
+    "en": "Signed-in access to your templates, chart library, guides and reports from Metanoia Advisory.",
+    "id": "Akses masuk ke templat, pustaka grafik, panduan dan laporan Anda dari Metanoia Advisory."
+  },
+  "name": {
+    "en": "Client portal",
+    "id": "Portal klien"
+  },
+  "hero": {
+    "title": {
+      "en": "Client *portal*",
+      "id": "Portal *klien*"
+    },
+    "lede": {
+      "en": "Your templates, chart library, guides and reports from us, in one place. Files are kept privately and only the addresses you have given us can sign in.",
+      "id": "Templat, pustaka grafik, panduan dan laporan Anda dari kami, di satu tempat. Berkas disimpan secara privat dan hanya alamat email yang Anda berikan kepada kami yang dapat masuk."
+    }
+  },
+  "strings": {
+    "loading": {
+      "en": "Loading your files…",
+      "id": "Memuat berkas Anda…"
+    },
+    "closed": {
+      "en": "The client portal is not open yet. Until it is, we send your files by email.",
+      "id": "Portal klien belum dibuka. Sampai saat itu, kami mengirim berkas Anda melalui email."
+    },
+    "signIn": {
+      "en": "Your sign-in has ended. Sign in again to see your files.",
+      "id": "Sesi masuk Anda telah berakhir. Masuk kembali untuk melihat berkas Anda."
+    },
+    "signInBtn": {
+      "en": "Sign in again",
+      "id": "Masuk kembali"
+    },
+    "noClient": {
+      "en": "You are signed in as {email}, but this address is not linked to a client folder. Write to us from the address we work with, or ask us to add this one.",
+      "id": "Anda masuk sebagai {email}, tetapi alamat ini belum terhubung ke folder klien. Kirimi kami email dari alamat yang biasa kami hubungi, atau minta kami menambahkan alamat ini."
+    },
+    "error": {
+      "en": "Your files could not be loaded. Try again in a moment; if it keeps happening, write to us.",
+      "id": "Berkas Anda tidak dapat dimuat. Coba lagi sebentar lagi; jika terus terjadi, kirimi kami email."
+    },
+    "signedIn": {
+      "en": "Signed in as {email}",
+      "id": "Masuk sebagai {email}"
+    },
+    "signOut": {
+      "en": "Sign out",
+      "id": "Keluar"
+    },
+    "client": {
+      "en": "Client",
+      "id": "Klien"
+    },
+    "empty": {
+      "en": "No files yet. We will let you know when the first ones are here.",
+      "id": "Belum ada berkas. Kami akan memberi tahu Anda saat berkas pertama tersedia."
+    },
+    "count": {
+      "en": "{n} files",
+      "id": "{n} berkas"
+    },
+    "count1": {
+      "en": "1 file",
+      "id": "1 berkas"
+    },
+    "file": {
+      "en": "File",
+      "id": "Berkas"
+    },
+    "updated": {
+      "en": "Updated",
+      "id": "Diperbarui"
+    },
+    "size": {
+      "en": "Size",
+      "id": "Ukuran"
+    },
+    "download": {
+      "en": "Download",
+      "id": "Unduh"
+    },
+    "sections": {
+      "template": {
+        "en": "Your template",
+        "id": "Templat Anda"
+      },
+      "charts": {
+        "en": "Chart library",
+        "id": "Pustaka grafik"
+      },
+      "guide": {
+        "en": "Guides",
+        "id": "Panduan"
+      },
+      "reports": {
+        "en": "Reports",
+        "id": "Laporan"
+      },
+      "other": {
+        "en": "Other files",
+        "id": "Berkas lain"
+      }
+    },
+    "locale": {
+      "en": "en-GB",
+      "id": "id-ID"
+    }
+  },
+  "note": {
+    "en": "Downloads are recorded with the signed-in address. Ask us to add or remove a colleague's access at any time.",
+    "id": "Setiap unduhan dicatat bersama alamat yang masuk. Minta kami menambahkan atau mencabut akses rekan Anda kapan saja."
+  }
+}

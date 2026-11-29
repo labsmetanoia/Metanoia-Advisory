@@ -62,6 +62,22 @@ The site builds unchanged on Cloudflare Pages. A build there is detected automat
 
 What differs from Netlify: the deck-review form takes a link instead of a file (Web3Forms' free plan has no uploads); all four forms arrive in one inbox, with the form's name in the subject; without JavaScript a visitor lands on Web3Forms' own confirmation page; the optional AI functions in `netlify/functions` do not run (they are switched off). To skip builds for pushes that only touch `tools/` or `docs/`, set Build watch paths in the Pages project's build settings. Without a key the forms are replaced by the email link and the build prints a warning.
 
+### Client portal (built, switched off)
+
+A private page per client (`/en/client-portal/`, `/id/portal-klien/`) listing their template, chart library, guides and reports for download. The repository is public, so nothing about clients is in it: the files and the list of who sees what live in a private R2 bucket. Sign-in is Cloudflare Access (an emailed one-time code; free for up to 50 users). The function `functions/api/portal/[[path]].js` checks each request's Access token itself, so the `pages.dev` address cannot be used to get round the sign-in. Until the steps below are done the page says the portal is not open yet, and nothing links to it.
+
+1. **Bucket.** Cloudflare → R2 → Create bucket, for example `metanoia-portal`. No public access and no lifecycle rule (unlike the uploads bucket, files stay until you delete them).
+2. **Binding.** Workers & Pages → the project → Settings → Bindings → Add → R2 bucket: variable name `PORTAL`, bucket `metanoia-portal`, for Production.
+3. **Sign-in.** Cloudflare → Zero Trust (choose a team name; the Free plan covers 50 users, though Cloudflare may ask for a card). Access → Applications → Add an application → Self-hosted. Name it "Client portal", session 24 hours, and add three destinations on `www.metanoiaadvisors.com`: path `en/client-portal`, path `id/portal-klien`, path `api/portal`. Policy: Allow, Include → Emails: each client contact and the firm's own addresses (or "Emails ending in" a client's domain). Login method: One-time PIN. After saving, copy the application's **Audience (AUD) tag**.
+4. **Settings.** Workers & Pages → the project → Settings → Variables and secrets (Production): `ACCESS_TEAM_DOMAIN` = `<team>.cloudflareaccess.com`, `ACCESS_AUD` = the tag, `PORTAL_ADMINS` = the firm's addresses, comma-separated (they see every client). Store them as secrets so the addresses are not shown in the dashboard.
+5. **Who sees what.** In the bucket, upload `_portal/clients.json`:
+   `{"clients":[{"key":"contoh","name":"PT Contoh Tbk","emails":["cfo@contoh.co.id","ir@contoh.co.id"],"domains":[]}]}`
+   `key` is lower-case letters, digits and hyphens. `domains` lets everyone at that domain in, provided the Access policy also allows them.
+6. **Files.** Upload into `clients/<key>/template/`, `charts/`, `guide/` or `reports/` (any other folder shows under its own name; files directly in `clients/<key>/` show as "Other files"). The R2 dashboard takes files up to 300 MB.
+7. **Deploy and switch on.** Bindings and settings apply from the next deployment (Deployments → Retry deployment, or any push). Sign in at `/en/client-portal/` with a firm address and check the list. Then set `portal.enabled` to `true` in `site.config.json`: that adds "Client portal" to the footer and the portal paragraph to the privacy policy (also change the policy's `updated` date in `content/pages/legal.json`).
+
+Two lists must agree: the Access policy decides who can sign in; `clients.json` decides which folder they see. Someone allowed by Access but missing from `clients.json` sees a message and no files. To remove a person, take them out of both. Downloads are written to the function's log with the signed-in address (Workers & Pages → the project → Functions → real-time logs, or Workers Logs if enabled).
+
 ## 8. Quarterly checklist
 
 - Regenerate and commit the credentials PDFs if services or process changed.

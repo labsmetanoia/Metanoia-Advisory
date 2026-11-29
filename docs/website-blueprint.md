@@ -952,3 +952,14 @@ The path from the Benchmark tool to the flagship article, built before the study
 | Article | `benchmark` field on an insight (CMS: "Benchmark figures (flagship only)"); `src/_includes/components/benchmark-figures.njk` after the article body: four headline tiles, each pillar's measures as bars sorted by share, the distribution, the median deck, and a method note. With fewer than 20 decks the note says how many points one deck moves a percentage. Bars in #A07C00 (3:1 on white) |
 | Checks | `src/_data/insights.js` refuses a `benchmark` that names no file. `scripts/check-benchmark.mjs` (in `npm test`): the tool's export is accepted; extra keys, text in counts, markup, unknown measures, impossible counts and other formats are refused; a fresh export from the tool's own test decks passes and carries no file name |
 | Still to match | The draft flagship (`flagship-investor-communication`) describes thirty decks, three raters and a 20-point rubric. The Benchmark tool counts automatic findings. Its method section must be rewritten to match how the study is actually done before it is published |
+
+## 57. Client portal, built and switched off (29 November 2026)
+
+A private page per template or retainer client with their template, chart library, guides and reports. It waits on the R2 decision and a first client; the steps to switch it on are in `docs/operations-playbook.md` ("Client portal").
+
+| Area | What changed |
+| --- | --- |
+| Function | `functions/api/portal/[[path]].js`: `GET /api/portal/me`, `/files?client=`, `/file?client=&path=`. Verifies the Cloudflare Access token (RS256 against the team's keys, audience, issuer, expiry), so requests that bypass Access (the pages.dev address, a forged header) get nothing. Who sees which client comes from `_portal/clients.json` in the bucket, never from the repository. Keys are refetched only when a token names a new one, at most every 30 seconds. Downloads are attachments, never cached, and logged with the address. Answers 503 until `PORTAL`, `ACCESS_TEAM_DOMAIN` and `ACCESS_AUD` exist |
+| Page | `src/pages/portal.njk`, `content/pages/portal.json`, `src/assets/portal/portal.js`. Routes `/en/client-portal/`, `/id/portal-klien/`; noindex, not in the sitemap. States: not open yet, signed in with files by section, firm view with a client selector, signed in without a client folder, sign-in ended |
+| Switch | `portal.enabled` in `site.config.json` (or `PORTAL=1`): adds the footer link and the privacy paragraph (`privacy.portal` in `content/pages/legal.json`) |
+| Tests | `scripts/check-portal.mjs` (in `npm test`): real tokens signed in the test; expired, other audience, other issuer, wrong key, unsigned, tampered and garbage tokens refused; a client sees only its folder; no climbing out of it; the registry is never served; listings across pages; firm addresses see all; key rotation; made-up tokens do not cause repeated key fetches |
