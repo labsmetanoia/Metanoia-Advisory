@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel — Metanoia Advisory</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/proposals.css">
+<link rel="stylesheet" href="/css/carousel.css">
+<script src="/vendor/jszip/jszip.min.js" defer></script>
+<script type="module" src="/js/carousel/ui.js"></script>
+</head>
+<body class="proposals car">
+<header class="top">
+  <div class="brand" title="Metanoia Advisory"><span class="lockup"><span>Metanoia</span><i></i><b>Advisory</b></span><nav class="switch" aria-label="Tools"><a href="/">Magic Layers</a><a href="/auditor.html">Deck Auditor</a><a href="/charts.html">Chart Builder</a><a href="/proposals.html">Proposals</a><a href="/benchmark.html">Benchmark</a><a href="/pipeline.html">Pipeline</a><a href="/carousel.html" class="is-on" aria-current="page">Carousel</a></nav></div>
+  <div class="doc"><span class="doc__name">Carousel</span><span id="doc-meta" class="doc__meta"></span></div>
+  <div class="actions">
+    <button class="btn" id="btn-import" title="Draft pages from a website note (its .json file) or from pasted text">Import note</button>
+    <button class="btn" id="btn-png" title="Each page as a picture, in a ZIP file">Pictures (ZIP)</button>
+    <button class="btn btn--primary" id="btn-pdf" title="One PDF to upload to LinkedIn as a document post">PDF</button>
+  </div>
+</header>
+<main class="pk">
+  <form class="pk__form" id="form" autocomplete="off" novalidate></form>
+  <section class="pk__view">
+    <ul class="pk__problems" id="problems" aria-live="polite"></ul>
+    <div class="car__grid" id="grid"></div>
+  </section>
+</main>
+<dialog class="pk__settings" id="paste"><form method="dialog" class="pk__briefform" id="paste-form">
+  <h2>Import a note</h2>
+  <p class="pk__hint">Choose a note's file from the website repository (<code>content/insights/*.json</code>), or paste its text in Markdown: <code>#</code> for the title, <code>##</code> for each section. Each section becomes a page; edit them after.</p>
+  <p><button class="btn" type="button" id="btn-json">Choose a note file (.json)</button></p>
+  <label class="field"><span>Or paste the text</span><textarea id="paste-text" rows="10" placeholder="# Title&#10;&#10;## First section&#10;&#10;Its text…"></textarea></label>
+  <footer><button class="btn" value="cancel">Cancel</button><button class="btn btn--primary" id="paste-ok" value="ok">Draft the pages</button></footer>
+</form></dialog>
+<input type="file" id="file" accept=".json" hidden>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

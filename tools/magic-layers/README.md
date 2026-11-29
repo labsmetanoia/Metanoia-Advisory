@@ -226,6 +226,16 @@ The header turns red until a backup has been saved since the last change: browse
 
 If the website's rules change (`src/assets/disclosure-calendar/calendar.js`), copy the file to `app/js/pipeline/calendar.js`; the website's tests fail until the two match.
 
+## Carousel
+
+The **Carousel** tab turns a note into pages for a LinkedIn document post (the "carousel" readers swipe through): 1080 × 1350 portrait pages in the house typefaces, a cover, one page per point and a closing page with where to read more.
+
+1. **Import note**: choose the note's file from the website repository (`content/insights/<name>.json`), or paste its text in Markdown (`#` for the title, `##` for each section). Each section becomes a page: its heading as the headline and its first sentences as the text (a table becomes its first rows, a list its first items). The closing page links to the note and to the free headline check.
+2. Edit each page on the left. The checks on the right apply the Deck Auditor's title rule: a headline that names a topic ("Three rules of thumb") is flagged, because on a carousel, as in a deck, the headlines alone should tell the story. Text past 45 words, more than ten pages, or text that does not fit the page are flagged too; text that does not fit stops the export.
+3. **PDF** saves the carousel; on LinkedIn, start a post, choose **Add a document**, upload it and give it a title. **Pictures (ZIP)** saves each page as a PNG for other channels.
+
+Switch to **Bahasa Indonesia** to draft the Indonesian version from the same note; each language keeps its own edits. Pages are kept in this browser.
+
 ## Brand kit
 
 `app/brand.json` holds the house typefaces and colour swatches shown in the editor. Edit it to add colours or to change the heading and body typefaces.

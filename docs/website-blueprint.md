@@ -963,3 +963,11 @@ A private page per template or retainer client with their template, chart librar
 | Page | `src/pages/portal.njk`, `content/pages/portal.json`, `src/assets/portal/portal.js`. Routes `/en/client-portal/`, `/id/portal-klien/`; noindex, not in the sitemap. States: not open yet, signed in with files by section, firm view with a client selector, signed in without a client folder, sign-in ended |
 | Switch | `portal.enabled` in `site.config.json` (or `PORTAL=1`): adds the footer link and the privacy paragraph (`privacy.portal` in `content/pages/legal.json`) |
 | Tests | `scripts/check-portal.mjs` (in `npm test`): real tokens signed in the test; expired, other audience, other issuer, wrong key, unsigned, tampered and garbage tokens refused; a client sees only its folder; no climbing out of it; the registry is never served; listings across pages; firm addresses see all; key rotation; made-up tokens do not cause repeated key fetches |
+
+## 58. Contact promise, pipeline and carousels (29 November 2026)
+
+| Area | What changed |
+| --- | --- |
+| Contact page | The booking card promised a confirmation "within five minutes, with our credentials attached". Without a booking link its button opens an email and nothing sends such a confirmation, so it now says the time is confirmed by email, in the visitor's language (`content/pages/contact.json`, `book.text`, `book.textM`, the fourth point) |
+| Pipeline (local tools 1.12.0) | `tools/magic-layers/app/pipeline.html`, `app/js/pipeline/`: listed companies to approach, stage, next action, log, and each company's reporting windows from the disclosure calendar's rules with a date to approach by. Local only; CSV import and export, backup and restore, calendar of next actions. `app/js/pipeline/calendar.js` is a copy of `src/assets/disclosure-calendar/calendar.js`; `scripts/check-calendar.mjs` fails if they differ |
+| Carousel (local tools 1.12.0) | `tools/magic-layers/app/carousel.html`, `app/js/carousel/`: a note (its JSON file or Markdown) drafted into 4:5 pages in the house typefaces, headlines checked with the Deck Auditor's title rule, exported as a PDF for a LinkedIn document post or as PNG pictures. The PDF writer embeds one JPEG per page |
