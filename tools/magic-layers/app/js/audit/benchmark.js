@@ -125,3 +125,15 @@ ${sec("design")}
 <section><h2>${t.method}</h2><p class="lead">${t.method1(agg)}</p><p class="lead">${t.method2}</p><p class="lead">${t.method3}</p></section>
 <footer>${t.footer}${meta.period ? ` · ${esc(meta.period)}` : ""}</footer></body></html>`;
 }
+
+/* ---------- figures for the website: the same aggregates, as data the site's flagship article renders ---------- */
+// Only counts and shares: no file names, codes or text from the decks. Labels travel in both languages so the website
+// shows them in either. The study's own write-up (how the decks were chosen, the reading) is written on the website.
+export function websiteFigures(agg, meta = {}) {
+  return { format: "metanoia-benchmark", version: 1, title: (meta.title || "").trim(), period: (meta.period || "").trim(), generated: new Date().toISOString().slice(0, 10),
+    decks: agg.n, pptx: agg.pptx, pdf: agg.pdf, failed: agg.failed, languages: agg.langs,
+    medians: { slides: agg.medianSlides, wordsPerSlide: agg.medianWords, actionShare: agg.medianAction, findings: agg.medianFindings },
+    withFix: agg.withFix, mostlyAction: agg.mostlyAction,
+    measures: agg.measures.map((m) => ({ key: m.key, pillar: m.pillar, label: m.label, decks: m.decks, of: m.of, share: m.share, only: m.pptx ? "pptx" : m.long ? "long" : null })),
+    buckets: agg.buckets.map((b) => ({ lo: b.lo, hi: b.hi, decks: b.decks })) };
+}

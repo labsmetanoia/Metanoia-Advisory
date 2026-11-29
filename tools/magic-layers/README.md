@@ -209,6 +209,8 @@ The **Benchmark** tab runs the Deck Auditor over many decks and counts the resul
 
 The report and **Figures (CSV)** name no file, company or slide text. Each deck is a code (D01, D02, …) in an order unrelated to the file names; **Key (CSV)** links codes to files and is for the firm only. Checks that need a PowerPoint file (typefaces, pictures, placeholders) are counted only against PowerPoint decks, and the summary and decision-page checks only against decks of eight slides or more; each bar says what it was counted against. The figures are automatic findings, not reviewed one by one, and the method section says so.
 
+**Website figures** saves the same aggregates as a small data file for the website's flagship article (only counts, shares and the measure names in both languages; no file names, codes or slide text). To publish them: in the GitHub repository, open `content/benchmarks/`, choose **Add file → Upload files**, upload the file and commit. Then, in `/admin/`, open the flagship insight and enter the file name (without `.json`) under **Benchmark figures**. The article shows the figures after its text. The website refuses any file that holds anything other than what this button writes, so a wrong file stops the build instead of going public. Write the article's method section to match how the study was actually done.
+
 ## Brand kit
 
 `app/brand.json` holds the house typefaces and colour swatches shown in the editor. Edit it to add colours or to change the heading and body typefaces.

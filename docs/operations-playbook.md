@@ -39,6 +39,8 @@ All copy lives in JSON under `content/`: pages in `content/pages/*.json`, servic
 
 Edit on GitHub (the pencil icon on a file, then "Commit changes" to `main`) or ask Claude. Every push to `main` runs the checks in GitHub Actions (build, links, bilingual parity, HTML validity) and, when the host has build credits, deploys.
 
+**Benchmark figures for a flagship article.** In the Benchmark tool, **Website figures** saves a small `.json` file of aggregate figures. On GitHub, open `content/benchmarks/`, choose **Add file → Upload files**, upload it and commit to `main`. In `/admin/`, open the flagship insight, enter the file name without `.json` under **Benchmark figures**, untick Draft when the article is ready, and publish. The build stops if the file is missing or holds anything beyond counts, shares and the tool's labels; never upload the Key or Figures CSV files, which name the decks.
+
 The credentials PDFs (`src/root/downloads/`) are generated from the same content with `node scripts/credentials-pdf.mjs` on a machine with Playwright; regenerate them after a content change and commit the two files.
 
 ## 6. Deploys, credits and rollback

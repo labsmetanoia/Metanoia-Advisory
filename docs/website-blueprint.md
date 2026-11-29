@@ -940,3 +940,15 @@ A free planning tool for corporate secretaries and investor relations: the finan
 | Network | OJK, peraturan.go.id and the BPK legal database were added to the repository's cloud environment, but all three refuse automated downloads (OJK's firewall, a connection reset, a bot check). They were not worked around. Every rule is therefore `to-check`; `docs/disclosure-calendar-sources.md` lists what to verify, article by article |
 | Tests | `scripts/check-calendar.mjs` (in `npm test`): December and March year-ends, review levels, the notice chain, flags for a late meeting and weekend deadlines, and the calendar file (12 events, CRLF, lines folded within 75 bytes). `npm run test:deck-check` runs the page in Indonesian at phone width |
 
+
+## 56. Benchmark figures on the website (29 November 2026)
+
+The path from the Benchmark tool to the flagship article, built before the study so that publishing it is export, upload, publish. No study figures are on the site: the decks have not been collected yet.
+
+| Area | What changed |
+| --- | --- |
+| Export | Benchmark tool 1.11.0, **Website figures**: `websiteFigures()` in `tools/magic-layers/app/js/audit/benchmark.js` writes counts, shares, medians, the distribution of action titles and each measure's label in both languages. No file names, codes or slide text |
+| Loader | `lib/benchmarks.js`, `src/_data/benchmarks.js`: reads `content/benchmarks/*.json` and accepts only the exact shape the tool writes (known keys, known measures, whole numbers, shares 0–100, plain-text labels, buckets that add up). Anything else stops the build, because the repository is public |
+| Article | `benchmark` field on an insight (CMS: "Benchmark figures (flagship only)"); `src/_includes/components/benchmark-figures.njk` after the article body: four headline tiles, each pillar's measures as bars sorted by share, the distribution, the median deck, and a method note. With fewer than 20 decks the note says how many points one deck moves a percentage. Bars in #A07C00 (3:1 on white) |
+| Checks | `src/_data/insights.js` refuses a `benchmark` that names no file. `scripts/check-benchmark.mjs` (in `npm test`): the tool's export is accepted; extra keys, text in counts, markup, unknown measures, impossible counts and other formats are refused; a fresh export from the tool's own test decks passes and carries no file name |
+| Still to match | The draft flagship (`flagship-investor-communication`) describes thirty decks, three raters and a 20-point rubric. The Benchmark tool counts automatic findings. Its method section must be rewritten to match how the study is actually done before it is published |

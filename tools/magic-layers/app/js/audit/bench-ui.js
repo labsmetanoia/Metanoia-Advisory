@@ -3,7 +3,7 @@
 import { readPptx } from "./pptx.js";
 import { readPdf } from "./pdfdeck.js";
 import { audit } from "./checks.js";
-import { deckMetrics, aggregate, assignCodes, metricsCsv, keyCsv, benchmarkHtml } from "./benchmark.js";
+import { deckMetrics, aggregate, assignCodes, metricsCsv, keyCsv, benchmarkHtml, websiteFigures } from "./benchmark.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -79,7 +79,7 @@ function render() {
   save(); const a = aggregate(S.rows), ps = problems();
   $("doc-meta").textContent = a.n ? `${a.n} deck${a.n === 1 ? "" : "s"}: ${a.pptx} PowerPoint, ${a.pdf} PDF` : "No decks yet";
   const list = $("problems"); list.textContent = ""; for (const x of ps) list.appendChild(el("li", x.level === "error" ? "is-error" : "", x.text)); if (!ps.length) list.appendChild(el("li", "is-ok", "Ready."));
-  const blocked = ps.some((x) => x.level === "error"); for (const id of ["btn-report", "btn-csv", "btn-key"]) $(id).disabled = blocked && !(id !== "btn-report" && a.n);
+  const blocked = ps.some((x) => x.level === "error"); for (const id of ["btn-report", "btn-csv", "btn-key", "btn-web"]) $(id).disabled = blocked && !(id !== "btn-report" && id !== "btn-web" && a.n);
   const frame = $("preview"); frame.srcdoc = a.n ? html() : "<p style='font:14px system-ui;color:#6B6862;padding:24px'>The report appears here once decks are added.</p>";
 }
 const stem = () => (S.meta.title || "Benchmark").replace(/[\\/:*?"<>|]+/g, " ").trim().slice(0, 80);
@@ -94,6 +94,7 @@ function start() {
   drop.addEventListener("drop", (e) => addFiles(e.dataTransfer.files));
   $("btn-report").addEventListener("click", () => { download(new Blob([html()], { type: "text/html" }), `${stem()} - report.html`); toast("Report saved. Open it and print to PDF."); });
   $("btn-csv").addEventListener("click", () => download(new Blob(["﻿" + metricsCsv(S.rows, codes())], { type: "text/csv" }), `${stem()} - figures.csv`));
+  $("btn-web").addEventListener("click", () => { download(new Blob([JSON.stringify(websiteFigures(aggregate(S.rows), S.meta), null, 2) + "\n"], { type: "application/json" }), `${stem().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "benchmark"}.json`); toast("Website figures saved: aggregate numbers only. Upload the file to content/benchmarks/ in the repository."); });
   $("btn-key").addEventListener("click", () => { download(new Blob(["﻿" + keyCsv(S.rows, codes())], { type: "text/csv" }), `${stem()} - key (private).csv`); toast("Key saved. It names the files: keep it inside the firm."); });
   window.__bench = { S, addFiles, problems, html, render };
   document.documentElement.dataset.ready = "1";

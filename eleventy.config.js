@@ -79,6 +79,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("breadcrumbLd", (crumbs, baseUrl, pageUrl) => crumbs.map((c, i) => ({
     "@type": "ListItem", position: i + 1, name: c.name, item: (baseUrl || "") + (c.url || pageUrl),
   })));
+  // a pillar's benchmark measures, most common first; measures no deck could be checked against go last
+  eleventyConfig.addFilter("benchSort", (ms, pillar) => (ms || []).filter((m) => m.pillar === pillar).sort((x, y) => (y.of ? y.share : -1) - (x.of ? x.share : -1)));
   eleventyConfig.addFilter("first", (arr) => (Array.isArray(arr) ? arr[0] : arr));
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
   // Wrap the last n words of a plain-text title in <em> (gold emphasis in headings)

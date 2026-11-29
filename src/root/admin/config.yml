@@ -108,6 +108,7 @@ collections:
               - pres-sales
               - pres-templates
       - { name: chart, label: "Chart component (developers)", widget: string, required: false }
+      - { name: benchmark, label: "Benchmark figures (flagship only)", widget: string, required: false, pattern: ['^[a-z0-9-]+$', 'The file name in content/benchmarks/, without .json'], hint: "The name of a file exported by the Benchmark tool (Website figures) and uploaded to content/benchmarks/, without .json. The figures appear after the article. The build stops if the file is missing." }
       - { name: forthcoming, label: "Forthcoming (flagship only)", widget: boolean, required: false }
       - { name: pdf, label: "PDF path (flagship only)", widget: string, required: false }
       - name: findings

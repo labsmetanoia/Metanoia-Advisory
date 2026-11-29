@@ -1,0 +1,54 @@
+{# The figures of a benchmark study, from content/benchmarks/<key>.json (the Benchmark tool's "Website figures" export).
+   Aggregate counts only: the loader (lib/benchmarks.js) refuses any file that carries more than that. #}
+{% set b = benchmarks[a.benchmark] %}
+{% set T = {
+  "en": { "h": "The figures", "decks": "decks", "pp": "PowerPoint", "pdf": "PDF", "idn": "in Indonesian", "eng": "in English",
+          "t1": "of titles state a conclusion in the median deck", "t2": "of decks have at least one point to fix before release", "t3": "of decks show a figure with two different values", "t4": "of decks still carry a draft marker",
+          "pillar": { "numbers": "Numbers that match", "structure": "Consulting structure", "design": "Executive-grade design" },
+          "lead": { "numbers": "Share of decks in which the check found at least one case. Every figure was compared with every other mention of it, with its own arithmetic and with the exhibit beside it.", "structure": "Read from the titles alone, the way a senior reader pages through a deck first.", "design": "Anything that drifted from the deck's own system or was left over from drafting." },
+          "of": "of", "na": "not measurable in this sample", "only": { "pptx": "PowerPoint files only", "long": "decks of 8 slides or more" },
+          "dist": "How many titles state a conclusion", "distLead": "Decks grouped by the share of their titles that state a conclusion rather than name a topic.", "titles": "of titles", "deck1": "deck", "deckN": "decks",
+          "profile": "The median deck", "slides": "slides", "words": "words per slide", "findings": "automatic findings",
+          "note": "Counted by Metanoia Advisory's Deck Auditor on the firm's own computers. Findings were not reviewed one by one, so a small share may be judgement calls rather than errors. Checks marked PowerPoint only are counted against the PowerPoint files. No company is named. Percentages are rounded.",
+          "failed": "could not be read and are not counted", "small": "With a sample this size, one deck moves a percentage by", "points": "points" },
+  "id": { "h": "Angkanya", "decks": "dek", "pp": "PowerPoint", "pdf": "PDF", "idn": "berbahasa Indonesia", "eng": "berbahasa Inggris",
+          "t1": "judul menyatakan kesimpulan pada dek median", "t2": "dek memiliki setidaknya satu hal yang harus diperbaiki sebelum dirilis", "t3": "dek menampilkan angka dengan dua nilai berbeda", "t4": "dek masih memuat penanda draf",
+          "pillar": { "numbers": "Angka yang cocok", "structure": "Struktur konsultansi", "design": "Desain kelas eksekutif" },
+          "lead": { "numbers": "Porsi dek yang memiliki setidaknya satu temuan. Setiap angka dibandingkan dengan setiap penyebutannya, dengan perhitungannya sendiri dan dengan peraga di sampingnya.", "structure": "Dibaca dari judulnya saja, seperti cara pembaca senior membolak-balik dek lebih dulu.", "design": "Apa pun yang menyimpang dari sistem dek itu sendiri atau tertinggal dari penyusunan." },
+          "of": "dari", "na": "tidak dapat diukur dalam sampel ini", "only": { "pptx": "hanya berkas PowerPoint", "long": "dek dengan 8 slide atau lebih" },
+          "dist": "Berapa banyak judul yang menyatakan kesimpulan", "distLead": "Dek dikelompokkan menurut porsi judul yang menyatakan kesimpulan, bukan sekadar menyebut topik.", "titles": "judul", "deck1": "dek", "deckN": "dek",
+          "profile": "Dek median", "slides": "slide", "words": "kata per slide", "findings": "temuan otomatis",
+          "note": "Dihitung oleh Deck Auditor milik Metanoia Advisory di komputer firma sendiri. Temuan tidak ditelaah satu per satu, sehingga sebagian kecil mungkin merupakan pilihan yang disengaja, bukan kesalahan. Pemeriksaan yang ditandai hanya PowerPoint dihitung terhadap berkas PowerPoint. Tidak ada perusahaan yang disebut namanya. Persentase dibulatkan.",
+          "failed": "berkas tidak dapat dibaca dan tidak dihitung", "small": "Dengan sampel sebesar ini, satu dek menggeser persentase sebesar", "points": "poin" } } %}
+{% set t = T[lang] %}
+{% set m1 = b.measures | find("key", "mismatch") %}{% set m2 = b.measures | find("key", "draft-marks") %}
+<section class="bench" aria-labelledby="bench-h">
+  <h2 id="bench-h">{{ t.h }}</h2>
+  <p class="bench__sample meta">{{ b.title }}{% if b.period %} · {{ b.period }}{% endif %}<br>{{ b.decks }} {{ t.decks }}: {{ b.pptx }} {{ t.pp }}, {{ b.pdf }} {{ t.pdf }}; {{ b.languages.id }} {{ t.idn }}, {{ b.languages.en }} {{ t.eng }}.{% if b.failed %} {{ b.failed }} {{ t.failed }}.{% endif %}</p>
+  <ul class="bench__tiles">
+    <li><strong>{{ b.medians.actionShare }}%</strong><span>{{ t.t1 }}</span></li>
+    <li><strong>{{ b.withFix }}%</strong><span>{{ t.t2 }}</span></li>
+    {% if m1 and m1.of %}<li><strong>{{ m1.share }}%</strong><span>{{ t.t3 }}</span></li>{% endif %}
+    {% if m2 and m2.of %}<li><strong>{{ m2.share }}%</strong><span>{{ t.t4 }}</span></li>{% endif %}
+  </ul>
+  {% for p in ["numbers", "structure", "design"] %}
+  {% set ms = b.measures | benchSort(p) %}
+  {% if ms.length %}
+  <h3>{{ t.pillar[p] }}</h3>
+  <p class="bench__lead">{{ t.lead[p] }}</p>
+  <ul class="bench__bars">
+    {% for m in ms %}<li><span class="bench__label">{{ m.label[lang] }}{% if m.only %} <em>({{ t.only[m.only] }})</em>{% endif %}</span>
+      {% if m.of %}<span class="bench__track" aria-hidden="true"><span style="width:{{ m.share }}%"></span></span><span class="bench__val"><strong>{{ m.share }}%</strong> {{ m.decks }} {{ t.of }} {{ m.of }}</span>{% else %}<span class="bench__val bench__val--na">{{ t.na }}</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endfor %}
+  <h3>{{ t.dist }}</h3>
+  <p class="bench__lead">{{ t.distLead }}</p>
+  <ul class="bench__bars">
+    {% for k in b.buckets %}{% set s = ((k.decks / b.decks) * 100) | round if b.decks else 0 %}<li><span class="bench__label">{{ k.lo }}–{{ k.hi }}% {{ t.titles }}</span><span class="bench__track" aria-hidden="true"><span style="width:{{ s }}%"></span></span><span class="bench__val"><strong>{{ s }}%</strong> {{ k.decks }} {{ t.deck1 if k.decks == 1 else t.deckN }}</span></li>
+    {% endfor %}
+  </ul>
+  <p class="bench__profile meta"><strong>{{ t.profile }}:</strong> {{ b.medians.slides }} {{ t.slides }} · {{ b.medians.wordsPerSlide }} {{ t.words }} · {{ b.medians.findings }} {{ t.findings }}</p>
+  <p class="bench__note meta">{{ t.note }}{% if b.decks and b.decks < 20 %} {{ t.small }} {{ (100 / b.decks) | round }} {{ t.points }}.{% endif %}</p>
+</section>

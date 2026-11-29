@@ -1,0 +1,275 @@
+{
+  "format": "metanoia-benchmark",
+  "version": 1,
+  "title": "Fixture study",
+  "period": "Test",
+  "generated": "2026-11-29",
+  "decks": 3,
+  "pptx": 3,
+  "pdf": 0,
+  "failed": 0,
+  "languages": {
+    "en": 3,
+    "id": 0
+  },
+  "medians": {
+    "slides": 3,
+    "wordsPerSlide": 26,
+    "actionShare": 100,
+    "findings": 0
+  },
+  "withFix": 33,
+  "mostlyAction": 100,
+  "measures": [
+    {
+      "key": "mismatch",
+      "pillar": "numbers",
+      "label": {
+        "en": "A figure shown with two different values",
+        "id": "Angka yang ditampilkan dengan dua nilai berbeda"
+      },
+      "decks": 0,
+      "of": 3,
+      "share": 0,
+      "only": null
+    },
+    {
+      "key": "arithmetic",
+      "pillar": "numbers",
+      "label": {
+        "en": "A total, share or growth rate that does not add up",
+        "id": "Total, porsi atau pertumbuhan yang tidak sesuai hitungannya"
+      },
+      "decks": 1,
+      "of": 3,
+      "share": 33,
+      "only": null
+    },
+    {
+      "key": "headline",
+      "pillar": "numbers",
+      "label": {
+        "en": "A figure in a title that is not on its page",
+        "id": "Angka di judul yang tidak ada di halamannya"
+      },
+      "decks": 0,
+      "of": 3,
+      "share": 0,
+      "only": null
+    },
+    {
+      "key": "precision",
+      "pillar": "numbers",
+      "label": {
+        "en": "The same figure rounded differently",
+        "id": "Angka yang sama dengan pembulatan berbeda"
+      },
+      "decks": 1,
+      "of": 3,
+      "share": 33,
+      "only": null
+    },
+    {
+      "key": "no-source",
+      "pillar": "numbers",
+      "label": {
+        "en": "A data page without a source line",
+        "id": "Halaman data tanpa baris sumber"
+      },
+      "decks": 0,
+      "of": 3,
+      "share": 0,
+      "only": null
+    },
+    {
+      "key": "label-titles",
+      "pillar": "structure",
+      "label": {
+        "en": "Titles that name a topic instead of stating a conclusion",
+        "id": "Judul yang hanya menyebut topik, bukan kesimpulan"
+      },
+      "decks": 0,
+      "of": 3,
+      "share": 0,
+      "only": null
+    },
+    {
+      "key": "no-summary",
+      "pillar": "structure",
+      "label": {
+        "en": "No executive summary near the front",
+        "id": "Tidak ada ringkasan eksekutif di bagian depan"
+      },
+      "decks": 1,
+      "of": 1,
+      "share": 100,
+      "only": "long"
+    },
+    {
+      "key": "no-ask",
+      "pillar": "structure",
+      "label": {
+        "en": "No page stating a decision or next steps",
+        "id": "Tidak ada halaman yang menyatakan keputusan atau langkah selanjutnya"
+      },
+      "decks": 1,
+      "of": 1,
+      "share": 100,
+      "only": "long"
+    },
+    {
+      "key": "dense",
+      "pillar": "structure",
+      "label": {
+        "en": "A page with more than 150 words",
+        "id": "Halaman dengan lebih dari 150 kata"
+      },
+      "decks": 1,
+      "of": 3,
+      "share": 33,
+      "only": null
+    },
+    {
+      "key": "duplicate-title",
+      "pillar": "structure",
+      "label": {
+        "en": "The same title on more than one page",
+        "id": "Judul yang sama di lebih dari satu halaman"
+      },
+      "decks": 1,
+      "of": 3,
+      "share": 33,
+      "only": null
+    },
+    {
+      "key": "no-title",
+      "pillar": "structure",
+      "label": {
+        "en": "A page with no title, or a title past two lines",
+        "id": "Halaman tanpa judul, atau judul lebih dari dua baris"
+      },
+      "decks": 1,
+      "of": 3,
+      "share": 33,
+      "only": null
+    },
+    {
+      "key": "language",
+      "pillar": "structure",
+      "label": {
+        "en": "Pages left in the other language",
+        "id": "Halaman yang tertinggal dalam bahasa lain"
+      },
+      "decks": 0,
+      "of": 3,
+      "share": 0,
+      "only": null
+    },
+    {
+      "key": "draft-marks",
+      "pillar": "design",
+      "label": {
+        "en": "Draft markers left in",
+        "id": "Penanda draf yang tertinggal"
+      },
+      "decks": 0,
+      "of": 3,
+      "share": 0,
+      "only": null
+    },
+    {
+      "key": "small-type",
+      "pillar": "design",
+      "label": {
+        "en": "Body text too small to read on a shared screen",
+        "id": "Teks isi terlalu kecil untuk dibaca di layar bersama"
+      },
+      "decks": 1,
+      "of": 3,
+      "share": 33,
+      "only": null
+    },
+    {
+      "key": "title-drift",
+      "pillar": "design",
+      "label": {
+        "en": "Titles that change size or position",
+        "id": "Judul yang berubah ukuran atau posisi"
+      },
+      "decks": 0,
+      "of": 3,
+      "share": 0,
+      "only": null
+    },
+    {
+      "key": "off-slide",
+      "pillar": "design",
+      "label": {
+        "en": "Content past the page edge or the margin",
+        "id": "Konten melewati tepi halaman atau margin"
+      },
+      "decks": 1,
+      "of": 3,
+      "share": 33,
+      "only": null
+    },
+    {
+      "key": "fonts",
+      "pillar": "design",
+      "label": {
+        "en": "Stray typefaces",
+        "id": "Jenis huruf asing"
+      },
+      "decks": 0,
+      "of": 3,
+      "share": 0,
+      "only": "pptx"
+    },
+    {
+      "key": "pictures",
+      "pillar": "design",
+      "label": {
+        "en": "Stretched or low-resolution pictures",
+        "id": "Gambar yang tertarik atau beresolusi rendah"
+      },
+      "decks": 0,
+      "of": 3,
+      "share": 0,
+      "only": "pptx"
+    },
+    {
+      "key": "page-number",
+      "pillar": "design",
+      "label": {
+        "en": "Missing page numbers or empty placeholders",
+        "id": "Nomor halaman hilang atau placeholder kosong"
+      },
+      "decks": 1,
+      "of": 3,
+      "share": 33,
+      "only": "pptx"
+    }
+  ],
+  "buckets": [
+    {
+      "lo": 0,
+      "hi": 25,
+      "decks": 0
+    },
+    {
+      "lo": 25,
+      "hi": 50,
+      "decks": 0
+    },
+    {
+      "lo": 50,
+      "hi": 75,
+      "decks": 0
+    },
+    {
+      "lo": 75,
+      "hi": 100,
+      "decks": 3
+    }
+  ]
+}
