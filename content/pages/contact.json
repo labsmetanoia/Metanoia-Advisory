@@ -28,8 +28,8 @@
       "id": "Jadwalkan sesi kerja"
     },
     "text": {
-      "en": "Bring the decision or the deck you are working on. You will receive a confirmation in your language within five minutes, with our credentials attached.",
-      "id": "Bawa keputusan atau dek yang sedang Anda kerjakan. Anda akan menerima konfirmasi dalam bahasa Anda dalam lima menit, beserta kredensial kami."
+      "en": "Bring the decision or the deck you are working on. We confirm the time with you by email, in your language.",
+      "id": "Bawa keputusan atau dek yang sedang Anda kerjakan. Kami mengonfirmasi waktunya kepada Anda melalui email, dalam bahasa Anda."
     },
     "points": [
       {
@@ -68,12 +68,12 @@
       {
         "icon": "chat",
         "strong": {
-          "en": "Confirmation",
-          "id": "Konfirmasi"
+          "en": "Confirmed by email",
+          "id": "Dikonfirmasi melalui email"
         },
         "text": {
-          "en": "within five minutes",
-          "id": "dalam lima menit"
+          "en": "in your language",
+          "id": "dalam bahasa Anda"
         }
       }
     ],
@@ -82,8 +82,8 @@
       "id": "Pilih waktu"
     },
     "textM": {
-      "en": "Bring the decision or the deck you are working on. Confirmation in your language within five minutes.",
-      "id": "Bawa keputusan atau dek yang sedang Anda kerjakan. Konfirmasi dalam bahasa Anda dalam lima menit."
+      "en": "Bring the decision or the deck you are working on. We confirm the time by email, in your language.",
+      "id": "Bawa keputusan atau dek yang sedang Anda kerjakan. Kami mengonfirmasi waktunya melalui email, dalam bahasa Anda."
     }
   },
   "form": {

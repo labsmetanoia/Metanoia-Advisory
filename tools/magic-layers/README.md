@@ -211,6 +211,21 @@ The report and **Figures (CSV)** name no file, company or slide text. Each deck 
 
 **Website figures** saves the same aggregates as a small data file for the website's flagship article (only counts, shares and the measure names in both languages; no file names, codes or slide text). To publish them: in the GitHub repository, open `content/benchmarks/`, choose **Add file → Upload files**, upload the file and commit. Then, in `/admin/`, open the flagship insight and enter the file name (without `.json`) under **Benchmark figures**. The article shows the figures after its text. The website refuses any file that holds anything other than what this button writes, so a wrong file stops the build instead of going public. Write the article's method section to match how the study was actually done.
 
+## Pipeline
+
+The **Pipeline** tab keeps the list of listed companies the firm wants to work with: who to contact, the stage, the next action and its date, and a log of each touch. Nothing is sent anywhere: the list lives in this browser on this computer.
+
+Each company's financial year-end gives its reporting calendar, from the same rules as the website's disclosure calendar: full-year results, annual report, AGM and public expose, half-year and quarterly results. Those are the moments a company is writing a deck for investors, so they are the reason to get in touch, and the tab suggests a date to approach by (eight weeks before the deadline by default; change it under **Settings**). The dates are marked indicative until the rules behind them have been checked against the regulations; confirm a company's own dates before relying on them.
+
+- **This week** (left): overdue and upcoming next actions, companies at Target or Researched whose next window says "approach now", and open companies with no next step.
+- **This month**: notes you logged, and companies moved to Contacted, In conversation, Proposal sent and Won this month. Set monthly targets under **Settings** to see progress against them. Imported companies and automatic stage notes do not count.
+- **Import**: a spreadsheet saved as CSV with a header row. Only **Company** is required; **Code**, **Sector**, **Year end month** (12, Dec, Desember), **Contact**, **Role**, **Email**, **Phone**, **Source**, **Stage**, **Next action** and **Next date** (DD/MM/YYYY or YYYY-MM-DD) are read when present, in English or Indonesian, comma- or semicolon-separated. Companies already in the list (same code, or same name) are not added twice; lines that cannot be read are listed. **Spreadsheet template** gives an empty file with the columns.
+- **Export**: **Backup** (everything, to restore here or on another computer with Import → Restore a backup), **Spreadsheet (CSV)** with each company's next window, and **Calendar of next actions (.ics)** for Outlook or Google Calendar.
+
+The header turns red until a backup has been saved since the last change: browser storage can be cleared, so save a backup now and then and keep it on the firm's drive. It holds contact details; treat it like the firm's address book.
+
+If the website's rules change (`src/assets/disclosure-calendar/calendar.js`), copy the file to `app/js/pipeline/calendar.js`; the website's tests fail until the two match.
+
 ## Brand kit
 
 `app/brand.json` holds the house typefaces and colour swatches shown in the editor. Edit it to add colours or to change the heading and body typefaces.

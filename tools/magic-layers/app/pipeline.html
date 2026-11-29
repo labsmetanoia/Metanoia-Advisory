@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline — Metanoia Advisory</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/proposals.css">
+<link rel="stylesheet" href="/css/pipeline.css">
+<script type="module" src="/js/pipeline/ui.js"></script>
+</head>
+<body class="proposals pipe">
+<header class="top">
+  <div class="brand" title="Metanoia Advisory"><span class="lockup"><span>Metanoia</span><i></i><b>Advisory</b></span><nav class="switch" aria-label="Tools"><a href="/">Magic Layers</a><a href="/auditor.html">Deck Auditor</a><a href="/charts.html">Chart Builder</a><a href="/proposals.html">Proposals</a><a href="/benchmark.html">Benchmark</a><a href="/pipeline.html" class="is-on" aria-current="page">Pipeline</a></nav></div>
+  <div class="doc"><span class="doc__name">Pipeline</span><span id="doc-meta" class="doc__meta"></span></div>
+  <div class="actions">
+    <button class="btn" id="btn-import" title="Add companies from a CSV file, or restore a backup">Import</button>
+    <button class="btn" id="btn-export" title="Save a backup, a spreadsheet or a calendar of next actions">Export</button>
+    <button class="btn" id="btn-settings" title="Lead time and monthly targets">Settings</button>
+    <button class="btn btn--primary" id="btn-add">Add company</button>
+  </div>
+</header>
+<main class="pipe__main">
+  <aside class="pipe__side" aria-label="This week">
+    <section><h2>This week</h2><div id="agenda"></div></section>
+    <section><h2>This month</h2><div id="month"></div></section>
+    <section><h2>Stages</h2><ul class="pipe__stages" id="stages"></ul></section>
+    <p class="pk__hint" id="indicative"></p>
+  </aside>
+  <section class="pipe__accounts" aria-label="Companies">
+    <div class="pipe__filters">
+      <label class="field pipe__search"><span class="visually-hidden">Search</span><input type="search" id="q" placeholder="Search company, code, contact, notes"></label>
+      <label class="field"><span class="visually-hidden">Stage</span><select id="f-stage"></select></label>
+      <label class="field"><span class="visually-hidden">Sort</span><select id="f-sort"><option value="next">Next action date</option><option value="window">Next window</option><option value="company">Company</option><option value="updated">Recently changed</option></select></label>
+    </div>
+    <div class="pipe__tablewrap"><table class="pipe__table" id="table"></table></div>
+    <div class="pipe__empty" id="empty" hidden>
+      <h2>No companies yet</h2>
+      <p>Add the listed companies you want to work with, one by one or from a spreadsheet. Each company's financial year-end gives its reporting calendar: when its results, annual report and AGM decks are being written, and so when to get in touch.</p>
+      <p><button class="btn btn--primary" id="btn-add2">Add company</button> <button class="btn" id="btn-template">Spreadsheet template (CSV)</button></p>
+      <p class="pk__hint">Everything stays in this browser on this computer: nothing is sent anywhere. Export a backup now and then and keep it on the firm's drive.</p>
+    </div>
+  </section>
+</main>
+<dialog class="pk__settings pipe__dialog" id="edit"><form method="dialog" id="edit-form"></form></dialog>
+<dialog class="pk__settings" id="settings"><form method="dialog" id="settings-form"></form></dialog>
+<div class="menu" id="menu" hidden></div>
+<input type="file" id="file" accept=".csv,.txt,.json" hidden>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>
