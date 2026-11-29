@@ -1,0 +1,34 @@
+{
+  "key": "guide-one-page-executive-summary",
+  "draft": true,
+  "type": "guide",
+  "practice": "presentation",
+  "slug": {
+    "en": "one-page-executive-summary",
+    "id": "ringkasan-eksekutif-satu-halaman"
+  },
+  "title": {
+    "en": "The one-page executive summary for a board or investor deck",
+    "id": "Ringkasan eksekutif satu halaman untuk dek direksi atau investor"
+  },
+  "metaDescription": {
+    "en": "How to write the page after the cover: three to five messages a reader can stop at, in the deck's own order, with the figures that prove them.",
+    "id": "Cara menulis halaman setelah sampul: tiga sampai lima pesan tempat pembaca dapat berhenti, mengikuti urutan dek, dengan angka yang membuktikannya."
+  },
+  "date": "2026-11-29",
+  "readingTime": 4,
+  "summary": {
+    "en": "Many directors read the first pages of a deck closely and the rest selectively. The page after the cover decides what they take into the meeting. How to write it so that a reader who stops there has the whole argument, and the mistakes that turn it into an agenda.",
+    "id": "Banyak direktur membaca halaman-halaman pertama dek dengan saksama dan sisanya secara selektif. Halaman setelah sampul menentukan apa yang mereka bawa ke rapat. Cara menulisnya agar pembaca yang berhenti di sana mendapatkan seluruh argumennya, dan kekeliruan yang mengubahnya menjadi agenda."
+  },
+  "body": {
+    "en": "## What it is for\n\nThe executive summary is the deck in one page. A director who reads only that page should know what the deck concludes, why, and what they are asked to decide. Every other page is evidence for it.\n\nThat makes it the hardest page to write and the one most often written last, in a hurry. Write it first instead: if the summary does not hold together, no amount of pages behind it will.\n\n## How to write it\n\n**Title it as the answer.** Not *Executive summary* on its own, but the deck's one-sentence conclusion, with *Executive summary* as a small label above it if the house style wants one. *Margin recovered and the balance sheet can fund the East Java programme.*\n\n**Three to five messages, each a full sentence.** Each states a conclusion a reader could disagree with, in the order the deck makes the argument. Five is a ceiling, not a target.\n\n**One proof per message.** The figure or fact that carries it, with its period: *Revenue grew 12% in FY2025, with both segments contributing.* If a message needs three figures, it is probably two messages.\n\n**End with the ask.** If the deck asks for a decision, the last line of the summary says which decision, and by when.\n\n**Use the deck's own titles.** Read in order, the titles of the sections should match the messages of the summary. If they do not, either the summary or the deck is wrong, and it is worth finding out which before the meeting.\n\n## Five mistakes\n\n1. **An agenda in disguise.** *Performance, Strategy, Outlook, Next steps* lists the sections; it does not summarise them.\n2. **Too much.** Twelve bullets is the deck again, not its summary. Cut to the messages a director would repeat to a colleague.\n3. **Figures that differ from the pages behind it.** The summary is written last and the pages change; a figure updated on page 14 but not on page 2 is a common error, and an easy one to miss.\n4. **Hedged messages.** *Performance was broadly in line with expectations, with some areas of strength* says nothing a reader can act on.\n5. **No ask.** A board deck that needs a decision but does not say so in the summary leaves the decision to the last five minutes of the meeting.\n\n## Testing it\n\nGive the summary page alone to a colleague who has not seen the deck. Ask them what the deck concludes and what the board is asked to do. If their answer matches yours, the page works. Then check every figure on it against the page that proves it; our Deck Auditor does this mechanically, figure by figure.",
+    "id": "## Untuk apa halaman ini\n\nRingkasan eksekutif adalah dek dalam satu halaman. Direktur yang hanya membaca halaman itu harus tahu apa kesimpulan dek, mengapa, dan keputusan apa yang diminta darinya. Setiap halaman lain adalah bukti untuknya.\n\nKarena itu halaman ini paling sulit ditulis dan paling sering ditulis terakhir, dengan terburu-buru. Tulislah lebih dulu: jika ringkasannya tidak utuh, sebanyak apa pun halaman di belakangnya tidak akan menolong.\n\n## Cara menulisnya\n\n**Beri judul berupa jawabannya.** Bukan *Ringkasan eksekutif* saja, melainkan kesimpulan dek dalam satu kalimat, dengan *Ringkasan eksekutif* sebagai label kecil di atasnya jika gaya perusahaan menghendakinya. *Marjin pulih dan neraca mampu mendanai program Jawa Timur.*\n\n**Tiga sampai lima pesan, masing-masing kalimat utuh.** Setiap pesan menyatakan kesimpulan yang dapat dibantah pembaca, mengikuti urutan argumen dek. Lima adalah batas atas, bukan sasaran.\n\n**Satu bukti per pesan.** Angka atau fakta yang menopangnya, beserta periodenya: *Pendapatan tumbuh 12% pada tahun buku 2025, dengan kontribusi dari kedua segmen.* Jika satu pesan memerlukan tiga angka, kemungkinan itu sebenarnya dua pesan.\n\n**Akhiri dengan permintaan.** Jika dek meminta keputusan, baris terakhir ringkasan menyebut keputusan apa, dan kapan.\n\n**Gunakan judul dek itu sendiri.** Jika dibaca berurutan, judul setiap bagian harus sesuai dengan pesan dalam ringkasan. Jika tidak sesuai, salah satunya keliru, dan sebaiknya dicari tahu sebelum rapat.\n\n## Lima kekeliruan\n\n1. **Agenda yang menyamar.** *Kinerja, Strategi, Prospek, Langkah selanjutnya* hanya mendaftar bagian-bagiannya; bukan merangkumnya.\n2. **Terlalu banyak.** Dua belas butir adalah deknya lagi, bukan ringkasannya. Pangkas menjadi pesan yang akan diulang seorang direktur kepada koleganya.\n3. **Angka yang berbeda dari halaman di belakangnya.** Ringkasan ditulis terakhir dan halaman-halamannya berubah; angka yang diperbarui di halaman 14 tetapi tidak di halaman 2 adalah kekeliruan yang umum dan mudah terlewat.\n4. **Pesan yang ragu-ragu.** *Kinerja secara umum sesuai harapan, dengan beberapa area yang kuat* tidak menyampaikan apa pun yang dapat ditindaklanjuti pembaca.\n5. **Tanpa permintaan.** Dek direksi yang memerlukan keputusan tetapi tidak menyebutnya dalam ringkasan menyisakan keputusan itu untuk lima menit terakhir rapat.\n\n## Mengujinya\n\nBerikan halaman ringkasan saja kepada rekan yang belum melihat deknya. Tanyakan apa kesimpulan dek dan apa yang diminta dari direksi. Jika jawabannya sama dengan jawaban Anda, halaman itu berhasil. Lalu cocokkan setiap angka di halaman itu dengan halaman yang membuktikannya; Deck Auditor kami melakukannya secara mekanis, angka demi angka."
+  },
+  "sources": [],
+  "authors": [],
+  "relatedServices": [
+    "pres-board-decks",
+    "pres-consulting"
+  ]
+}

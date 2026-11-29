@@ -135,7 +135,9 @@
       "language": "Language",
       "stickyHint": "45-minute working session",
       "readMore": "Read more",
-      "readLess": "Show less"
+      "readLess": "Show less",
+      "guide": "Guide",
+      "guides": "Guides"
     },
     "form": {
       "name": "Name",
@@ -361,7 +363,9 @@
       "language": "Bahasa",
       "stickyHint": "Sesi kerja 45 menit",
       "readMore": "Baca selengkapnya",
-      "readLess": "Tampilkan lebih sedikit"
+      "readLess": "Tampilkan lebih sedikit",
+      "guide": "Panduan",
+      "guides": "Panduan"
     },
     "form": {
       "name": "Nama",

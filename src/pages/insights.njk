@@ -30,7 +30,18 @@ pageKey: insights
         <time class="meta" datetime="{{ a.date | isoDate }}">{{ a.date | date(lang) }}</time>
       </div>
       {% endfor %}
-      {% elif not flagship %}<div class="empty"><p>{{ ui | t(lang, "labels.emptyInsights") }}</p></div>{% endif %}
+      {% endif %}
+      {% set guides = insights | where("type", "guide") %}
+      {% if guides | length %}
+      <div class="section-head"{% if notes | length %} style="margin-top:48px"{% endif %}><h2>{{ ui | t(lang, "labels.guides") }}</h2></div>
+      {% for a in guides %}
+      <div class="insight-row">
+        <div><h3><a href="{{ 'insights' | itemUrl(a, lang) }}">{{ a.title | L(lang) }}</a></h3><p>{{ a.summary | L(lang) }}</p></div>
+        <time class="meta" datetime="{{ a.date | isoDate }}">{{ a.date | date(lang) }}</time>
+      </div>
+      {% endfor %}
+      {% endif %}
+      {% if not (notes | length) and not (guides | length) and not flagship %}<div class="empty"><p>{{ ui | t(lang, "labels.emptyInsights") }}</p></div>{% endif %}
     </div>
     <div class="col-4"><span class="kicker">{{ ui | t(lang, "labels.newsletter") }}</span><h2 class="h3">{{ c.newsletter.title | L(lang) }}</h2><p class="muted">{{ c.newsletter.text | L(lang) }}</p>{% set uid = "nl-insights" %}{% include "components/newsletter.njk" %}</div>
   </div>

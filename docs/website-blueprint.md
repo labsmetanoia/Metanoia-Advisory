@@ -975,3 +975,16 @@ A private page per template or retainer client with their template, chart librar
 ## 59. Prospect note (29 November 2026)
 
 Local tools 1.13.0: `tools/magic-layers/app/prospect.html`, `app/js/prospect/`. A one-page private note to a listed company about its public deck, from the Auditor's structural checks only (never the number checks), with the titles' storyline, up to three observations, the next reporting window from the Pipeline, the Deck Audit offer and a disclaimer. Exports: a page to print to PDF, a Word file, email text; each is logged on the company in the Pipeline. Nothing can be exported until the user ticks that each observation was checked against the deck. Real decks are still needed to see how often the structural checks are right (recommendation #1).
+
+## 60. Four practical guides, as drafts (29 November 2026)
+
+A new insight type, `guide` ("Guide" / "Panduan"), listed in its own section on the Insights page and selectable in the content editor. Four drafts for the founder's review, written for Indonesian search, in both languages, from the rules the firm's tools apply; every example is marked illustrative, there are no statistics, and no regulation is cited beyond a pointer to the Exchange's and OJK's current rules:
+
+| File | Guide |
+| --- | --- |
+| `guide-public-expose-deck-checklist.json` | Daftar periksa dek public expose: twelve checks before presenting |
+| `guide-slide-title-examples.json` | Contoh judul slide: twenty topic titles rewritten as conclusions |
+| `guide-source-line.json` | Cara menulis baris sumber di slide data |
+| `guide-one-page-executive-summary.json` | Ringkasan eksekutif satu halaman |
+
+All four are `draft: true`: built in preview only, not on the public site until the founder unticks Draft in `/admin/`.
