@@ -200,6 +200,10 @@ Each proposal gets a reference (MA/P/year/month/number) and is kept in this brow
 
 Each proposal has a **Status** section: Draft, Sent, Won, Lost (with the reason: price, timing, scope, another firm, no decision) or Withdrawn, with the date. Won proposals are kept in the saved list for good. The **Business case and feasibility study** offer builds a model to the modelling standard, an assumptions book, a memo and the board or lender paper; its exclusions keep investment recommendations on securities and capital-market valuations out of scope.
 
+### Indonesia entry decision pack
+
+A fixed-fee offer for foreign companies deciding whether and how to enter Indonesia: market assessment, a regulatory and licensing map prepared with a named law firm, entry options compared, the business case to the modelling standard, and a board paper with a first-year plan. Legal opinions, company set-up and representation are left to the partners.
+
 ### Results calendar for a retainer
 
 On an **Earnings-call retainer** proposal, **How it runs** has **Fill the results calendar**: choose the client's financial year end and the schedule lists the full-year, first-quarter, AGM and public-expose, half-year and nine-month decks in the twelve months from the proposal date, with the latest date for each under the usual reporting calendar (the same rules as the disclosure calendar and the Pipeline). The set-up and review steps are kept, and an assumption says the dates follow the client's own release dates.
@@ -274,6 +278,9 @@ The **Review** tab tests the business model with your own records. It reads what
 - **Audit to follow-on:** clients first invoiced for a Deck Audit who were later invoiced for other work.
 - **Win rate by offer:** from each proposal's **Status** in the Proposals tab (Draft, Sent, Won, Lost with a reason, Withdrawn): proposals sent, open, won and lost, the win rate, the average fee won and why proposals were lost. The evidence for a pricing review.
 - **Deliveries:** every deliverable owed on won work (a retainer's results calendar comes from its proposal; add others by hand), its due date and the date it went out; the on-time rate and anything overdue.
+- **The year against the scenarios:** revenue in the last twelve months and the run rate (the last three months times four), placed between the assessment's conservative, base and optimistic scenarios.
+- **Recurring revenue:** the share of revenue from retainers, and every won retainer's term; sixty days before a term ends, **Prepare renewal** opens the Proposals tab with next year's proposal drafted (same client, offer, scope and fee; the results calendar refilled for the new term).
+- **Workload:** days logged by person (Log time → Who) against the working days in the period: the founder's billable share, against the 60% plan, and the bench's share.
 - **Invoices and payments**, with **Invoices (CSV)** for bookkeeping; **Backup** and **Restore** for the days, payments and targets.
 
 Each section ends with a one-line reading of what the numbers suggest.

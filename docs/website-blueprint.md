@@ -1032,3 +1032,10 @@ Local tools 1.14.0.
 | --- | --- |
 | Flagship draft | `content/insights/flagship-investor-communication.json` (still a draft): the method now describes what the Benchmark tool does (thirty decks from the 2027 public-expose season, chosen by a stated rule; the Deck Auditor's nineteen automatic measures; a hand-checked sample with the confirmed share reported; no disclosure-compliance assessment; no company named). The three questions and the summary match. The earlier text promised three raters, a 20-point rubric and a disclosure check the study will not do |
 | Tools 1.17.0 | Proposals: a **Status** for every proposal (won ones kept for good) and a **Business case and feasibility study** offer. Review: **Win rate by offer** and **Deliveries** (on-time rate from the retainer calendar's due dates and deliverables added by hand) |
+
+## 66. Market entry narrowed; months 7–12 tools (5 December 2026)
+
+| Area | What changed |
+| --- | --- |
+| Market entry practice | "Market representation and implementation" and "Partner, distributor and site search" are drafts (off the site), as the assessment recommended until a partner network exists. Their four addresses redirect (301) to the market-entry hub (`_redirects`). The hub's hero, situation line, bullets and description, the homepage's market-entry points, the service finder and the Sales-proposals related service now describe assessment, entry options, the business case and the board paper, with set-up and licensing by specialist firms. The credentials PDFs leave draft services out and were regenerated |
+| Tools 1.18.0 | Proposals: **Indonesia entry decision pack** offer; **renewal** (`proposals.html?renew=REF`) drafts the next term of a retainer with its calendar refilled. Review: the year against the scenarios (bands, run rate), recurring revenue with retainer terms and renewals due, workload by person against working days (Log time has **Who**). Month arithmetic clamps to the end of the month |

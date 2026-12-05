@@ -102,3 +102,36 @@ export function deliveries(proposals, records = {}, manual = [], on) {
   const done = rows.filter((r) => r.delivered), onTime = done.filter((r) => r.status === "on time").length;
   return { rows: rows.sort((a, b) => (a.due < b.due ? -1 : 1)), delivered: done.length, onTime, rate: done.length ? Math.round((onTime / done.length) * 100) : null, overdue: rows.filter((r) => r.status === "overdue").length };
 }
+
+/* ---------- months 7–12: recurring revenue, retainer renewals, workload, the year against the scenarios ---------- */
+OFFER_NAMES.entryPack = "Entry decision pack";
+// months later or earlier, keeping the day but never running past the end of the target month (31 May − 3 months = 28 Feb)
+const addMonths = (iso, n) => { const [y, m, d] = iso.split("-").map(Number), last = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate(); return new Date(Date.UTC(y, m - 1 + n, Math.min(d, last))).toISOString().slice(0, 10); };
+const daysBetween = (a, b) => Math.round((new Date(`${b}T00:00:00Z`) - new Date(`${a}T00:00:00Z`)) / 86400000);
+
+// The share of revenue (before VAT) in the period that comes from retainers.
+export function recurring(reg, from, to) {
+  const rows = reg.filter((r) => between(r.date, from, to)), total = rows.reduce((a, r) => a + r.revenue, 0), ret = rows.filter((r) => r.offer === "retainer").reduce((a, r) => a + r.revenue, 0);
+  return { total, retainer: ret, share: total ? Math.round((ret / total) * 100) : null };
+}
+// Won retainers with their term, and whether renewal is due (within 60 days of the end, or up to 30 days past it).
+export function retainers(proposals, on) {
+  return Object.values(proposals).filter((p) => p.offer === "retainer" && p.status?.state === "won").map((p) => { const end = addMonths(p.date, Number(p.months) || 12), left = daysBetween(on, end), renewed = Object.values(proposals).some((q) => q.renewalOf === p.ref);
+    return { ref: p.ref, client: p.client?.company || "", start: p.date, end, daysLeft: left, active: left >= 0, renewed, renewalDue: !renewed && left <= 60 && left >= -30 }; }).sort((a, b) => (a.end < b.end ? -1 : 1));
+}
+// Working days (Monday to Friday) in a period.
+export function workingDaysIn(from, to) { let n = 0; for (let d = from; d <= to; d = new Date(new Date(`${d}T00:00:00Z`).getTime() + 86400000).toISOString().slice(0, 10)) { const w = new Date(`${d}T00:00:00Z`).getUTCDay(); if (w && w !== 6) n++; } return n; }
+// Days logged by person, and the founder's billable share of the working days in the period.
+export function workload(time, from, to, founder = "Founder") {
+  const by = {}; for (const t of time) if (between(t.date, from, to)) { const w = (t.who || founder).trim() || founder; by[w] = (by[w] || 0) + (Number(t.days) || 0); }
+  const avail = workingDaysIn(from, to), fDays = by[founder] || 0, total = Object.values(by).reduce((a, b) => a + b, 0);
+  return { people: Object.entries(by).map(([who, days]) => ({ who, days })).sort((a, b) => b.days - a.days), available: avail, founderDays: fDays, founderShare: avail ? Math.round((fDays / avail) * 100) : null, benchShare: total ? Math.round(((total - fDays) / total) * 100) : null };
+}
+// The assessment's twelve-month scenarios (revenue before VAT) and where the business is tracking.
+export const SCENARIOS = [{ key: "conservative", name: "Conservative", revenue: 280000000 }, { key: "base", name: "Base", revenue: 1080000000 }, { key: "optimistic", name: "Optimistic", revenue: 2270000000 }];
+export function yearTrack(reg, on) {
+  const from12 = addMonths(on, -12), from3 = addMonths(on, -3), last12 = reg.filter((r) => r.date > from12 && r.date <= on).reduce((a, r) => a + r.revenue, 0), last3 = reg.filter((r) => r.date > from3 && r.date <= on).reduce((a, r) => a + r.revenue, 0), runRate = last3 * 4;
+  // where a figure sits among the scenarios: below the first, between two, or above the last
+  const band = (v) => { const [c, b, o] = SCENARIOS; return v < c.revenue ? { key: "below", text: "below the conservative scenario" } : v < b.revenue ? { key: "c-b", text: "between the conservative and base scenarios" } : v < o.revenue ? { key: "b-o", text: "between the base and optimistic scenarios" } : { key: "above", text: "at or above the optimistic scenario" }; };
+  return { last12, runRate, bandLast12: band(last12), bandRunRate: band(runRate), scenarios: SCENARIOS };
+}

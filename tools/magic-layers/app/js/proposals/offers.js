@@ -148,6 +148,41 @@ export const OFFERS = [
     schedule: [{ label: B("On acceptance of this proposal", "Pada saat proposal ini diterima"), pct: 50 }, { label: B("On delivery of the final paper", "Pada saat makalah final diserahkan"), pct: 50 }],
   },
   {
+    key: "entryPack", basis: "fixed", planFee: null,
+    name: B("Indonesia entry decision pack", "Paket keputusan masuk pasar Indonesia"),
+    subjectHint: B("the decision on entering Indonesia with the new product line", "keputusan masuk ke Indonesia dengan lini produk baru"),
+    objective: B("To give your board {subject}: the market evidence, the entry options compared, the business case for the preferred option and a first-year plan, in one paper your headquarters can test.",
+      "Memberikan kepada dewan Anda {subject}: bukti pasar, perbandingan opsi masuk, kajian bisnis untuk opsi terpilih dan rencana tahun pertama, dalam satu makalah yang dapat diuji kantor pusat Anda."),
+    deliverables: [
+      B("Market assessment: demand, customers, competitors and prices, with every source named", "Penilaian pasar: permintaan, pelanggan, pesaing dan harga, dengan setiap sumber disebutkan"),
+      B("Regulatory and licensing map, prepared with the law firm named in this proposal", "Peta regulasi dan perizinan, disusun bersama firma hukum yang disebut dalam proposal ini"),
+      B("Entry options compared: own company, partner or distributor, acquisition or joint venture", "Perbandingan opsi masuk: perusahaan sendiri, mitra atau distributor, akuisisi atau usaha patungan"),
+      B("Business case for the preferred option, to our modelling standard", "Kajian bisnis untuk opsi terpilih, sesuai standar pemodelan kami"),
+      B("Board paper and first-year plan", "Makalah dewan dan rencana tahun pertama"),
+    ],
+    steps: [
+      { title: B("Questions and scope", "Pertanyaan dan lingkup"), text: B("The questions the board must answer, the options in scope, and the data request.", "Pertanyaan yang harus dijawab dewan, opsi dalam lingkup, dan permintaan data."), when: null },
+      { title: B("Market and regulation", "Pasar dan regulasi"), text: B("Market assessment, and the regulatory and licensing map with the law firm.", "Penilaian pasar, serta peta regulasi dan perizinan bersama firma hukum."), when: null },
+      { title: B("Options and business case", "Opsi dan kajian bisnis"), text: B("Options compared on cost, time, control and risk; the business case for the preferred one.", "Opsi dibandingkan dari sisi biaya, waktu, kendali dan risiko; kajian bisnis untuk opsi terpilih."), when: null },
+      { title: B("Board paper", "Makalah dewan"), text: B("The paper and the first-year plan; presentation to the board or headquarters if you wish.", "Makalah dan rencana tahun pertama; presentasi kepada dewan atau kantor pusat bila diinginkan."), when: null },
+    ],
+    inputs: [
+      B("Your strategy for the region, the products in scope and the budget envelope", "Strategi Anda untuk kawasan, produk dalam lingkup, dan batas anggaran"),
+      B("Product, cost and pricing data for the business case", "Data produk, biaya dan harga untuk kajian bisnis"),
+      B("A sponsor at headquarters who signs off the scope and the paper", "Sponsor di kantor pusat yang menyetujui lingkup dan makalah"),
+    ],
+    assumptions: [
+      B("The law firm's fees are agreed and paid separately unless included above.", "Biaya firma hukum disepakati dan dibayar terpisah kecuali tercantum di atas."),
+      B("Market data comes from public and purchased sources named in the paper; interviews are included only if listed above.", "Data pasar berasal dari sumber publik dan sumber berbayar yang disebut dalam makalah; wawancara termasuk hanya bila tercantum di atas."),
+    ],
+    exclusions: [
+      B("Legal opinions, which come from the law firm.", "Pendapat hukum, yang diberikan oleh firma hukum."),
+      B("Company set-up, licensing applications and compliance, which a corporate-services firm handles.", "Pendirian perusahaan, pengajuan perizinan dan kepatuhan, yang ditangani oleh firma jasa korporasi."),
+      B("Representing your company in the market or searching for partners and sites.", "Mewakili perusahaan Anda di pasar atau mencari mitra dan lokasi."),
+    ],
+    schedule: [{ label: B("On acceptance of this proposal", "Pada saat proposal ini diterima"), pct: 50 }, { label: B("On delivery of the board paper", "Pada saat makalah dewan diserahkan"), pct: 50 }],
+  },
+  {
     key: "retainer", basis: "monthly", planFee: 35000000, months: 12,
     name: B("Earnings-call retainer", "Retainer paparan kinerja"),
     subjectHint: B("the quarterly results and investor communications", "presentasi hasil triwulanan dan komunikasi investor"),

@@ -1,6 +1,6 @@
 // Business review — the screen. Reads the Pipeline, Proposals and invoice data kept in this browser by the other tabs;
 // keeps days logged, payments received and the plan's targets in its own storage.
-import { funnel, weeklyTouches, register, revenue, dayRates, followOn, concentration, scorecard, PLAN, OFFER_NAMES, winRates, deliveries } from "./model.js";
+import { funnel, weeklyTouches, register, revenue, dayRates, followOn, concentration, scorecard, PLAN, OFFER_NAMES, winRates, deliveries, recurring, retainers, workload, yearTrack } from "./model.js";
 import { money } from "../proposals/words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -27,13 +27,15 @@ function buildForm() {
   r0.appendChild(field("From", inp("date", S.from, (v) => { S.from = v; render(); }))); r0.appendChild(field("To", inp("date", S.to, (v) => { S.to = v; render(); }))); b0.appendChild(r0);
   b0.appendChild(el("p", "pk__hint", "The plan's first 90 days by default. The funnel counts every account in the Pipeline.")); d0.appendChild(b0); f.appendChild(d0);
   const d1 = el("details"); d1.open = true; d1.appendChild(el("summary", "", "Log time")); const b1 = el("div", "pk__body");
-  const t = { date: today(), ref: "", days: "", note: "" }; const sel = el("select"); sel.appendChild(Object.assign(el("option", "", "Choose the engagement (proposal)"), { value: "" }));
+  const t = { date: today(), ref: "", days: "", note: "", who: "Founder" }; const sel = el("select"); sel.appendChild(Object.assign(el("option", "", "Choose the engagement (proposal)"), { value: "" }));
   for (const p of Object.values(proposals).sort((a, b) => (b.updated || 0) - (a.updated || 0))) sel.appendChild(Object.assign(el("option", "", `${p.ref} · ${p.client?.company || "no client"} · ${OFFER_NAMES[p.offer] || p.offer}`), { value: p.ref }));
   sel.addEventListener("change", () => { t.ref = sel.value; }); b1.appendChild(field("Engagement", sel, "Days are counted against the proposal's reference, the same reference its invoices carry."));
   const r1 = el("div", "pk__row"); r1.appendChild(field("Date", inp("date", t.date, (v) => { t.date = v; }))); r1.appendChild(field("Days (0.5 = half a day)", inp("number", "", (v) => { t.days = v; }, { step: "0.25", min: 0 }))); b1.appendChild(r1);
+  const who = inp("text", "Founder", (v) => { t.who = v; }, { ph: "Founder" }); who.setAttribute("list", "rv-people"); const dl = el("datalist"); dl.id = "rv-people"; for (const n of [...new Set(["Founder", ...S.time.map((x) => x.who).filter(Boolean)])]) dl.appendChild(Object.assign(el("option"), { value: n })); b1.appendChild(dl);
+  b1.appendChild(field("Who", who, "Founder, or the bench member's name: the Review tab shows how much of the work the founder carries."));
   b1.appendChild(field("What (optional)", inp("text", "", (v) => { t.note = v; }, { ph: "Storyboard, design, review, session…" })));
   const add = el("button", "btn btn--primary", "Add"); add.type = "button"; add.addEventListener("click", () => { const days = Number(t.days); if (!t.ref || !(days > 0)) { toast("Choose the engagement and enter the days.", "error"); return; }
-    const p = proposals[t.ref]; S.time.push({ id: Math.random().toString(36).slice(2, 9), date: t.date, ref: t.ref, client: p?.client?.company || "", offer: p?.offer || "", days, note: t.note.trim() }); save(); buildForm(); render(); toast("Time logged."); });
+    const p = proposals[t.ref]; S.time.push({ id: Math.random().toString(36).slice(2, 9), date: t.date, ref: t.ref, client: p?.client?.company || "", offer: p?.offer || "", days, note: t.note.trim(), who: (t.who || "Founder").trim() || "Founder" }); save(); buildForm(); render(); toast("Time logged."); });
   b1.appendChild(add); d1.appendChild(b1); f.appendChild(d1);
   const d2 = el("details"); d2.appendChild(el("summary", "", "Targets")); const b2 = el("div", "pk__body");
   for (const [k, label] of [["approaches", "Approaches"], ["conversations", "Conversations"], ["audits", "Deck Audits"], ["builds", "Builds"], ["retainers", "Retainers"], ["invoiced", "Revenue invoiced (Rp)"], ["dayRate", "Effective day rate (Rp)"], ["followOn", "Audit to follow-on (%)"]])
@@ -82,6 +84,23 @@ function render() {
   c5.appendChild(table(["Audit clients", "Followed on", "Rate"], [[String(fo.audits), String(fo.converted), fo.rate == null ? "—" : `${fo.rate}%`]], [0, 1, 2]));
   read2(c5, fo.audits < 3 ? "Too few audits yet to judge." : fo.rate < S.plan.followOn ? "The audit is not leading to further work: propose the next deck within two working days of every audit, tied to the client's date." : "Audits are leading to further work as planned: the entry offer is doing its job.");
   grid.appendChild(c5);
+  // the year: recurring revenue and renewals, workload, the scenarios
+  const yr = yearTrack(reg, on), c10 = card("The year against the scenarios", "Revenue before VAT in the last twelve months, and the run rate (the last three months times four), against the assessment's twelve-month scenarios.");
+  const k10 = el("div", "rv__kpis"); for (const [l, v] of [["Last twelve months", rp(yr.last12)], ["Run rate", rp(yr.runRate)], ...yr.scenarios.map((x) => [`${x.name} scenario`, rp(x.revenue)])]) { const x = el("div", "rv__kpi"); x.appendChild(el("span", "", l)); x.appendChild(el("b", "", v)); k10.appendChild(x); } c10.appendChild(k10);
+  read2(c10, !yr.last12 ? "No revenue yet." : `The last twelve months are ${yr.bandLast12.text}; the run rate is ${yr.bandRunRate.text}.${["b-o", "above"].includes(yr.bandRunRate.key) ? " Above base: the founder's time is the limit, so the first hire belongs on the agenda." : ["below", "c-b"].includes(yr.bandRunRate.key) ? " Below base: revisit segments and the offer before adding cost." : ""}`);
+  b.appendChild(c10);
+  const g2 = el("div", "rv__grid"); b.appendChild(g2);
+  const rc = recurring(reg, S.from, S.to), rts = retainers(proposals, on), c11 = card("Recurring revenue", "Revenue from retainers in the period, and every won retainer's term. The plan for months 7–12: half of revenue recurring, three to five retainers.");
+  const k11 = el("div", "rv__kpis"); for (const [l, v] of [["Recurring share", rc.share == null ? "—" : `${rc.share}%`], ["Active retainers", String(rts.filter((r) => r.active).length)], ["Renewals due", String(rts.filter((r) => r.renewalDue).length)]]) { const x = el("div", "rv__kpi"); x.appendChild(el("span", "", l)); x.appendChild(el("b", "", v)); k11.appendChild(x); } c11.appendChild(k11);
+  if (rts.length) c11.appendChild(table(["Client", "Term", "Ends in", ""], rts.map((r) => { const act = r.renewed ? el("span", "rv__tag rv__tag--paid", "renewal drafted") : r.renewalDue ? Object.assign(el("a", "btn", "Prepare renewal"), { href: `/proposals.html?renew=${encodeURIComponent(r.ref)}` }) : el("span", "rv__empty", r.active ? "" : "ended"); return [r.client, `${fmt(r.start)} to ${fmt(r.end)}`, r.daysLeft >= 0 ? `${r.daysLeft} days` : `ended ${-r.daysLeft} days ago`, act]; }), [2]));
+  else c11.appendChild(el("p", "rv__empty", "Retainers appear here when a retainer proposal is marked Won."));
+  read2(c11, rc.share == null ? "No revenue in the period yet." : rc.share >= 50 ? "Half or more of revenue is recurring: the base is predictable enough to plan capacity on." : "Less than half of revenue is recurring: convert season clients to annual retainers before adding one-off work.");
+  g2.appendChild(c11);
+  const wl = workload(S.time, S.from, S.to), c12 = card("Workload", `Days logged by person in the period, against ${wl.available} working days. Plan: the founder billable no more than 60% of working days, so selling and running the firm still happen.`);
+  if (wl.people.length) c12.appendChild(table(["Who", "Days"], wl.people.map((x) => [x.who, String(x.days)]), [1]));
+  const k12 = el("div", "rv__kpis"); for (const [l, v] of [["Founder billable", wl.founderShare == null ? "—" : `${wl.founderShare}%`], ["Done by the bench", wl.benchShare == null ? "—" : `${wl.benchShare}%`]]) { const x = el("div", "rv__kpi"); x.appendChild(el("span", "", l)); x.appendChild(el("b", "", v)); k12.appendChild(x); } c12.appendChild(k12);
+  read2(c12, wl.founderShare == null || !wl.founderDays ? "Log days with who did them to see this." : wl.founderShare > 60 ? "The founder is billable more than 60% of working days: move production to the bench, or plan the first hire if the base case holds." : "Founder workload is within the plan.");
+  g2.appendChild(c12);
   // win rate by offer
   const wr = winRates(proposals), c8 = card("Win rate by offer", "From each proposal's status in the Proposals tab (Sent, Won, Lost, Withdrawn). The evidence for the pricing review.");
   const REASON = { price: "price", timing: "timing", scope: "scope", competitor: "another firm", nodecision: "no decision", other: "other", unstated: "unstated" };
@@ -118,7 +137,7 @@ function render() {
   b.appendChild(c6);
   // time log
   const c7 = card("Time logged");
-  if (S.time.length) c7.appendChild(table(["Date", "Engagement", "Client", "Days", "What", ""], [...S.time].sort((a, b) => (a.date < b.date ? 1 : -1)).map((t) => { const del = el("button", "rv__del", "✕"); del.type = "button"; del.title = "Remove"; del.addEventListener("click", () => { S.time = S.time.filter((x) => x.id !== t.id); save(); render(); }); return [fmt(t.date), t.ref, t.client, String(t.days), t.note, del]; }), [3]));
+  if (S.time.length) c7.appendChild(table(["Date", "Engagement", "Client", "Who", "Days", "What", ""], [...S.time].sort((a, b) => (a.date < b.date ? 1 : -1)).map((t) => { const del = el("button", "rv__del", "✕"); del.type = "button"; del.title = "Remove"; del.addEventListener("click", () => { S.time = S.time.filter((x) => x.id !== t.id); save(); render(); }); return [fmt(t.date), t.ref, t.client, t.who || "Founder", String(t.days), t.note, del]; }), [4]));
   else c7.appendChild(el("p", "rv__empty", "Nothing logged yet."));
   b.appendChild(c7);
   document.documentElement.dataset.rendered = String(Date.now());

@@ -1,12 +1,12 @@
 {
   "marketEntry": {
     "metaDescription": {
-      "en": "Indonesia market entry and localization strategy: market assessment, entry strategy, partner and site search, localization and market representation.",
-      "id": "Strategi masuk pasar dan lokalisasi Indonesia: penilaian pasar, strategi masuk, pencarian mitra dan lokasi, lokalisasi, dan representasi pasar."
+      "en": "Indonesia market entry and localization strategy: market assessment, entry options, the business case and board paper, localization and go-to-market.",
+      "id": "Strategi masuk pasar dan lokalisasi Indonesia: penilaian pasar, opsi masuk, kajian bisnis dan makalah dewan, lokalisasi serta go-to-market."
     },
     "situationLine": {
-      "en": "From \"should we?\" to first local revenue, with a partner and a site you have vetted.",
-      "id": "Dari \"perlukah kami?\" hingga pendapatan lokal pertama, dengan mitra dan lokasi yang telah Anda uji."
+      "en": "From \"should we?\" to a decision your board can defend, and a plan for the first year.",
+      "id": "Dari \"perlukah kami?\" hingga keputusan yang dapat dipertanggungjawabkan di hadapan dewan, dan rencana untuk tahun pertama."
     },
     "doorBullets": [
       {
@@ -14,12 +14,12 @@
         "id": "Penilaian pasar dan strategi masuk"
       },
       {
-        "en": "Partner, distributor and site search with diligence",
-        "id": "Pencarian mitra, distributor, dan lokasi dengan uji tuntas"
+        "en": "Entry options compared, with the business case",
+        "id": "Opsi masuk dibandingkan, beserta kajian bisnisnya"
       },
       {
-        "en": "Market representation until your own team is in place",
-        "id": "Representasi pasar hingga tim Anda sendiri siap"
+        "en": "A board paper your headquarters can test",
+        "id": "Makalah dewan yang dapat diuji kantor pusat Anda"
       }
     ],
     "hero": {
@@ -28,13 +28,13 @@
         "id": "Masuk ke Indonesia dengan keputusan yang dapat dipertanggungjawabkan di hadapan dewan."
       },
       "text": {
-        "en": "For regional headquarters, fund operating partners and leadership teams deciding whether, how and with whom to enter or expand in Indonesia. We assess the market, build the entry case, find and vet the partner or site, and stay as your senior local presence until your own team is in place.",
-        "id": "Untuk kantor pusat regional, operating partner dana investasi, dan tim kepemimpinan yang memutuskan apakah, bagaimana, dan dengan siapa memasuki atau memperluas bisnis di Indonesia. Kami menilai pasar, menyusun kajian masuk, mencari dan menguji mitra atau lokasi, dan menjadi kehadiran senior lokal Anda hingga tim Anda sendiri siap."
+        "en": "For regional headquarters, fund operating partners and leadership teams deciding whether and how to enter or expand in Indonesia. We assess the market, compare the entry options, and build the business case and the board paper your headquarters will test. Company set-up and licensing are handled by specialist firms.",
+        "id": "Untuk kantor pusat regional, mitra operasional dana, dan tim kepemimpinan yang memutuskan apakah dan bagaimana masuk atau berekspansi di Indonesia. Kami menilai pasar, membandingkan opsi masuk, serta menyusun kajian bisnis dan makalah dewan yang akan diuji kantor pusat Anda. Pendirian perusahaan dan perizinan ditangani oleh firma spesialis."
       },
       "photo": "/assets/img/photos/hero-market-entry.webp",
       "textM": {
-        "en": "For leadership teams deciding whether, how and with whom to enter Indonesia. We assess the market, build the case, vet the partner or site, and stay as your senior local presence until your team is in place.",
-        "id": "Untuk tim kepemimpinan yang memutuskan apakah, bagaimana, dan dengan siapa memasuki Indonesia. Kami menilai pasar, menyusun kajian, menguji mitra atau lokasi, dan menjadi kehadiran senior lokal Anda hingga tim Anda siap."
+        "en": "Market assessment, entry options, the business case and the board paper. Set-up and licensing by specialist firms.",
+        "id": "Penilaian pasar, opsi masuk, kajian bisnis, dan makalah dewan. Pendirian dan perizinan oleh firma spesialis."
       }
     },
     "servicesTitle": {

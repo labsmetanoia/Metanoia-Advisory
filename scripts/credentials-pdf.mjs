@@ -12,7 +12,7 @@ const em = (s) => esc(s).replace(/\*(.+?)\*/g, "<em>$1</em>");
 const json = (p) => JSON.parse(readFileSync(p, "utf8"));
 const cfg = json("site.config.json");
 const home = json("content/pages/home.json"), hubs = json("content/pages/hubs.json"), about = json("content/pages/about.json"), faq = json("content/pages/faq.json"), contact = json("content/pages/contact.json");
-const services = readdirSync("content/services").filter((f) => f.endsWith(".json")).map((f) => json(`content/services/${f}`)).sort((a, b) => (a.order || 0) - (b.order || 0));
+const services = readdirSync("content/services").filter((f) => f.endsWith(".json")).map((f) => json(`content/services/${f}`)).filter((s) => !s.draft)   /* drafts are not offered */.sort((a, b) => (a.order || 0) - (b.order || 0));
 const practiceNames = {
   marketEntry: { en: "Indonesia Market Entry & Localization Strategy", id: "Strategi Masuk Pasar & Lokalisasi Indonesia" },
   advisory: { en: "Strategy & Financial Analysis", id: "Strategi & Analisis Keuangan" },

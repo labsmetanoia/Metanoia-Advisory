@@ -244,6 +244,14 @@ function start() {
   S.s = loadSettings(); S.p = read(KEY.current, null) || fresh();
   buildForm(); buildSettings(); render();
   $("btn-invoice").addEventListener("click", openInvoice);
+  // ?renew=REF (from the Review tab): a new proposal for the next term, with the same client, offer, scope and fee
+  const renewRef = new URLSearchParams(location.search).get("renew"), prev = renewRef && read(KEY.saved, {})[renewRef];
+  if (prev) { const n = fresh(prev.offer), keep = ["mode", "currency", "fee", "months", "client", "subject", "situation", "team", "deliverables", "inputs", "assumptions", "exclusions", "schedule", "payment", "fyeMonth"];
+    // copied over the new proposal's defaults, so an older or partial record never leaves a field missing
+    for (const k of keep) if (prev[k] !== undefined) { const v = JSON.parse(JSON.stringify(prev[k])); n[k] = v && typeof v === "object" && !Array.isArray(v) && n[k] && typeof n[k] === "object" && !Array.isArray(n[k]) ? { ...n[k], ...v } : v; }
+    const end = new Date(`${prev.date}T00:00:00`); end.setMonth(end.getMonth() + (Number(prev.months) || 12)); n.date = end.toISOString().slice(0, 10) < n.date ? n.date : end.toISOString().slice(0, 10);
+    n.steps = prev.fyeMonth ? [...prev.steps.filter((x) => !x.due).filter((x) => /set-up|persiapan/i.test(`${x.title.en} ${x.title.id}`)), ...seasonSteps(prev.fyeMonth, n.date), ...prev.steps.filter((x) => !x.due && /review|evaluasi/i.test(`${x.title.en} ${x.title.id}`))] : JSON.parse(JSON.stringify(prev.steps));
+    n.renewalOf = prev.ref; S.p = n; save(); history.replaceState(null, "", location.pathname); buildForm(); render(); toast(`Renewal of ${prev.ref} drafted as ${n.ref}, starting ${n.date}. Check the fee and the dates before sending.`); }
   $("btn-new").addEventListener("click", () => { S.p = fresh(S.p.offer); buildForm(); render(); toast(`New proposal ${S.p.ref}.`); });
   $("btn-settings").addEventListener("click", () => { buildSettings(); $("settings").showModal(); });
   $("settings").addEventListener("close", () => { buildForm(); render(); });

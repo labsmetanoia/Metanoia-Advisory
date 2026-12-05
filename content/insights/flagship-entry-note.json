@@ -44,7 +44,6 @@
   "chart": "chart-fdi-share",
   "pdf": "",
   "relatedServices": [
-    "me-assessment",
-    "me-partner-search"
+    "me-assessment"
   ]
 }
