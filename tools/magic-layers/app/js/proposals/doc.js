@@ -11,7 +11,7 @@ const copy = (v) => JSON.parse(JSON.stringify(v ?? null));
 export const DEFAULT_SETTINGS = {
   tradingName: "Metanoia Advisory", legalName: "", address: "Jakarta, Indonesia", email: "", phone: "", taxId: "",
   signatory: "", signatoryTitle: "", days: 14, notice: 30, validDays: 30, vatRate: "",
-  bankName: "", bankAccount: "", bankHolder: "", forum: { en: "", id: "" }, meterai: true, reviewed: false, counter: 0, acceptUrl: "https://www.metanoiaadvisors.com",
+  bankName: "", bankAccount: "", bankHolder: "", forum: { en: "", id: "" }, meterai: true, reviewed: false, counter: 0, invoiceCounter: 0, acceptUrl: "https://www.metanoiaadvisors.com",
 };
 
 export const LABELS = {

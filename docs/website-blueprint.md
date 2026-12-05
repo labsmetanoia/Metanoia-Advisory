@@ -1000,3 +1000,13 @@ The site was in neither Google's nor Bing's index. Causes found and fixed in the
 | The bare domain and `*.pages.dev` served indexable duplicates | `_headers`: `X-Robots-Tag: noindex` on `https://metanoiaadvisors.com/*` and the pages.dev hosts (each page's canonical already named www). A 301 from the bare domain is a dashboard step |
 | Structured data had no stable identity, no logo and only one name | `components/org-ld.njk`: one `@id` for the organisation on the root and home pages, `alternateName` "Metanoia Advisors" (`site.config.json` → `alternateNames`), logo, image, LinkedIn when set |
 | No search engine had been told about the site | `site.config.json` → `searchConsole.google` / `.bing` print verification meta tags; `docs/operations-playbook.md` §4a lists the dashboard steps (Search Console, Bing Webmaster Tools, Crawler Hints, the apex redirect, profiles) |
+
+## 62. First real decks; invoices (5 December 2026)
+
+Local tools 1.14.0.
+
+| Area | What changed |
+| --- | --- |
+| Deck Auditor, from real decks | Four results presentations of a listed bank (read as PDFs) were run through the Auditor. Every "figure shown with two values" finding (5) and every repeated-title finding was a false alarm, and several titles were misread. Fixed in `app/js/audit/pptx.js` and `checks.js`: a figure on its own ("~63%") is never a title, while one-word titles ("Agenda") still are; section dividers that repeat the agenda need no title; "(1/2)", "(cont.)" and "(lanjutan)" pages continue one point; a five-word title with a figure, or with a results verb ("driven", "increased", "recorded"…), states a conclusion; density counts words with letters, not table figures; a figure is compared only with the same metric on a page about the same subject or on a summary page, never two series on one page. `test/real-deck-lessons.mjs` reproduces each case. The decks are not stored in the repository |
+| Invoices | `app/js/proposals/invoice.js` and the **Invoice** dialog in the Proposals tab (see the tools README) |
+| Still needed | 15–20 decks from smaller companies and other sectors before the website's deck check goes live; it stays in preview |

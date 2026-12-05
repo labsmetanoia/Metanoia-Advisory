@@ -142,7 +142,8 @@ export function finishDeck(deck) {
     const texts = s.shapes.filter((x) => x.kind === "text" && x.text);
     let title = texts.find((x) => x.role === "title") || null, inferred = false;
     if (!title) { // decks built without placeholders: the largest type in the upper third is the title
-      const cands = texts.filter((x) => x.hasBox && x.y < deck.height * 0.36 && x.text.length >= 3 && x.role === "other" && (x.size || 0) >= 14);
+      // a figure on its own ("~63%", "+12.5%") is a callout, not a title: a title carries a word of three letters or more
+      const cands = texts.filter((x) => x.hasBox && x.y < deck.height * 0.36 && x.text.length >= 3 && x.role === "other" && (x.size || 0) >= 14 && /\p{L}{3,}/u.test(x.text));
       if (cands.length) { const big = Math.max(...cands.map((c) => c.size || 0)); title = cands.filter((c) => (c.size || 0) >= big * 0.92).sort((a, b) => b.text.length - a.text.length)[0]; inferred = true; }
     }
     if (!title && s.index === 1) { const any = texts.filter((x) => x.text.length >= 3 && x.size); if (any.length) { title = any.sort((a, b) => b.size - a.size)[0]; inferred = true; } }   // a cover carries its title anywhere on the page
@@ -150,6 +151,7 @@ export function finishDeck(deck) {
     s.title = title ? { text: title.text.replace(/\s*\n\s*/g, " ").trim(), shapeId: title.id, inferred } : null;
     s.text = s.shapes.map((x) => x.text).filter(Boolean).join("\n");
     s.words = (s.text.match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu) || []).length;
+    s.textWords = (s.text.match(/\p{L}[\p{L}\p{N}'’.-]*/gu) || []).length;   // words with letters: a table of figures is not prose
   }
   return deck;
 }

@@ -196,6 +196,10 @@ Each proposal gets a reference (MA/P/year/month/number) and is kept in this brow
 
 **Before the first proposal goes out.** The standard terms in `app/js/proposals/terms.js` are a working draft. Until **The standard terms have been reviewed by our counsel** is ticked in Settings, every document says on its cover and in its footer that it is a draft for review by counsel. Save any proposal as Word and send it to counsel with these questions: the legal entity that signs; the liability cap; tax wording (VAT, withholding); the prevailing language; how disputes are settled (court or arbitration, and where); stamp duty (*meterai*) on signed copies; acceptance by email; and the notice period. Put counsel's final wording into `terms.js` in both languages, then tick the box.
 
+### Invoices
+
+Once a proposal is accepted, **Invoice** (Proposals tab) issues one invoice per instalment, or per month for a retainer: numbered INV/YYYY/MM/NNN from a counter in Settings, dated, with the due date from the payment days, in Indonesian, English or both, with the amount in words, VAT when a rate is set in Settings, a request for the PPh 23 withholding slip, and, when VAT is charged, a note that the Faktur Pajak is issued separately in the tax system. It will not save until the firm's legal name, address and bank details are in Settings. Save it, open it and print to PDF. Issued invoices are listed in this browser so the numbers stay in sequence, and an instalment already invoiced is marked.
+
 ## Benchmark
 
 The **Benchmark** tab runs the Deck Auditor over many decks and counts the results, for a study such as "what 40 public-expose decks tell investors".

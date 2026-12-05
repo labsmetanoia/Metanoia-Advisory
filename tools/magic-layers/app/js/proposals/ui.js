@@ -5,6 +5,7 @@ import { DEFAULT_SETTINGS, newProposal, makeRef, problems, proposalHtml, totals 
 import { proposalDocx } from "./docx.js";
 import { money, moneyWords, parseAmount, CURRENCIES } from "./words.js";
 import { decodeBrief, proposalFromBrief } from "./brief.js";
+import { billable, invoiceModel, invoiceProblems, invoiceHtml, invoiceNumber } from "./invoice.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -181,9 +182,41 @@ function importBrief(text) {
 }
 
 /* ---------- start ---------- */
+/* ---------- invoices ---------- */
+// One invoice per instalment or month, numbered INV/YYYY/MM/NNN from a counter in Settings; each saved invoice is kept
+// in a list in this browser (number, date, client, total) so the numbers stay in sequence.
+function openInvoice() {
+  const p = S.p, f = $("invoice-form"); f.textContent = "";
+  const items = billable(p, S.s), sent = read("proposals:invoices", []), today = new Date().toISOString().slice(0, 10);
+  const st = { keys: new Set(), date: today, number: invoiceNumber(today, (Number(S.s.invoiceCounter) || 0) + 1), clientTaxId: "", lang: p.mode === "bi" ? "bi" : p.mode === "id" ? "id" : "en" };
+  f.appendChild(el("h2", "", `Invoice for ${p.client.company || "this proposal"}`));
+  f.appendChild(el("p", "pk__hint", `Proposal ${p.ref}. Choose what this invoice covers. The amounts are before VAT${vatOn() ? `; VAT ${S.s.vatRate}% is added` : ""}.`));
+  const list = el("div", "pk__body"); const done = new Set(sent.filter((x) => x.ref === p.ref).flatMap((x) => x.keys || []));
+  for (const it of items) { const l = el("label", "check"), i = el("input"); i.type = "checkbox"; i.addEventListener("change", () => { if (i.checked) st.keys.add(it.key); else st.keys.delete(it.key); upd(); }); l.appendChild(i); l.appendChild(el("span", "", `${it.label.en} — ${money(it.amount, p.currency || "IDR", "en")}${done.has(it.key) ? " (invoiced before)" : ""}`)); list.appendChild(l); }
+  if (!items.length) list.appendChild(el("p", "pk__error", "This proposal has no instalments or months to invoice."));
+  f.appendChild(list);
+  const row = el("div", "pk__row");
+  const di = el("input"); di.type = "date"; di.value = st.date; di.addEventListener("input", () => { st.date = di.value; if (!numEdited) { st.number = invoiceNumber(st.date || today, (Number(S.s.invoiceCounter) || 0) + 1); ni.value = st.number; } upd(); }); row.appendChild(field("Invoice date", di));
+  let numEdited = false; const ni = el("input"); ni.type = "text"; ni.value = st.number; ni.addEventListener("input", () => { numEdited = true; st.number = ni.value.trim(); upd(); }); row.appendChild(field("Invoice number", ni)); f.appendChild(row);
+  const ti = el("input"); ti.type = "text"; ti.placeholder = "00.000.000.0-000.000"; ti.addEventListener("input", () => { st.clientTaxId = ti.value; upd(); }); f.appendChild(field("Client's NPWP (optional)", ti, "Many companies ask for their tax number on the invoice."));
+  const ls = el("select"); for (const [v, t] of [["bi", "Bilingual"], ["id", "Bahasa Indonesia"], ["en", "English"]]) { const o = el("option", "", t); o.value = v; ls.appendChild(o); } ls.value = st.lang; ls.addEventListener("change", () => { st.lang = ls.value; upd(); }); f.appendChild(field("Language", ls));
+  const err = el("ul", "pk__error"); f.appendChild(err);
+  const foot = el("footer"), c = el("button", "btn", "Cancel"); c.type = "button"; c.addEventListener("click", () => $("invoice").close());
+  const go = el("button", "btn btn--primary", "Save invoice"); go.type = "button"; foot.appendChild(c); foot.appendChild(go); f.appendChild(foot);
+  const model = () => invoiceModel(p, S.s, { number: st.number, date: st.date, keys: [...st.keys], clientTaxId: st.clientTaxId, lang: st.lang });
+  function upd() { const m = model(), pr = invoiceProblems(m); err.textContent = ""; for (const x of pr) err.appendChild(el("li", "", x)); go.disabled = pr.length > 0; go.textContent = m.total ? `Save invoice: ${money(m.total, m.cur, "en")}` : "Save invoice"; }
+  go.addEventListener("click", () => { const m = model(); if (invoiceProblems(m).length) return; if (sent.some((x) => x.number === m.number) && !confirm(`Invoice ${m.number} was saved before. Save it again with the same number?`)) return;
+    download(new Blob([invoiceHtml(m)], { type: "text/html" }), `${m.number.replace(/\//g, "-")} ${m.client.name}.html`.replace(/[\\:*?"<>|]+/g, " "));
+    if (!sent.some((x) => x.number === m.number)) { sent.push({ number: m.number, date: m.date, due: m.due, ref: m.ref, client: m.client.name, keys: m.items.map((x) => x.key), total: m.total, cur: m.cur }); write("proposals:invoices", sent); if (!numEdited) { S.s.invoiceCounter = (Number(S.s.invoiceCounter) || 0) + 1; saveSettings(); } }
+    $("invoice").close(); toast(`Invoice ${m.number} saved. Open it and print to PDF; keep the PDF with the engagement's files.`); });
+  upd(); $("invoice").showModal();
+}
+const vatOn = () => Number(String(S.s.vatRate ?? "").replace(",", ".")) > 0;
+
 function start() {
   S.s = loadSettings(); S.p = read(KEY.current, null) || fresh();
   buildForm(); buildSettings(); render();
+  $("btn-invoice").addEventListener("click", openInvoice);
   $("btn-new").addEventListener("click", () => { S.p = fresh(S.p.offer); buildForm(); render(); toast(`New proposal ${S.p.ref}.`); });
   $("btn-settings").addEventListener("click", () => { buildSettings(); $("settings").showModal(); });
   $("settings").addEventListener("close", () => { buildForm(); render(); });
