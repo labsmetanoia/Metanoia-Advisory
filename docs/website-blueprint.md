@@ -1043,3 +1043,14 @@ Local tools 1.14.0.
 ## 67. Market entry restored to four services (5 December 2026)
 
 The narrowing in §66 is reversed at the owner's request. "Market representation and implementation" and "Partner, distributor and site search" are published again, the four redirects are removed, and the hub, homepage, finder, Sales-proposals related service, flagship entry note and credentials PDFs are back to their earlier text. The credentials script still leaves out any service marked as a draft. The tools (1.18.0) are unchanged
+
+## 68. Phone speed: fonts and photos (5 December 2026)
+
+The assessment's last open website item (phone performance; Lighthouse phone 76 on the home page in November).
+
+| Change | Detail |
+| --- | --- |
+| Fonts | The variable fonts are cut to the weights the site uses (Fraunces 500–600, Inter 400–600, the wordmark faces Cormorant Garamond and Manrope at 600), with fontTools' instancer. Same file names and glyphs; 64 KB less on a typical page; screenshots of six pages at phone and desktop widths differ only by single edge pixels. The originals are in the git history if another weight is ever needed |
+| Photos | 70 photos have 480/800/1200 px copies in `src/assets/img/photos/w/` (`scripts/photo-variants.py`). The `photo-srcset` transform in `eleventy.config.js` adds `srcset` and `sizes` to every `<img>` from `/assets/img/photos/` that has no srcset of its own; tags with hand-made srcsets (home hero, slide fan, footer panorama) are untouched. `scripts/photo-sizes.mjs` measures, per page, how wide each photo is drawn at 360–1024 px (cropped photos are drawn wider than the screen) and stores it, so `sizes` never asks for a copy smaller than needed. Checked with a browser at 412 px (DPR 1.75), 390 px (DPR 3), 820, 1024, 1280 and 1440 px: no photo is drawn with fewer pixels than it needs |
+| Measured (Lighthouse 12, simulated phone, local build served with Brotli) | Home 88 → 91 (largest paint 3.8 → 3.4 s, 515 → 416 KB); market-entry hub 80 → 85 (5.3 → 4.4 s, 1,023 → 744 KB); advisory hub 84 → 87; storytelling hub 89 → 92; investor pitch decks 87 → 97 (4.1 → 2.5 s); About 92 → 97 (3.4 → 2.6 s); Insights 98 → 99 |
+| Left as is | The home hero photo (a 720 px copy saved 0.1 s and looked softer); the practice-hub heroes still load the full 1,920 px photo on phones because they are cropped to fill a tall box (a phone crop could halve them); the stylesheet (inlining it did not move the largest paint) |

@@ -56,6 +56,8 @@ Edit on GitHub (the pencil icon on a file, then "Commit changes" to `main`) or a
 
 The credentials PDFs (`src/root/downloads/`) are generated from the same content with `node scripts/credentials-pdf.mjs` on a machine with Playwright; regenerate them after a content change and commit the two files.
 
+**Photos.** Photos live in `src/assets/img/photos/`. Phones get smaller copies (480, 800 and 1200 px wide) from `src/assets/img/photos/w/`, listed in `lib/photo-variants.json`; the build adds them to each `<img>` tag. After adding or replacing a photo, on a machine with Python (Pillow) and Playwright, run `npm run build`, `python3 scripts/photo-variants.py`, `node scripts/photo-sizes.mjs` and `npm run build` again, then commit the new files in `w/` and the updated list. Until then the new photo is simply served at its full size, which works but is slower on phones. `photo-sizes.mjs` measures how wide each photo is drawn on phones and tablets on each page, so a photo cropped to fill a tall box asks for a larger copy and never looks softer than the original.
+
 ## 6. Deploys, credits and rollback
 
 - Netlify builds every push to `main`. The build stamp is at `/version.txt` on the live site; compare it with the latest commit on GitHub to confirm a deploy landed.

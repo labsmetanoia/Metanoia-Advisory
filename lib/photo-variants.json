@@ -1,0 +1,743 @@
+{
+ "about-hero-skyline.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1400,
+  "phoneVw": 110,
+  "pages": {
+   "/en/about/": 110,
+   "/en/advisory/strategic-planning-and-strategy-refresh/": 100,
+   "/id/strategi-investasi/perencanaan-strategis-dan-pembaruan-strategi/": 100,
+   "/id/tentang/": 110
+  }
+ },
+ "about-mountain.webp": {
+  "variants": [
+   480
+  ],
+  "width": 900
+ },
+ "adv-1.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1200,
+  "phoneVw": 160,
+  "pages": {
+   "/en/advisory/": 100,
+   "/en/advisory/feasibility-studies-and-financial-modelling/": 160,
+   "/en/indonesia-market-entry/market-assessment-and-entry-strategy/": 140,
+   "/en/strategic-storytelling/consulting-presentations/": 140,
+   "/id/masuk-pasar-indonesia/penilaian-pasar-dan-strategi-masuk/": 140,
+   "/id/storytelling-strategis/presentasi-konsultansi/": 140,
+   "/id/strategi-investasi/": 100,
+   "/id/strategi-investasi/studi-kelayakan-dan-pemodelan-keuangan/": 160
+  }
+ },
+ "adv-2.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1200,
+  "phoneVw": 155,
+  "pages": {
+   "/en/advisory/": 100,
+   "/en/advisory/business-cases-and-investment-analysis/": 155,
+   "/en/indonesia-market-entry/partner-distributor-and-site-search/": 135,
+   "/id/masuk-pasar-indonesia/pencarian-mitra-distributor-dan-lokasi/": 135,
+   "/id/strategi-investasi/": 100,
+   "/id/strategi-investasi/kajian-bisnis-dan-analisis-investasi/": 155
+  }
+ },
+ "adv-3.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1200,
+  "phoneVw": 155,
+  "pages": {
+   "/en/advisory/": 100,
+   "/en/advisory/strategic-planning-and-strategy-refresh/": 155,
+   "/en/strategic-storytelling/annual-and-sustainability-reports/": 135,
+   "/en/strategic-storytelling/board-and-executive-decks/": 135,
+   "/en/strategic-storytelling/company-newsletters/": 135,
+   "/en/strategic-storytelling/earnings-call-presentations-and-investor-reports/": 135,
+   "/id/storytelling-strategis/dek-dewan-dan-eksekutif/": 135,
+   "/id/storytelling-strategis/laporan-tahunan-dan-keberlanjutan/": 135,
+   "/id/storytelling-strategis/nawala-perusahaan/": 135,
+   "/id/storytelling-strategis/presentasi-paparan-kinerja-dan-laporan-investor/": 135,
+   "/id/strategi-investasi/": 100,
+   "/id/strategi-investasi/perencanaan-strategis-dan-pembaruan-strategi/": 155
+  }
+ },
+ "adv-4.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1200,
+  "phoneVw": 160,
+  "pages": {
+   "/en/advisory/": 100,
+   "/en/advisory/investment-grade-documentation-and-capital-raise-readiness/": 160,
+   "/id/strategi-investasi/": 100,
+   "/id/strategi-investasi/dokumentasi-berstandar-investor-dan-kesiapan-penggalangan-dana/": 160
+  }
+ },
+ "adv-market-entry.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1280
+ },
+ "adv-strategy.webp": {
+  "variants": [
+   480
+  ],
+  "width": 736
+ },
+ "ai-1.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 961
+ },
+ "ai-2.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1079
+ },
+ "ai-3.webp": {
+  "variants": [
+   480
+  ],
+  "width": 900
+ },
+ "approach-client.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1100
+ },
+ "approach-lead.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1150
+ },
+ "approach-manager.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1030
+ },
+ "approach-stage-1.webp": {
+  "variants": [
+   480
+  ],
+  "width": 740
+ },
+ "approach-stage-2.webp": {
+  "variants": [
+   480
+  ],
+  "width": 740
+ },
+ "approach-stage-3-v2.webp": {
+  "variants": [
+   480
+  ],
+  "width": 740
+ },
+ "approach-stage-4-v2.webp": {
+  "variants": [
+   480
+  ],
+  "width": 740
+ },
+ "approach-stage-5.webp": {
+  "variants": [
+   480
+  ],
+  "width": 740
+ },
+ "board-lng-1000.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000
+ },
+ "comp-branding-new.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000,
+  "phoneVw": 110,
+  "pages": {
+   "/": 110,
+   "/en/": 100,
+   "/en/strategic-storytelling/": 100,
+   "/en/strategic-storytelling/corporate-presentation-templates/": 100,
+   "/id/": 110,
+   "/id/storytelling-strategis/": 110,
+   "/id/storytelling-strategis/templat-presentasi-korporat/": 100
+  }
+ },
+ "comp-events-new.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000
+ },
+ "comp-intro.webp": {
+  "variants": [
+   480
+  ],
+  "width": 720
+ },
+ "comp-plan-new.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000
+ },
+ "comp-social-new.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000,
+  "phoneVw": 105,
+  "pages": {
+   "/": 105,
+   "/en/": 100,
+   "/en/strategic-storytelling/": 100,
+   "/en/strategic-storytelling/consulting-presentations/": 100,
+   "/id/": 105,
+   "/id/storytelling-strategis/": 105,
+   "/id/storytelling-strategis/presentasi-konsultansi/": 100
+  }
+ },
+ "contact-hero.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1600,
+  "phoneVw": 135,
+  "pages": {
+   "/en/contact/": 135,
+   "/id/kontak/": 135
+  }
+ },
+ "cta-session.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1400,
+  "phoneVw": 135,
+  "pages": {
+   "/": 135,
+   "/en/": 130,
+   "/en/about/": 130,
+   "/en/advisory/": 130,
+   "/en/advisory/business-cases-and-investment-analysis/": 130,
+   "/en/advisory/feasibility-studies-and-financial-modelling/": 130,
+   "/en/advisory/investment-grade-documentation-and-capital-raise-readiness/": 130,
+   "/en/advisory/strategic-planning-and-strategy-refresh/": 130,
+   "/en/indonesia-market-entry/": 130,
+   "/en/indonesia-market-entry/localisation-and-go-to-market/": 130,
+   "/en/indonesia-market-entry/market-assessment-and-entry-strategy/": 130,
+   "/en/indonesia-market-entry/market-representation-and-implementation/": 130,
+   "/en/indonesia-market-entry/partner-distributor-and-site-search/": 130,
+   "/en/insights/": 130,
+   "/en/strategic-storytelling/": 130,
+   "/en/strategic-storytelling/ai-powered-presentation-design/": 130,
+   "/en/strategic-storytelling/annual-and-sustainability-reports/": 130,
+   "/en/strategic-storytelling/board-and-executive-decks/": 130,
+   "/en/strategic-storytelling/company-newsletters/": 130,
+   "/en/strategic-storytelling/consulting-presentations/": 130,
+   "/en/strategic-storytelling/corporate-presentation-templates/": 130,
+   "/en/strategic-storytelling/earnings-call-presentations-and-investor-reports/": 130,
+   "/en/strategic-storytelling/educational-materials/": 130,
+   "/en/strategic-storytelling/investor-pitch-decks/": 130,
+   "/en/strategic-storytelling/marketing-presentations/": 130,
+   "/en/strategic-storytelling/sales-proposals/": 130,
+   "/id/": 135,
+   "/id/masuk-pasar-indonesia/": 135,
+   "/id/masuk-pasar-indonesia/lokalisasi-dan-go-to-market/": 135,
+   "/id/masuk-pasar-indonesia/pencarian-mitra-distributor-dan-lokasi/": 135,
+   "/id/masuk-pasar-indonesia/penilaian-pasar-dan-strategi-masuk/": 135,
+   "/id/masuk-pasar-indonesia/representasi-pasar-dan-implementasi/": 135,
+   "/id/storytelling-strategis/": 135,
+   "/id/storytelling-strategis/dek-dewan-dan-eksekutif/": 135,
+   "/id/storytelling-strategis/dek-pitch-investor/": 135,
+   "/id/storytelling-strategis/desain-presentasi-berbasis-ai/": 135,
+   "/id/storytelling-strategis/laporan-tahunan-dan-keberlanjutan/": 135,
+   "/id/storytelling-strategis/materi-edukasi/": 135,
+   "/id/storytelling-strategis/nawala-perusahaan/": 135,
+   "/id/storytelling-strategis/presentasi-konsultansi/": 135,
+   "/id/storytelling-strategis/presentasi-paparan-kinerja-dan-laporan-investor/": 135,
+   "/id/storytelling-strategis/presentasi-pemasaran/": 135,
+   "/id/storytelling-strategis/proposal-penjualan/": 135,
+   "/id/storytelling-strategis/templat-presentasi-korporat/": 135,
+   "/id/strategi-investasi/": 135,
+   "/id/strategi-investasi/dokumentasi-berstandar-investor-dan-kesiapan-penggalangan-dana/": 135,
+   "/id/strategi-investasi/kajian-bisnis-dan-analisis-investasi/": 135,
+   "/id/strategi-investasi/perencanaan-strategis-dan-pembaruan-strategi/": 135,
+   "/id/strategi-investasi/studi-kelayakan-dan-pemodelan-keuangan/": 135,
+   "/id/tentang/": 135,
+   "/id/wawasan/": 135
+  }
+ },
+ "deck-hero.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1600
+ },
+ "eco-corp.webp": {
+  "variants": [
+   480
+  ],
+  "width": 800
+ },
+ "eco-law.webp": {
+  "variants": [
+   480
+  ],
+  "width": 800
+ },
+ "eco-prod.webp": {
+  "variants": [
+   480
+  ],
+  "width": 800
+ },
+ "eco-ridge.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 2400
+ },
+ "eco-sec.webp": {
+  "variants": [
+   480
+  ],
+  "width": 800
+ },
+ "eco-sector.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1200,
+  "phoneVw": 130,
+  "pages": {
+   "/en/about/": 100,
+   "/en/indonesia-market-entry/localisation-and-go-to-market/": 130,
+   "/id/masuk-pasar-indonesia/lokalisasi-dan-go-to-market/": 130,
+   "/id/tentang/": 100
+  }
+ },
+ "hero-market-entry.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1920,
+  "phoneVw": 280,
+  "pages": {
+   "/": 125,
+   "/en/": 125,
+   "/en/indonesia-market-entry/": 245,
+   "/en/indonesia-market-entry/market-assessment-and-entry-strategy/": 100,
+   "/id/": 125,
+   "/id/masuk-pasar-indonesia/": 280,
+   "/id/masuk-pasar-indonesia/penilaian-pasar-dan-strategi-masuk/": 100
+  }
+ },
+ "hero-storytelling.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1920,
+  "phoneVw": 300,
+  "pages": {
+   "/en/strategic-storytelling/": 300,
+   "/id/storytelling-strategis/": 300
+  }
+ },
+ "how-1.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1200,
+  "phoneVw": 120,
+  "pages": {
+   "/en/about/": 100,
+   "/en/indonesia-market-entry/market-representation-and-implementation/": 120,
+   "/en/strategic-storytelling/company-newsletters/": 120,
+   "/id/masuk-pasar-indonesia/representasi-pasar-dan-implementasi/": 120,
+   "/id/storytelling-strategis/nawala-perusahaan/": 120,
+   "/id/tentang/": 100
+  }
+ },
+ "how-2.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1200,
+  "phoneVw": 120,
+  "pages": {
+   "/en/about/": 100,
+   "/en/indonesia-market-entry/partner-distributor-and-site-search/": 120,
+   "/id/masuk-pasar-indonesia/pencarian-mitra-distributor-dan-lokasi/": 120,
+   "/id/tentang/": 100
+  }
+ },
+ "how-3.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1200,
+  "phoneVw": 120,
+  "pages": {
+   "/en/about/": 100,
+   "/en/strategic-storytelling/educational-materials/": 120,
+   "/id/storytelling-strategis/materi-edukasi/": 120,
+   "/id/tentang/": 100
+  }
+ },
+ "me-1.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1200,
+  "phoneVw": 165,
+  "pages": {
+   "/en/advisory/feasibility-studies-and-financial-modelling/": 140,
+   "/en/indonesia-market-entry/": 100,
+   "/en/indonesia-market-entry/market-assessment-and-entry-strategy/": 165,
+   "/id/masuk-pasar-indonesia/": 100,
+   "/id/masuk-pasar-indonesia/penilaian-pasar-dan-strategi-masuk/": 165,
+   "/id/strategi-investasi/studi-kelayakan-dan-pemodelan-keuangan/": 140
+  }
+ },
+ "me-2.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1200,
+  "phoneVw": 155,
+  "pages": {
+   "/en/indonesia-market-entry/": 100,
+   "/en/indonesia-market-entry/partner-distributor-and-site-search/": 155,
+   "/id/masuk-pasar-indonesia/": 100,
+   "/id/masuk-pasar-indonesia/pencarian-mitra-distributor-dan-lokasi/": 155
+  }
+ },
+ "me-3.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1400,
+  "phoneVw": 115,
+  "pages": {
+   "/en/indonesia-market-entry/": 100,
+   "/en/indonesia-market-entry/localisation-and-go-to-market/": 115,
+   "/en/strategic-storytelling/educational-materials/": 100,
+   "/en/strategic-storytelling/marketing-presentations/": 100,
+   "/id/masuk-pasar-indonesia/": 100,
+   "/id/masuk-pasar-indonesia/lokalisasi-dan-go-to-market/": 115,
+   "/id/storytelling-strategis/materi-edukasi/": 100,
+   "/id/storytelling-strategis/presentasi-pemasaran/": 100
+  }
+ },
+ "me-4.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1200,
+  "phoneVw": 165,
+  "pages": {
+   "/en/indonesia-market-entry/": 100,
+   "/en/indonesia-market-entry/market-representation-and-implementation/": 165,
+   "/id/masuk-pasar-indonesia/": 100,
+   "/id/masuk-pasar-indonesia/representasi-pasar-dan-implementasi/": 165
+  }
+ },
+ "office-monas.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000
+ },
+ "svc-ai-tile.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000
+ },
+ "svc-board-a.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000
+ },
+ "svc-board-hero.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1600,
+  "phoneVw": 125,
+  "pages": {
+   "/": 100,
+   "/en/": 100,
+   "/en/advisory/business-cases-and-investment-analysis/": 105,
+   "/en/advisory/strategic-planning-and-strategy-refresh/": 105,
+   "/en/indonesia-market-entry/localisation-and-go-to-market/": 105,
+   "/en/strategic-storytelling/": 100,
+   "/en/strategic-storytelling/board-and-executive-decks/": 125,
+   "/id/": 100,
+   "/id/masuk-pasar-indonesia/lokalisasi-dan-go-to-market/": 105,
+   "/id/storytelling-strategis/": 100,
+   "/id/storytelling-strategis/dek-dewan-dan-eksekutif/": 125,
+   "/id/strategi-investasi/kajian-bisnis-dan-analisis-investasi/": 105,
+   "/id/strategi-investasi/perencanaan-strategis-dan-pembaruan-strategi/": 105
+  }
+ },
+ "svc-charts.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 960
+ },
+ "svc-consulting-hero.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1600
+ },
+ "svc-consulting.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000,
+  "phoneVw": 125,
+  "pages": {
+   "/en/strategic-storytelling/deck-audit/": 125,
+   "/id/storytelling-strategis/audit-dek/": 125
+  }
+ },
+ "svc-earnings-city.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000,
+  "phoneVw": 105,
+  "pages": {
+   "/en/strategic-storytelling/earnings-call-presentations-and-investor-reports/": 105,
+   "/id/storytelling-strategis/presentasi-paparan-kinerja-dan-laporan-investor/": 105
+  }
+ },
+ "svc-earnings-hero.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1248
+ },
+ "svc-educational-tile.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000
+ },
+ "svc-marketing-hero.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1600
+ },
+ "svc-newsletters-hero.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1600
+ },
+ "svc-newsletters-tile.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 936
+ },
+ "svc-pitch-hero.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1600
+ },
+ "svc-pitch-rel.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1400
+ },
+ "svc-sales-a.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000
+ },
+ "svc-sales-b.webp": {
+  "variants": [
+   480,
+   800
+  ],
+  "width": 1000
+ },
+ "svc-sales-hero.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1344
+ },
+ "svc-sales-rel.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1400,
+  "phoneVw": 130,
+  "pages": {
+   "/en/strategic-storytelling/sales-proposals/": 130,
+   "/id/storytelling-strategis/proposal-penjualan/": 130
+  }
+ },
+ "svc-templates-hero.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1344
+ },
+ "svc-templates-rel.webp": {
+  "variants": [
+   480,
+   800,
+   1200
+  ],
+  "width": 1400,
+  "phoneVw": 105,
+  "pages": {
+   "/": 100,
+   "/en/": 100,
+   "/en/advisory/investment-grade-documentation-and-capital-raise-readiness/": 100,
+   "/en/strategic-storytelling/": 100,
+   "/en/strategic-storytelling/annual-and-sustainability-reports/": 100,
+   "/en/strategic-storytelling/corporate-presentation-templates/": 105,
+   "/id/": 100,
+   "/id/storytelling-strategis/": 100,
+   "/id/storytelling-strategis/laporan-tahunan-dan-keberlanjutan/": 100,
+   "/id/storytelling-strategis/templat-presentasi-korporat/": 105,
+   "/id/strategi-investasi/dokumentasi-berstandar-investor-dan-kesiapan-penggalangan-dana/": 100
+  }
+ },
+ "tile-consulting.webp": {
+  "variants": [
+   480
+  ],
+  "width": 672
+ },
+ "tile-educational.webp": {
+  "variants": [
+   480
+  ],
+  "width": 600
+ },
+ "tile-marketing.webp": {
+  "variants": [
+   480
+  ],
+  "width": 672
+ },
+ "tile-newsletters.webp": {
+  "variants": [
+   480
+  ],
+  "width": 655
+ },
+ "tile-pitch.webp": {
+  "variants": [
+   480
+  ],
+  "width": 672
+ },
+ "tile-reports.webp": {
+  "variants": [
+   480
+  ],
+  "width": 630
+ }
+}

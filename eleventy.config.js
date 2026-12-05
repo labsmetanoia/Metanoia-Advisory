@@ -1,7 +1,7 @@
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import markdownIt from "markdown-it";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { routes, pageUrl, itemUrl, serviceUrl, legalUrl, altUrl } from "./lib/routes.js";
 
 const md = markdownIt({ html: true, typographer: true, linkify: false });
@@ -10,6 +10,22 @@ export default function (eleventyConfig) {
   // Static passthroughs
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/root": "/" });
+
+  // Smaller copies of photos for phones (scripts/photo-variants.py writes them and lib/photo-variants.json).
+  // An <img> from /assets/img/photos/ without its own srcset gets one; photos without copies are left as they are.
+  const photoVariants = existsSync("lib/photo-variants.json") ? JSON.parse(readFileSync("lib/photo-variants.json", "utf8")) : {};
+  eleventyConfig.addTransform("photo-srcset", function (html) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return html;
+    return html.replace(/<img\b[^>]*>/gi, (tag) => {
+      if (/\ssrcset=/i.test(tag)) return tag;
+      const m = tag.match(/\ssrc="\/assets\/img\/photos\/([^"\/?#]+)"/i), v = m && photoVariants[m[1]];
+      if (!v) return tag;
+      const stem = m[1].replace(/\.[a-z]+$/i, ""), set = v.variants.map((w) => `/assets/img/photos/w/${stem}-${w}.webp ${w}w`).concat(`/assets/img/photos/${m[1]} ${v.width}w`).join(", ");
+      const vw = v.pages?.[this.page.url] ?? v.phoneVw ?? 100;   // drawn wider than a phone or tablet screen (scripts/photo-sizes.mjs)
+      const sizes = vw > 100 ? `(max-width: 1024px) ${vw}vw, 100vw` : "100vw";
+      return tag.replace(/<img\b/i, `<img srcset="${set}"${/\ssizes=/i.test(tag) ? "" : ` sizes="${sizes}"`}`);
+    });
+  });
   if (process.env.SITE_PREVIEW === "1") eleventyConfig.addPassthroughCopy({ "preview-assets": "assets" });
   // The in-browser deck check runs the Deck Auditor's own modules (tools/magic-layers) in the visitor's browser.
   // They expect their libraries at /vendor/…, the same paths the desktop tool serves.
