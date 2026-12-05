@@ -196,6 +196,10 @@ Each proposal gets a reference (MA/P/year/month/number) and is kept in this brow
 
 **Before the first proposal goes out.** The standard terms in `app/js/proposals/terms.js` are a working draft. Until **The standard terms have been reviewed by our counsel** is ticked in Settings, every document says on its cover and in its footer that it is a draft for review by counsel. Save any proposal as Word and send it to counsel with these questions: the legal entity that signs; the liability cap; tax wording (VAT, withholding); the prevailing language; how disputes are settled (court or arbitration, and where); stamp duty (*meterai*) on signed copies; acceptance by email; and the notice period. Put counsel's final wording into `terms.js` in both languages, then tick the box.
 
+### Status and the business-case offer
+
+Each proposal has a **Status** section: Draft, Sent, Won, Lost (with the reason: price, timing, scope, another firm, no decision) or Withdrawn, with the date. Won proposals are kept in the saved list for good. The **Business case and feasibility study** offer builds a model to the modelling standard, an assumptions book, a memo and the board or lender paper; its exclusions keep investment recommendations on securities and capital-market valuations out of scope.
+
 ### Results calendar for a retainer
 
 On an **Earnings-call retainer** proposal, **How it runs** has **Fill the results calendar**: choose the client's financial year end and the schedule lists the full-year, first-quarter, AGM and public-expose, half-year and nine-month decks in the twelve months from the proposal date, with the latest date for each under the usual reporting calendar (the same rules as the disclosure calendar and the Pipeline). The set-up and review steps are kept, and an assumption says the dates follow the client's own release dates.
@@ -268,6 +272,8 @@ The **Review** tab tests the business model with your own records. It reads what
 - **Revenue:** invoiced before VAT, collected, outstanding and overdue; the largest client's share.
 - **Effective day rate:** revenue invoiced on each engagement divided by its days, by offer, against the target.
 - **Audit to follow-on:** clients first invoiced for a Deck Audit who were later invoiced for other work.
+- **Win rate by offer:** from each proposal's **Status** in the Proposals tab (Draft, Sent, Won, Lost with a reason, Withdrawn): proposals sent, open, won and lost, the win rate, the average fee won and why proposals were lost. The evidence for a pricing review.
+- **Deliveries:** every deliverable owed on won work (a retainer's results calendar comes from its proposal; add others by hand), its due date and the date it went out; the on-time rate and anything overdue.
 - **Invoices and payments**, with **Invoices (CSV)** for bookkeeping; **Backup** and **Restore** for the days, payments and targets.
 
 Each section ends with a one-line reading of what the numbers suggest.

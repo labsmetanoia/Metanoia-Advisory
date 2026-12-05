@@ -9,37 +9,37 @@
     "id": "kondisi-komunikasi-investor-indonesia"
   },
   "title": {
-    "en": "State of Indonesian investor communication: thirty public-expose decks against a decision-grade standard",
-    "id": "Kondisi komunikasi investor Indonesia: tiga puluh dek public expose diuji terhadap standar kualitas keputusan"
+    "en": "State of Indonesian investor communication: thirty public-expose decks read against a decision-grade standard",
+    "id": "Kondisi komunikasi investor Indonesia: tiga puluh dek public expose dibaca terhadap standar kualitas keputusan"
   },
   "metaDescription": {
-    "en": "Forthcoming flagship report: thirty IDX-listed companies' public-expose decks scored on structure, charts and disclosure.",
-    "id": "Laporan utama yang akan terbit: dek public expose tiga puluh emiten BEI dinilai dari struktur, grafik, dan keterbukaan."
+    "en": "Forthcoming flagship report: thirty IDX public-expose decks read for titles that state findings, figures that agree and carry sources.",
+    "id": "Laporan utama yang akan terbit: tiga puluh dek public expose BEI dibaca dari judul yang menyatakan temuan serta angka yang konsisten dan bersumber."
   },
   "date": "2026-10-23",
   "authors": [],
   "readingTime": 2,
   "summary": {
-    "en": "Our first flagship report scores thirty public-expose decks from IDX-listed mid-caps on whether a reader can find the finding, trust the chart and locate the disclosure. Published on completion of the firm's first reporting season.",
-    "id": "Laporan utama pertama kami menilai tiga puluh dek public expose dari emiten menengah BEI berdasarkan apakah pembaca dapat menemukan temuannya, memercayai grafiknya, dan menemukan keterbukaannya. Terbit setelah musim pelaporan pertama firma selesai."
+    "en": "Our first flagship report reads thirty public-expose decks from IDX-listed companies with the firm's Deck Auditor: whether the titles state findings, whether the figures agree and carry sources, and whether the pages can be presented. Published after the 2027 public-expose season.",
+    "id": "Laporan utama pertama kami membaca tiga puluh dek public expose dari emiten BEI dengan Deck Auditor milik firma: apakah judulnya menyatakan temuan, apakah angkanya konsisten dan bersumber, dan apakah halamannya dapat dipresentasikan. Terbit setelah musim public expose 2027."
   },
   "findings": [
     {
-      "en": "How many pages in a typical public-expose deck state a finding in the title (the study will measure this).",
-      "id": "Berapa banyak halaman dalam dek public expose tipikal yang menyatakan temuan di judulnya (studi ini akan mengukurnya)."
+      "en": "How many titles in a typical public-expose deck state a finding rather than name a topic.",
+      "id": "Berapa banyak judul dalam dek public expose tipikal yang menyatakan temuan, bukan sekadar menyebut topik."
     },
     {
-      "en": "How often a chart's values are labelled and sourced, so an analyst can reuse them without asking.",
-      "id": "Seberapa sering nilai grafik diberi label dan sumber, sehingga analis dapat memakainya kembali tanpa bertanya."
+      "en": "How often a figure is shown with two different values, and how often data pages carry no source line.",
+      "id": "Seberapa sering satu angka ditampilkan dengan dua nilai berbeda, dan seberapa sering halaman data tidak memiliki baris sumber."
     },
     {
-      "en": "Whether the three questions analysts most often ask are answered in the first five pages.",
-      "id": "Apakah tiga pertanyaan yang paling sering diajukan analis terjawab dalam lima halaman pertama."
+      "en": "Whether decks lead with a summary and say what comes next.",
+      "id": "Apakah dek dibuka dengan ringkasan dan menyatakan langkah berikutnya."
     }
   ],
   "body": {
-    "en": "## Why this study\n\nEvery IDX-listed company presents a public expose at least once a year. The decks are public, comparable and rarely examined as a set. We are scoring thirty of them, from private-sector mid-caps, against the standard we use in our own work.\n\n## Method (outline)\n\nThirty decks from the most recent public-expose season; three raters; a 20-point rubric covering structure (does each page state a finding?), charts (one message, labelled values, a source line) and disclosure (can a reader find what POJK and IDX rules require?). Results are reported in aggregate; no company is named without permission.\n\n## When\n\nThe report publishes after the firm's first reporting season, with a bilingual PDF and a short briefing for heads of investor relations. Subscribe below to receive it.",
-    "id": "## Mengapa studi ini\n\nSetiap emiten BEI memaparkan public expose setidaknya sekali setahun. Dek-dek itu bersifat publik, dapat diperbandingkan, dan jarang diteliti sebagai satu kumpulan. Kami menilai tiga puluh di antaranya, dari emiten menengah swasta, terhadap standar yang kami pakai dalam pekerjaan kami sendiri.\n\n## Metode (garis besar)\n\nTiga puluh dek dari musim public expose terkini; tiga penilai; rubrik 20 poin yang mencakup struktur (apakah setiap halaman menyatakan temuan?), grafik (satu pesan, nilai berlabel, baris sumber), dan keterbukaan (dapatkah pembaca menemukan yang disyaratkan POJK dan aturan BEI?). Hasil dilaporkan secara agregat; tidak ada perusahaan yang disebut tanpa izin.\n\n## Kapan\n\nLaporan terbit setelah musim pelaporan pertama firma, dengan PDF dwibahasa dan briefing singkat untuk kepala hubungan investor. Berlangganan di bawah untuk menerimanya."
+    "en": "## Why this study\n\nEvery IDX-listed company presents a public expose at least once a year. The decks are public, comparable and rarely examined as a set. We are reading thirty of them against the standard we use in our own work.\n\n## Method\n\n**The sample.** Thirty decks from the 2027 public-expose season, as published by the companies. The report states exactly how they were chosen (which companies, which documents, which dates) and what was left out, such as decks made only of scanned pages.\n\n**The reading.** Each deck is read by the firm's Deck Auditor, the same software behind our Deck Audit, on the firm's own computers. It checks nineteen things in three groups: numbers that match (a figure shown with two values, totals and growth rates that do not add up, data pages without a source), structure (titles that name a topic instead of stating a conclusion, no summary up front, no page on what comes next, pages too dense to present) and design (draft marks, type too small to read, titles that move, content past the margins). Most public decks are PDFs, which keep the words and the layout but not fonts or picture sizes, so the checks that need a PowerPoint file are counted only where one is available.\n\n**The limits.** The figures are counts of automatic findings. A sample of findings is checked by hand and the share confirmed is reported; the rest are not reviewed one by one, so a small part may be judgement calls rather than errors. The study does not assess whether a deck meets disclosure rules.\n\n**Privacy.** No company is named. Each deck is a code, and the list of codes stays with the firm. Results are reported in aggregate.\n\n## When\n\nThe report publishes after the 2027 public-expose season, with a bilingual PDF and a short briefing for heads of investor relations. Subscribe below to receive it.",
+    "id": "## Mengapa studi ini\n\nSetiap emiten BEI memaparkan public expose setidaknya sekali setahun. Dek-dek itu bersifat publik, dapat diperbandingkan, dan jarang diteliti sebagai satu kumpulan. Kami membaca tiga puluh di antaranya terhadap standar yang kami pakai dalam pekerjaan kami sendiri.\n\n## Metode\n\n**Sampel.** Tiga puluh dek dari musim public expose 2027, sebagaimana diterbitkan perusahaan. Laporan menyebutkan dengan tepat bagaimana dek dipilih (perusahaan mana, dokumen apa, tanggal berapa) dan apa yang dikecualikan, misalnya dek yang hanya berisi halaman hasil pindaian.\n\n**Pembacaan.** Setiap dek dibaca oleh Deck Auditor milik firma, perangkat lunak yang sama di balik Audit Dek kami, di komputer firma sendiri. Alat ini memeriksa sembilan belas hal dalam tiga kelompok: angka yang cocok (satu angka dengan dua nilai, total dan pertumbuhan yang tidak sesuai hitungannya, halaman data tanpa sumber), struktur (judul yang hanya menyebut topik alih-alih menyatakan kesimpulan, tidak ada ringkasan di depan, tidak ada halaman tentang langkah berikutnya, halaman terlalu padat untuk dipresentasikan) dan desain (penanda draf, huruf terlalu kecil untuk dibaca, judul yang berpindah posisi, konten melewati margin). Sebagian besar dek publik berbentuk PDF, yang menyimpan kata dan tata letak tetapi tidak menyimpan jenis huruf maupun ukuran gambar, sehingga pemeriksaan yang memerlukan berkas PowerPoint hanya dihitung bila berkas tersebut tersedia.\n\n**Batasan.** Angkanya adalah hitungan temuan otomatis. Sebagian temuan diperiksa secara manual dan porsi yang terkonfirmasi dilaporkan; sisanya tidak ditelaah satu per satu, sehingga sebagian kecil mungkin merupakan pilihan yang disengaja, bukan kesalahan. Studi ini tidak menilai apakah dek memenuhi ketentuan keterbukaan informasi.\n\n**Privasi.** Tidak ada perusahaan yang disebut namanya. Setiap dek diberi kode, dan daftar kodenya disimpan oleh firma. Hasil dilaporkan secara agregat.\n\n## Kapan\n\nLaporan terbit setelah musim public expose 2027, dengan PDF dwibahasa dan briefing singkat untuk kepala hubungan investor. Berlangganan di bawah untuk menerimanya."
   },
   "pdf": "",
   "relatedServices": [

@@ -1,6 +1,6 @@
 // Business review — the screen. Reads the Pipeline, Proposals and invoice data kept in this browser by the other tabs;
 // keeps days logged, payments received and the plan's targets in its own storage.
-import { funnel, weeklyTouches, register, revenue, dayRates, followOn, concentration, scorecard, PLAN, OFFER_NAMES } from "./model.js";
+import { funnel, weeklyTouches, register, revenue, dayRates, followOn, concentration, scorecard, PLAN, OFFER_NAMES, winRates, deliveries } from "./model.js";
 import { money } from "../proposals/words.js";
 
 const $ = (id) => document.getElementById(id);
@@ -14,9 +14,9 @@ const daysAgo = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0
 const rp = (v) => (v == null ? "—" : money(v, "IDR", "en"));
 const fmt = (iso) => (iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "");
 
-const S = { from: daysAgo(90), to: today(), time: read("review:time", []), payments: read("review:payments", {}), plan: { ...PLAN, ...read("review:plan", {}) } };
+const S = { from: daysAgo(90), to: today(), time: read("review:time", []), payments: read("review:payments", {}), plan: { ...PLAN, ...read("review:plan", {}) }, deliv: read("review:deliveries", {}), manual: read("review:manual", []) };
 const data = () => ({ accounts: read("pipeline:accounts", []), invoices: read("proposals:invoices", []), proposals: read("proposals:saved", {}) });
-const save = () => { write("review:time", S.time); write("review:payments", S.payments); write("review:plan", S.plan); };
+const save = () => { write("review:time", S.time); write("review:payments", S.payments); write("review:plan", S.plan); write("review:deliveries", S.deliv); write("review:manual", S.manual); };
 
 /* ---------- form ---------- */
 function field(label, input, hint) { const l = el("label", "field"); l.appendChild(el("span", "", label)); l.appendChild(input); if (hint) l.appendChild(el("p", "pk__hint", hint)); return l; }
@@ -82,6 +82,30 @@ function render() {
   c5.appendChild(table(["Audit clients", "Followed on", "Rate"], [[String(fo.audits), String(fo.converted), fo.rate == null ? "—" : `${fo.rate}%`]], [0, 1, 2]));
   read2(c5, fo.audits < 3 ? "Too few audits yet to judge." : fo.rate < S.plan.followOn ? "The audit is not leading to further work: propose the next deck within two working days of every audit, tied to the client's date." : "Audits are leading to further work as planned: the entry offer is doing its job.");
   grid.appendChild(c5);
+  // win rate by offer
+  const wr = winRates(proposals), c8 = card("Win rate by offer", "From each proposal's status in the Proposals tab (Sent, Won, Lost, Withdrawn). The evidence for the pricing review.");
+  const REASON = { price: "price", timing: "timing", scope: "scope", competitor: "another firm", nodecision: "no decision", other: "other", unstated: "unstated" };
+  if (wr.length) c8.appendChild(table(["Offer", "Sent", "Open", "Won", "Lost", "Win rate", "Average fee won", "Why lost"], wr.map((o) => [o.name, String(o.sent), String(o.open), String(o.won), String(o.lost), o.winRate == null ? "—" : `${o.winRate}%`, o.avgWonFee == null ? "—" : rp(o.avgWonFee), Object.entries(o.reasons).map(([k, v]) => `${REASON[k] || k} ${v}`).join(", ")]), [1, 2, 3, 4, 5, 6]));
+  else c8.appendChild(el("p", "rv__empty", "Set each proposal's status (Proposals → Status) to see win rates."));
+  const priceLosses = wr.reduce((a, o) => a + (o.reasons.price || 0), 0), high = wr.filter((o) => o.winRate != null && o.won + o.lost >= 4 && o.winRate > 50), lowWin = wr.filter((o) => o.winRate != null && o.won + o.lost >= 4 && o.winRate < 25);
+  read2(c8, high.length ? `Winning more than half of ${high.map((o) => o.name).join(", ")} with at least four decided: the price is probably below what clients would pay. Raise it on the next proposals and watch the win rate.` : lowWin.length ? `Winning fewer than a quarter of ${lowWin.map((o) => o.name).join(", ")}: look at the reasons before changing the price.${priceLosses ? ` ${priceLosses} loss${priceLosses > 1 ? "es were" : " was"} on price.` : ""}` : "Too few decided proposals per offer to judge the price yet (four or more each).");
+  b.appendChild(c8);
+  // deliveries
+  const dv = deliveries(proposals, S.deliv, S.manual, on), c9 = card("Deliveries", "What is owed on won work: a retainer's results calendar comes from its proposal; add other deliverables below. Record the date each one went out.");
+  const k9 = el("div", "rv__kpis"); for (const [l, v] of [["Delivered", String(dv.delivered)], ["On time", dv.rate == null ? "—" : `${dv.rate}%`], ["Overdue", String(dv.overdue)]]) { const x = el("div", "rv__kpi"); x.appendChild(el("span", "", l)); x.appendChild(el("b", "", v)); k9.appendChild(x); } c9.appendChild(k9);
+  if (dv.rows.length) c9.appendChild(table(["Due", "Client", "Deliverable", "Delivered on", "Status", ""], dv.rows.map((r) => { const rec = S.deliv[r.id] || (S.deliv[r.id] = {});
+    const di = el("input"); di.type = "date"; di.value = r.delivered || ""; di.addEventListener("change", () => { rec.delivered = di.value; save(); render(); });
+    const st = el("span", `rv__tag${r.status === "on time" ? " rv__tag--paid" : r.status === "late" || r.status === "overdue" ? " rv__tag--overdue" : ""}`, r.status);
+    const del = r.manual ? Object.assign(el("button", "rv__del", "✕"), { type: "button", title: "Remove" }) : el("span"); if (r.manual) del.addEventListener("click", () => { S.manual = S.manual.filter((m) => m.id !== r.id); delete S.deliv[r.id]; save(); render(); });
+    return [fmt(r.due), r.client, r.title, di, st, del]; })));
+  else c9.appendChild(el("p", "rv__empty", "No deliverables yet: mark a proposal Won, or add one below."));
+  const wonProps = Object.values(proposals).filter((p) => p.status?.state === "won"), add = el("div", "pk__row"); add.style.marginTop = "10px";
+  const ws = el("select"); ws.appendChild(Object.assign(el("option", "", wonProps.length ? "Engagement (won proposal)" : "Mark a proposal Won first"), { value: "" })); for (const p of wonProps) ws.appendChild(Object.assign(el("option", "", `${p.ref} · ${p.client?.company || ""}`), { value: p.ref }));
+  const wt = el("input"); wt.type = "text"; wt.placeholder = "Deliverable, e.g. Board deck final"; const wd = el("input"); wd.type = "date";
+  const wb = el("button", "btn", "Add deliverable"); wb.type = "button"; wb.addEventListener("click", () => { if (!ws.value || !wt.value.trim() || !wd.value) { toast("Choose the engagement, name the deliverable and its due date.", "error"); return; } const p = proposals[ws.value]; S.manual.push({ id: `m-${Math.random().toString(36).slice(2, 9)}`, ref: ws.value, client: p?.client?.company || "", title: wt.value.trim(), due: wd.value }); save(); render(); toast("Deliverable added."); });
+  for (const x of [ws, wt, wd, wb]) add.appendChild(x); c9.appendChild(add);
+  read2(c9, dv.overdue ? `${dv.overdue} deliverable${dv.overdue > 1 ? "s are" : " is"} past due and not recorded as delivered.` : dv.rate != null && dv.rate < 100 ? "Not every deliverable went out on time: look at what was late and why (late figures, late sign-off, capacity) before the next cycle." : dv.delivered ? "Every deliverable recorded went out on time." : "Record each delivery to see the on-time rate.");
+  b.appendChild(c9);
   // register
   const c6 = card("Invoices and payments", "Record the date each payment arrives, the amount received, and whether the PPh 23 withholding slip came with it.");
   if (reg.length) c6.appendChild(table(["Invoice", "Client", "Date", "Due", "Total", "Status", "Paid on", "Received", "Slip"], reg.map((r) => {
@@ -104,9 +128,9 @@ function start() {
   $("btn-csv").addEventListener("click", () => { const reg = register(read("proposals:invoices", []), S.payments, today()), cell = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const rows = [["Invoice", "Date", "Due", "Client", "Proposal", "Offer", "Before VAT", "VAT", "Total", "Status", "Paid on", "Received", "PPh 23 slip"], ...reg.map((r) => [r.number, r.date, r.due, r.client, r.ref, OFFER_NAMES[r.offer] || r.offer || "", r.revenue, r.vat ?? "", r.total, r.status, r.paidOn, r.received ?? "", r.slip ? "yes" : ""])];
     download(new Blob(["﻿" + rows.map((r) => r.map(cell).join(",")).join("\r\n") + "\r\n"], { type: "text/csv" }), `Invoices ${today()}.csv`); });
-  $("btn-backup").addEventListener("click", () => download(new Blob([JSON.stringify({ format: "metanoia-review", version: 1, saved: new Date().toISOString(), time: S.time, payments: S.payments, plan: S.plan }, null, 2)], { type: "application/json" }), `Review backup ${today()}.json`));
+  $("btn-backup").addEventListener("click", () => download(new Blob([JSON.stringify({ format: "metanoia-review", version: 1, saved: new Date().toISOString(), time: S.time, payments: S.payments, plan: S.plan, deliveries: S.deliv, manual: S.manual }, null, 2)], { type: "application/json" }), `Review backup ${today()}.json`));
   $("btn-restore").addEventListener("click", () => $("file").click());
-  $("file").addEventListener("change", async (e) => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { const d = JSON.parse(await f.text()); if (d.format !== "metanoia-review") throw 0; if (!confirm("Replace the days, payments and targets here with the backup?")) return; Object.assign(S, { time: d.time || [], payments: d.payments || {}, plan: { ...PLAN, ...(d.plan || {}) } }); save(); buildForm(); render(); toast("Backup restored."); } catch (err) { toast("That file is not a review backup.", "error"); } });
+  $("file").addEventListener("change", async (e) => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { const d = JSON.parse(await f.text()); if (d.format !== "metanoia-review") throw 0; if (!confirm("Replace the days, payments and targets here with the backup?")) return; Object.assign(S, { time: d.time || [], payments: d.payments || {}, plan: { ...PLAN, ...(d.plan || {}) }, deliv: d.deliveries || {}, manual: d.manual || [] }); save(); buildForm(); render(); toast("Backup restored."); } catch (err) { toast("That file is not a review backup.", "error"); } });
   buildForm(); render(); window.__review = { S, render }; document.documentElement.dataset.ready = "1";
 }
 start();

@@ -78,3 +78,27 @@ export function scorecard(accounts, reg, from, to, plan = PLAN) {
     { key: "invoiced", label: "Revenue invoiced (before VAT)", actual: reg.filter((r) => between(r.date, from, to)).reduce((a, r) => a + r.revenue, 0), target: plan.invoiced, money: true },
   ];
 }
+
+/* ---------- pricing review: win rate by offer, from the proposals' status ---------- */
+OFFER_NAMES.businessCase = "Business case";
+export function winRates(proposals) {
+  const by = {};
+  for (const p of Object.values(proposals)) { const st = p.status?.state || "draft"; if (st === "draft") continue;
+    const o = by[p.offer] || (by[p.offer] = { offer: p.offer, name: OFFER_NAMES[p.offer] || p.offer, sent: 0, open: 0, won: 0, lost: 0, withdrawn: 0, wonFees: 0, reasons: {} });
+    o.sent++; if (st === "sent") o.open++; if (st === "won") { o.won++; o.wonFees += Number(p.fee) || 0; } if (st === "lost") { o.lost++; const r = p.status.reason || "unstated"; o.reasons[r] = (o.reasons[r] || 0) + 1; } if (st === "withdrawn") o.withdrawn++; }
+  return Object.values(by).map((o) => ({ ...o, winRate: o.won + o.lost ? Math.round((o.won / (o.won + o.lost)) * 100) : null, avgWonFee: o.won ? Math.round(o.wonFees / o.won) : null }));
+}
+
+/* ---------- deliveries: what is owed on won work, and whether it went out on time ---------- */
+// From won proposals: every step with a due date (a retainer's results calendar), plus deliveries added by hand.
+// records: { [id]: { delivered, due } } for steps; manual: [{ id, ref, client, title, due, delivered }].
+export function deliveries(proposals, records = {}, manual = [], on) {
+  const rows = [];
+  for (const p of Object.values(proposals)) { if (p.status?.state !== "won") continue;
+    (p.steps || []).forEach((s, i) => { if (!s.due) return; const id = `${p.ref}#${i}`, r = records[id] || {};
+      rows.push({ id, ref: p.ref, client: p.client?.company || "", title: s.title?.en || s.title?.id || "", due: r.due || s.due, delivered: r.delivered || "", manual: false }); }); }
+  for (const m of manual) rows.push({ ...m, delivered: records[m.id]?.delivered || m.delivered || "", manual: true });
+  for (const r of rows) r.status = r.delivered ? (r.delivered <= r.due ? "on time" : "late") : r.due < on ? "overdue" : "open";
+  const done = rows.filter((r) => r.delivered), onTime = done.filter((r) => r.status === "on time").length;
+  return { rows: rows.sort((a, b) => (a.due < b.due ? -1 : 1)), delivered: done.length, onTime, rate: done.length ? Math.round((onTime / done.length) * 100) : null, overdue: rows.filter((r) => r.status === "overdue").length };
+}

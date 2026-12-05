@@ -15,7 +15,7 @@ export function seasonSteps(fyeMonth, start) {
     title: B(DECK[w.moment]?.en || `${w.moment} deck`, DECK[w.moment]?.id || `Dek ${(MOMENT_ID[w.moment] || w.moment).replace(/^./, (c) => c.toLowerCase())}`),
     text: B(`Storyboard sign-off about three weeks before release; final deck reconciled to the released figures. The ${w.moment.toLowerCase().replace(/^agm/, "AGM")} is due by ${fmt(w.date, "en")} under the usual reporting calendar.`,
       `Persetujuan storyboard sekitar tiga minggu sebelum rilis; dek final terekonsiliasi dengan angka yang dirilis. ${MOMENT_ID[w.moment] || w.moment} jatuh paling lambat ${fmt(w.date, "id")} menurut kalender pelaporan yang lazim.`),
-    when: B(`By ${fmt(w.date, "en")}`, `Paling lambat ${fmt(w.date, "id")}`) }));
+    when: B(`By ${fmt(w.date, "en")}`, `Paling lambat ${fmt(w.date, "id")}`), due: w.date }));
 }
 export const SEASON_NOTE = B("Dates in the schedule are the latest dates under the usual reporting calendar; each deck follows your own release dates, which we confirm at set-up.",
   "Tanggal dalam jadwal adalah tanggal paling lambat menurut kalender pelaporan yang lazim; setiap dek mengikuti tanggal rilis Anda sendiri, yang kami konfirmasi pada tahap persiapan.");

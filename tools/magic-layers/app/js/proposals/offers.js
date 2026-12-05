@@ -113,6 +113,41 @@ export const OFFERS = [
     schedule: [{ label: B("On acceptance of this proposal", "Pada saat proposal ini diterima"), pct: 50 }, { label: B("On delivery of the final deck", "Pada saat dek final diserahkan"), pct: 50 }],
   },
   {
+    key: "businessCase", basis: "fixed", planFee: null,
+    name: B("Business case and feasibility study", "Kajian bisnis dan studi kelayakan"),
+    subjectHint: B("the business case for the new distribution centre", "kajian bisnis untuk pusat distribusi baru"),
+    objective: B("To build {subject}: a model your board and lenders can test, the assumptions behind it with their sources, and the board paper that presents the result, with every figure reconciled between them.",
+      "Menyusun {subject}: model yang dapat diuji dewan dan pemberi pinjaman, asumsi beserta sumbernya, serta makalah dewan yang menyajikan hasilnya, dengan setiap angka direkonsiliasi di antara keduanya."),
+    deliverables: [
+      B("Financial model to our modelling standard: inputs with sources, three statements, returns, sensitivities and integrity checks", "Model keuangan sesuai standar pemodelan kami: input beserta sumber, tiga laporan keuangan, imbal hasil, sensitivitas dan pemeriksaan integritas"),
+      B("Assumptions book: every assumption, its source, its owner and how much the result depends on it", "Buku asumsi: setiap asumsi, sumbernya, pemiliknya dan seberapa besar hasil bergantung padanya"),
+      B("A memo of the method, the result, the sensitivities and the limitations", "Memo tentang metode, hasil, sensitivitas dan keterbatasan"),
+      B("The board or lender paper, reconciled to the model", "Makalah untuk dewan atau pemberi pinjaman, direkonsiliasi dengan model"),
+    ],
+    steps: [
+      { title: B("Scope and data", "Lingkup dan data"), text: B("The decision the case supports, the options compared, and a data request.", "Keputusan yang didukung kajian, opsi yang dibandingkan, dan permintaan data."), when: null },
+      { title: B("Model and assumptions", "Model dan asumsi"), text: B("The model built and every assumption sourced; a working session on the assumptions with your team.", "Model disusun dan setiap asumsi bersumber; sesi kerja tentang asumsi bersama tim Anda."), when: null },
+      { title: B("Results and review", "Hasil dan tinjauan"), text: B("Results and sensitivities; a second review of the model against our checklist before you see it.", "Hasil dan sensitivitas; tinjauan kedua atas model berdasarkan daftar periksa kami sebelum diserahkan."), when: null },
+      { title: B("Paper and presentation", "Makalah dan presentasi"), text: B("The memo and the board or lender paper; presentation to the decision-makers if you wish.", "Memo serta makalah untuk dewan atau pemberi pinjaman; presentasi kepada pengambil keputusan bila diinginkan."), when: null },
+    ],
+    inputs: [
+      B("Historical financial statements or management accounts", "Laporan keuangan historis atau laporan manajemen"),
+      B("The operating and cost data the case depends on, and the people who own them", "Data operasional dan biaya yang menjadi dasar kajian, beserta pemiliknya"),
+      B("Quotes, contracts or term sheets for the main costs and the financing, where they exist", "Penawaran, kontrak atau term sheet untuk biaya utama dan pembiayaan, bila ada"),
+      B("One decision-maker who signs off the scope and the final paper", "Satu pengambil keputusan yang menyetujui lingkup dan makalah final"),
+    ],
+    assumptions: [
+      B("The options compared are agreed at the start; further options are quoted separately.", "Opsi yang dibandingkan disepakati di awal; opsi tambahan ditawarkan terpisah."),
+      B("Data is provided within five working days of the request.", "Data diberikan dalam lima hari kerja sejak permintaan."),
+    ],
+    exclusions: [
+      B("Investment recommendations on securities, and valuations or fairness opinions for capital-market purposes, which must come from an OJK-registered appraiser.", "Rekomendasi investasi atas efek, serta penilaian atau pendapat kewajaran untuk keperluan pasar modal, yang harus dikerjakan oleh penilai yang terdaftar di OJK."),
+      B("Audit or verification of the historical figures.", "Audit atau verifikasi atas angka historis."),
+      B("Legal, tax and regulatory advice.", "Nasihat hukum, pajak dan regulasi."),
+    ],
+    schedule: [{ label: B("On acceptance of this proposal", "Pada saat proposal ini diterima"), pct: 50 }, { label: B("On delivery of the final paper", "Pada saat makalah final diserahkan"), pct: 50 }],
+  },
+  {
     key: "retainer", basis: "monthly", planFee: 35000000, months: 12,
     name: B("Earnings-call retainer", "Retainer paparan kinerja"),
     subjectHint: B("the quarterly results and investor communications", "presentasi hasil triwulanan dan komunikasi investor"),

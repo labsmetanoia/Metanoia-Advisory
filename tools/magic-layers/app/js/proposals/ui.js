@@ -26,7 +26,8 @@ function fresh(offer = "deckAudit") { S.s.counter = (Number(S.s.counter) || 0) +
 function save() {
   S.p.updated = Date.now(); write(KEY.current, S.p);
   const all = read(KEY.saved, {}); all[S.p.ref] = S.p;
-  const keep = Object.values(all).sort((a, b) => (b.updated || 0) - (a.updated || 0)).slice(0, 30); write(KEY.saved, Object.fromEntries(keep.map((x) => [x.ref, x])));
+  // the last 30 proposals, and every won proposal (the Review tab tracks their deliveries and win rates)
+  const sorted = Object.values(all).sort((a, b) => (b.updated || 0) - (a.updated || 0)), keep = sorted.filter((x, i) => i < 30 || x.status?.state === "won"); write(KEY.saved, Object.fromEntries(keep.map((x) => [x.ref, x])));
 }
 const edited = (p) => Boolean(p.client.company.trim() || Number(p.fee) > 0);
 
@@ -86,6 +87,14 @@ function buildForm() {
     r = el("div", "pk__row"); r.appendChild(field("Signatory", input(() => c.signatory, (v) => { c.signatory = v; }))); r.appendChild(field("Signatory's title", input(() => c.signatoryTitle, (v) => { c.signatoryTitle = v; }))); b.appendChild(r);
     b.appendChild(check("Indonesian party (the agreement should be in Bahasa Indonesia)", () => c.indonesian, (v) => { c.indonesian = v; }));
   }));
+  f.appendChild(section("Status", false, (b) => {
+    const st = p.status || (p.status = { state: "draft", date: "", reason: "" }), row = el("div", "pk__row");
+    const reasonField = field("Why it was lost", select([["", "—"], ["price", "Price"], ["timing", "Timing"], ["scope", "Scope"], ["competitor", "Chose another firm"], ["nodecision", "No decision"], ["other", "Other"]], () => st.reason, (v) => { st.reason = v; save(); }));
+    row.appendChild(field("Status", select([["draft", "Draft"], ["sent", "Sent"], ["won", "Won"], ["lost", "Lost"], ["withdrawn", "Withdrawn"]], () => st.state, (v) => { st.state = v; st.date = new Date().toISOString().slice(0, 10); reasonField.hidden = v !== "lost"; save(); fillRecent(); })));
+    row.appendChild(field("Since", input(() => st.date, (v) => { st.date = v; save(); }, { type: "date" }))); b.appendChild(row);
+    reasonField.hidden = st.state !== "lost"; b.appendChild(reasonField);
+    b.appendChild(el("p", "pk__hint", "The Review tab uses the status for win rates by offer and, for won work, the deliveries board."));
+  }, (p.status && p.status.state) || "draft"));
   f.appendChild(section("Engagement", true, (b) => {
     b.appendChild(pair("Subject", p, "subject", { ph: o.subjectHint }));
     b.appendChild(el("p", "pk__hint", `Completes the sentence: "${o.objective.en.split("{subject}")[0]}…"`));

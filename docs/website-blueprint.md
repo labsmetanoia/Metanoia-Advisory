@@ -1025,3 +1025,10 @@ Local tools 1.14.0.
 | --- | --- |
 | Case studies | Insight type `case` ("Case" / "Studi kasus"), its own section on the Insights page, and a **Client permission** object in the content editor. `lib/cases.js` refuses to publish a case unless permission is granted, dated, scoped (named or anonymised), attributed to a role (not a name: the repository is public) and points to where the signed evidence is kept; `src/_data/insights.js` stops the build otherwise. `scripts/check-cases.mjs` (in `npm test`) |
 | Tools 1.16.0 | **Review** tab (`app/review.html`, `app/js/review/`): the day-90 business model check from the Pipeline, Proposals and invoice data, plus days logged and payments received. Retainer proposals can fill their schedule from the client's reporting calendar (`app/js/proposals/season.js`). Invoices now record the offer and the amount before VAT |
+
+## 65. Months 4–6: delivery, pricing evidence, business cases; flagship method aligned (5 December 2026)
+
+| Area | What changed |
+| --- | --- |
+| Flagship draft | `content/insights/flagship-investor-communication.json` (still a draft): the method now describes what the Benchmark tool does (thirty decks from the 2027 public-expose season, chosen by a stated rule; the Deck Auditor's nineteen automatic measures; a hand-checked sample with the confirmed share reported; no disclosure-compliance assessment; no company named). The three questions and the summary match. The earlier text promised three raters, a 20-point rubric and a disclosure check the study will not do |
+| Tools 1.17.0 | Proposals: a **Status** for every proposal (won ones kept for good) and a **Business case and feasibility study** offer. Review: **Win rate by offer** and **Deliveries** (on-time rate from the retainer calendar's due dates and deliverables added by hand) |
