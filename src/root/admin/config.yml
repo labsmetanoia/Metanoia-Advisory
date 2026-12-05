@@ -38,7 +38,7 @@ collections:
       - { name: key, label: "File name", widget: string, pattern: ['^[a-z0-9-]+$', 'Lower-case letters, digits and hyphens only'], hint: "For example note-titles-board-can-skim. Do not change it after publishing." }
       - { name: draft, label: "Draft (not on the public site)", widget: boolean, default: true }
       - { name: type, label: Type, widget: select, options: [note, guide, newsletter, flagship], default: note }
-      - { name: practice, label: Practice, widget: select, options: [{ label: "Strategic Storytelling", value: presentation }, { label: "Market Entry", value: marketEntry }, { label: "Strategy & Investment", value: advisory }], default: presentation }
+      - { name: practice, label: Practice, widget: select, options: [{ label: "Strategic Storytelling", value: presentation }, { label: "Market Entry", value: marketEntry }, { label: "Strategy & Finance", value: advisory }], default: presentation }
       - name: slug
         label: "Web address"
         widget: object

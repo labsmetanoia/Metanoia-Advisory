@@ -1,6 +1,6 @@
 // Pipeline — the screen. Companies, contacts and notes are kept in this browser's storage only; backups are files the
 // user saves. The reporting calendar of each company comes from the website's disclosure-calendar rules (model.js).
-import { STAGES, stageOf, windows, nextWindow, nextOpening, agenda, funnel, accountsFromCsv, accountsCsv, templateCsv, actionsIcs, INDICATIVE, today } from "./model.js";
+import { STAGES, stageOf, windows, nextWindow, nextOpening, agenda, funnel, accountsFromCsv, accountsCsv, templateCsv, actionsIcs, INDICATIVE, today, recordTouch, cadenceStep, CADENCE_LABEL } from "./model.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -78,6 +78,13 @@ function edit(id) {
   const r4 = el("div", "pk__row pipe__row3"); r4.appendChild(field("Email", a.email, { name: "email", type: "email" })); r4.appendChild(field("Phone", a.phone, { name: "phone" })); r4.appendChild(field("How we know them", a.source, { name: "source", ph: "Referral, event, LinkedIn" })); f.appendChild(r4);
   f.appendChild(el("h3", "", "Next step"));
   const r5 = el("div", "pk__row pipe__next"); r5.appendChild(field("Next action", a.nextAction, { name: "nextAction", ph: "Send the public-expose note" })); r5.appendChild(field("By", a.nextDate, { name: "nextDate", type: "date" })); f.appendChild(r5);
+  // the outreach cadence: one press records the touch and sets the next follow-up; Save keeps it
+  const pending = [], step = cadenceStep(a);
+  if (step < 3 && stageOf(a.stage).open && !["conversation", "proposal"].includes(a.stage)) {
+    const cb = el("button", "btn pipe__touch", CADENCE_LABEL[step]); cb.type = "button";
+    cb.addEventListener("click", () => { const t = recordTouch({ ...a, stage: f.elements.stage.value }, today()); if (!t) return; f.elements.stage.value = t.stage; f.elements.nextAction.value = t.nextAction; f.elements.nextDate.value = t.nextDate; pending.push(t.log); cb.disabled = true; cb.textContent = `${t.log.text}: next ${t.nextDate} (kept when you press Save)`; });
+    const hint = el("p", "pk__hint", step === 0 ? "Records the approach and plans a follow-up five working days later." : "Records the follow-up and plans the next one (day 12 after the approach)."); f.appendChild(cb); f.appendChild(hint);
+  }
   f.appendChild(field("Notes", a.notes, { name: "notes", area: 2 }));
   f.appendChild(el("h3", "", "Log"));
   const addRow = el("div", "pipe__logadd"); addRow.appendChild(field("Date", today(), { name: "logDate", type: "date" })); addRow.appendChild(field("What happened", "", { name: "logText", ph: "Call with the Corporate Secretary: interested after the AGM" })); f.appendChild(addRow);
@@ -88,6 +95,7 @@ function edit(id) {
     const now = new Date().toISOString(), log = [...(a.log || [])];
     if (v("stage") !== a.stage || isNew) log.push({ date: today(), text: `Stage: ${stageOf(v("stage")).label}`, stage: v("stage") });
     if (v("logText")) log.push({ date: v("logDate") || today(), text: v("logText") });
+    log.push(...pending);
     const out = { ...a, company: v("company"), code: v("code").toUpperCase(), sector: v("sector"), fyeMonth: Number(v("fyeMonth")), contact: v("contact"), role: v("role"), email: v("email"), phone: v("phone"), source: v("source"), stage: v("stage"), nextAction: v("nextAction"), nextDate: v("nextDate"), value: v("value"), notes: v("notes"), log, updated: now, created: a.created || now };
     if (isNew) S.accounts.push(out); else S.accounts = S.accounts.map((x) => (x.id === a.id ? out : x));
     $("edit").close(); changed(); toast(isNew ? `${out.company} added.` : "Saved."); };

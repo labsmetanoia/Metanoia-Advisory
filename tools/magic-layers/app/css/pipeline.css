@@ -41,3 +41,4 @@
 .pipe__del { margin-right: auto; color: var(--danger); }
 .pipe .field input[type="date"], .pipe .field input[type="email"], .pipe .field input[type="number"], .pipe .field select { width: 100%; height: 30px; border: 1px solid var(--line); border-radius: 6px; padding: 0 8px; background: #fff; }
 .doc__meta.is-warn { color: var(--danger); }
+.pipe__touch { justify-self: start; }

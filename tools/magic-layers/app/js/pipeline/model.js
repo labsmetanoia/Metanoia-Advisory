@@ -120,3 +120,20 @@ export function actionsIcs(accounts) {
     L.push("BEGIN:VEVENT", `UID:pipeline-${a.id}-${d}@metanoiaadvisors.com`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${e}`, fold(`SUMMARY:${esc(`${a.company}: ${a.nextAction || "next step"}`)}`), fold(`DESCRIPTION:${esc(`${stageOf(a.stage).label}${a.contact ? ` · ${a.contact}` : ""}${a.role ? `, ${a.role}` : ""}`)}`), "END:VEVENT"); }
   L.push("END:VCALENDAR"); return L.join("\r\n") + "\r\n";
 }
+
+/* ---------- outreach cadence: the approach, then two follow-ups (day 5 and day 12 after the approach) ---------- */
+// Working days skip Saturdays and Sundays only (public holidays are not known here).
+export function addWorkingDays(iso, n) { let d = parse(iso), left = n; while (left > 0) { d = new Date(d.getTime() + 86400000); const w = d.getUTCDay(); if (w !== 0 && w !== 6) left--; } return iso8601(d); }
+const iso8601 = (d) => iso(d);
+// Where the account is in the cadence: 0 = not approached, 1 = approached, 2 = followed up once, 3 = followed up twice.
+export const cadenceStep = (a) => Math.max(0, ...(a.log || []).map((l) => Number(l.seq) || 0));
+export const CADENCE_LABEL = ["Approach sent today", "Follow-up 1 sent today", "Follow-up 2 sent today"];
+// The changes recording the next touch makes: { stage, nextAction, nextDate, log } (null once the cadence is complete).
+export function recordTouch(a, on = today()) {
+  const step = cadenceStep(a); if (step >= 3) return null;
+  const first = (a.log || []).find((l) => Number(l.seq) === 1), stageNow = a.stage || "target";
+  const stage = ["target", "researched"].includes(stageNow) ? "contacted" : stageNow;
+  if (step === 0) return { stage, nextAction: "Follow up if there is no reply", nextDate: addWorkingDays(on, 5), log: { date: on, text: "Approach sent", seq: 1 } };
+  if (step === 1) { const target = addWorkingDays(first ? first.date : on, 12), floor = addWorkingDays(on, 3); return { stage, nextAction: "Second follow-up if there is still no reply", nextDate: target > floor ? target : floor, log: { date: on, text: "Follow-up 1 sent", seq: 2 } }; }
+  return { stage, nextAction: "No reply after two follow-ups: move to Not now, or try another contact", nextDate: addWorkingDays(on, 10), log: { date: on, text: "Follow-up 2 sent", seq: 3 } };
+}

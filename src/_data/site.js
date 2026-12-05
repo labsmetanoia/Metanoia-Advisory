@@ -61,7 +61,7 @@ export default {
   buildDate: new Date().toISOString(),
   practiceNames: {
     marketEntry: { en: "Indonesia Market Entry & Localization Strategy", id: "Strategi Masuk Pasar & Lokalisasi Indonesia" },
-    advisory: { en: "Strategy & Investment Advisory", id: "Advisory Strategi & Investasi" },
+    advisory: { en: "Strategy & Financial Analysis", id: "Strategi & Analisis Keuangan" },
     presentation: { en: "Strategic Storytelling & Corporate Communications", id: "Strategic Storytelling & Komunikasi Korporat" },
   },
 };

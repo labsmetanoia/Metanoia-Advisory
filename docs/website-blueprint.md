@@ -1010,3 +1010,11 @@ Local tools 1.14.0.
 | Deck Auditor, from real decks | Four results presentations of a listed bank (read as PDFs) were run through the Auditor. Every "figure shown with two values" finding (5) and every repeated-title finding was a false alarm, and several titles were misread. Fixed in `app/js/audit/pptx.js` and `checks.js`: a figure on its own ("~63%") is never a title, while one-word titles ("Agenda") still are; section dividers that repeat the agenda need no title; "(1/2)", "(cont.)" and "(lanjutan)" pages continue one point; a five-word title with a figure, or with a results verb ("driven", "increased", "recorded"…), states a conclusion; density counts words with letters, not table figures; a figure is compared only with the same metric on a page about the same subject or on a summary page, never two series on one page. `test/real-deck-lessons.mjs` reproduces each case. The decks are not stored in the repository |
 | Invoices | `app/js/proposals/invoice.js` and the **Invoice** dialog in the Proposals tab (see the tools README) |
 | Still needed | 15–20 decks from smaller companies and other sectors before the website's deck check goes live; it stays in preview |
+
+## 63. Advisory practice renamed; outreach cadence (5 December 2026)
+
+| Area | What changed |
+| --- | --- |
+| Practice name | "Strategy & Investment Advisory" is now **Strategy & Financial Analysis** ("Strategi & Analisis Keuangan"; short label "Strategy & Finance" / "Strategi & Keuangan") in `site.js`, `ui.json`, `home.json`, `about.json`, `hubs.json`, the root page, the content editor and the credentials PDFs (regenerated). Page addresses are unchanged. "Investment advisory" reads as the OJK-licensed activity (Penasihat Investasi), which the firm does not provide |
+| Boundary | The advisory hub's services text and the proposals' "What our work is not" clause now say the firm does not recommend buying, selling or holding securities, and that capital-market valuations and fairness opinions come from an OJK-registered appraiser (clause awaiting counsel) |
+| Pipeline (tools 1.15.0) | Outreach cadence: approach, follow-up at five working days, second follow-up at day 12, then a prompt to park or change contact |
