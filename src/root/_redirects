@@ -11,8 +11,3 @@
 /en/work/*  /en/  301
 /id/karya  /id/  301
 /id/karya/*  /id/  301
-# Market representation and partner search were withdrawn as standalone services (December 2026): send their pages to the hub
-/en/indonesia-market-entry/market-representation-and-implementation/  /en/indonesia-market-entry/  301
-/en/indonesia-market-entry/partner-distributor-and-site-search/  /en/indonesia-market-entry/  301
-/id/masuk-pasar-indonesia/representasi-pasar-dan-implementasi/  /id/masuk-pasar-indonesia/  301
-/id/masuk-pasar-indonesia/pencarian-mitra-distributor-dan-lokasi/  /id/masuk-pasar-indonesia/  301

@@ -1039,3 +1039,7 @@ Local tools 1.14.0.
 | --- | --- |
 | Market entry practice | "Market representation and implementation" and "Partner, distributor and site search" are drafts (off the site), as the assessment recommended until a partner network exists. Their four addresses redirect (301) to the market-entry hub (`_redirects`). The hub's hero, situation line, bullets and description, the homepage's market-entry points, the service finder and the Sales-proposals related service now describe assessment, entry options, the business case and the board paper, with set-up and licensing by specialist firms. The credentials PDFs leave draft services out and were regenerated |
 | Tools 1.18.0 | Proposals: **Indonesia entry decision pack** offer; **renewal** (`proposals.html?renew=REF`) drafts the next term of a retainer with its calendar refilled. Review: the year against the scenarios (bands, run rate), recurring revenue with retainer terms and renewals due, workload by person against working days (Log time has **Who**). Month arithmetic clamps to the end of the month |
+
+## 67. Market entry restored to four services (5 December 2026)
+
+The narrowing in §66 is reversed at the owner's request. "Market representation and implementation" and "Partner, distributor and site search" are published again, the four redirects are removed, and the hub, homepage, finder, Sales-proposals related service, flagship entry note and credentials PDFs are back to their earlier text. The credentials script still leaves out any service marked as a draft. The tools (1.18.0) are unchanged
