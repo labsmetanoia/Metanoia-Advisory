@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business review — Metanoia Advisory</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/proposals.css">
+<link rel="stylesheet" href="/css/review.css">
+<script type="module" src="/js/review/ui.js"></script>
+</head>
+<body class="proposals rv">
+<header class="top">
+  <div class="brand" title="Metanoia Advisory"><span class="lockup"><span>Metanoia</span><i></i><b>Advisory</b></span><nav class="switch" aria-label="Tools"><a href="/">Magic Layers</a><a href="/auditor.html">Deck Auditor</a><a href="/charts.html">Chart Builder</a><a href="/proposals.html">Proposals</a><a href="/benchmark.html">Benchmark</a><a href="/pipeline.html">Pipeline</a><a href="/prospect.html">Prospect note</a><a href="/carousel.html">Carousel</a><a href="/review.html" class="is-on" aria-current="page">Review</a></nav></div>
+  <div class="doc"><span id="doc-meta" class="doc__meta"></span></div>
+  <div class="actions">
+    <button class="btn" id="btn-csv" title="The invoice register with payments, for your bookkeeping">Invoices (CSV)</button>
+    <button class="btn" id="btn-backup" title="Days logged, payments and targets, to restore here or on another computer">Backup</button>
+    <button class="btn" id="btn-restore" title="Restore days, payments and targets from a backup">Restore</button>
+  </div>
+</header>
+<main class="pk">
+  <form class="pk__form" id="form" autocomplete="off" novalidate></form>
+  <section class="pk__view"><div class="rv__board" id="board"></div></section>
+</main>
+<input type="file" id="file" accept=".json" hidden>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

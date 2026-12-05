@@ -6,6 +6,7 @@ import { proposalDocx } from "./docx.js";
 import { money, moneyWords, parseAmount, CURRENCIES } from "./words.js";
 import { decodeBrief, proposalFromBrief } from "./brief.js";
 import { billable, invoiceModel, invoiceProblems, invoiceHtml, invoiceNumber } from "./invoice.js";
+import { seasonSteps, SEASON_NOTE } from "./season.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -106,7 +107,7 @@ function buildForm() {
   const lists = [["deliverables", "What you receive", "Item"], ["inputs", "What we need from you", "Item"], ["assumptions", "Assumptions", "Assumption"], ["exclusions", "Not included", "Item"]];
   const scope = (key, title, label) => { const d = section(title, false, (b) => { const draw = () => { b.textContent = ""; listEditor(b, p[key], label, () => { draw(); d.querySelector("small").textContent = String(p[key].length); }); }; draw(); }, String(p[key].length)); return d; };
   f.appendChild(scope(...lists[0]));
-  const steps = section("How it runs", false, (b) => { const draw = () => { b.textContent = ""; stepsEditor(b, p.steps, () => { draw(); steps.querySelector("small").textContent = String(p.steps.length); }); }; draw(); }, String(p.steps.length)); f.appendChild(steps);
+  const steps = section("How it runs", false, (b) => { const draw = () => { b.textContent = ""; if (o.basis === "monthly") seasonFiller(b, draw); stepsEditor(b, p.steps, () => { draw(); steps.querySelector("small").textContent = String(p.steps.length); }); }; draw(); }, String(p.steps.length)); f.appendChild(steps);
   for (const x of lists.slice(1)) f.appendChild(scope(...x));
 }
 
@@ -182,6 +183,23 @@ function importBrief(text) {
 }
 
 /* ---------- start ---------- */
+/* ---------- results calendar for a retainer ---------- */
+// The client's year end and the start date give one step per reporting moment in the twelve months; the set-up and
+// review steps are kept, the cycle steps are replaced.
+function seasonFiller(b, redraw) {
+  const p = S.p, MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const box = el("div", "pk__item"); box.appendChild(el("p", "pk__hint", "For a listed client: fill the schedule with its reporting calendar for the twelve months from the proposal date."));
+  const row = el("div", "pk__row"), sel = el("select"); MONTHS.forEach((m, i) => { const o = el("option", "", m); o.value = String(i + 1); sel.appendChild(o); }); sel.value = String(p.fyeMonth || 12);
+  sel.addEventListener("change", () => { p.fyeMonth = Number(sel.value); save(); }); row.appendChild(field("Client's financial year ends", sel));
+  const go = el("button", "btn", "Fill the results calendar"); go.type = "button"; go.addEventListener("click", () => {
+    const cycle = seasonSteps(Number(sel.value), p.date); if (!cycle.length) { toast("No reporting moment falls in the twelve months.", "error"); return; }
+    const keep = p.steps.filter((x) => /set-up|persiapan|review|evaluasi/i.test(`${x.title.en} ${x.title.id}`)), setup = keep.filter((x) => /set-up|persiapan/i.test(`${x.title.en} ${x.title.id}`)), rest = keep.filter((x) => !setup.includes(x));
+    p.steps = [...setup, ...cycle, ...rest]; p.fyeMonth = Number(sel.value);
+    if (!p.assumptions.some((x) => x.en === SEASON_NOTE.en)) p.assumptions.push({ ...SEASON_NOTE });
+    redraw(); changed(); toast(`${cycle.length} reporting moments added to the schedule. The dates are indicative: confirm the client's own release dates.`); });
+  row.appendChild(go); box.appendChild(row); b.appendChild(box);
+}
+
 /* ---------- invoices ---------- */
 // One invoice per instalment or month, numbered INV/YYYY/MM/NNN from a counter in Settings; each saved invoice is kept
 // in a list in this browser (number, date, client, total) so the numbers stay in sequence.
@@ -207,7 +225,7 @@ function openInvoice() {
   function upd() { const m = model(), pr = invoiceProblems(m); err.textContent = ""; for (const x of pr) err.appendChild(el("li", "", x)); go.disabled = pr.length > 0; go.textContent = m.total ? `Save invoice: ${money(m.total, m.cur, "en")}` : "Save invoice"; }
   go.addEventListener("click", () => { const m = model(); if (invoiceProblems(m).length) return; if (sent.some((x) => x.number === m.number) && !confirm(`Invoice ${m.number} was saved before. Save it again with the same number?`)) return;
     download(new Blob([invoiceHtml(m)], { type: "text/html" }), `${m.number.replace(/\//g, "-")} ${m.client.name}.html`.replace(/[\\:*?"<>|]+/g, " "));
-    if (!sent.some((x) => x.number === m.number)) { sent.push({ number: m.number, date: m.date, due: m.due, ref: m.ref, client: m.client.name, keys: m.items.map((x) => x.key), total: m.total, cur: m.cur }); write("proposals:invoices", sent); if (!numEdited) { S.s.invoiceCounter = (Number(S.s.invoiceCounter) || 0) + 1; saveSettings(); } }
+    if (!sent.some((x) => x.number === m.number)) { sent.push({ number: m.number, date: m.date, due: m.due, ref: m.ref, client: m.client.name, offer: p.offer, keys: m.items.map((x) => x.key), subtotal: m.subtotal, vat: m.vat, total: m.total, cur: m.cur }); write("proposals:invoices", sent); if (!numEdited) { S.s.invoiceCounter = (Number(S.s.invoiceCounter) || 0) + 1; saveSettings(); } }
     $("invoice").close(); toast(`Invoice ${m.number} saved. Open it and print to PDF; keep the PDF with the engagement's files.`); });
   upd(); $("invoice").showModal();
 }

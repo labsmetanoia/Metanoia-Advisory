@@ -1018,3 +1018,10 @@ Local tools 1.14.0.
 | Practice name | "Strategy & Investment Advisory" is now **Strategy & Financial Analysis** ("Strategi & Analisis Keuangan"; short label "Strategy & Finance" / "Strategi & Keuangan") in `site.js`, `ui.json`, `home.json`, `about.json`, `hubs.json`, the root page, the content editor and the credentials PDFs (regenerated). Page addresses are unchanged. "Investment advisory" reads as the OJK-licensed activity (Penasihat Investasi), which the firm does not provide |
 | Boundary | The advisory hub's services text and the proposals' "What our work is not" clause now say the firm does not recommend buying, selling or holding securities, and that capital-market valuations and fairness opinions come from an OJK-registered appraiser (clause awaiting counsel) |
 | Pipeline (tools 1.15.0) | Outreach cadence: approach, follow-up at five working days, second follow-up at day 12, then a prompt to park or change contact |
+
+## 64. Cases with permission; business review (5 December 2026)
+
+| Area | What changed |
+| --- | --- |
+| Case studies | Insight type `case` ("Case" / "Studi kasus"), its own section on the Insights page, and a **Client permission** object in the content editor. `lib/cases.js` refuses to publish a case unless permission is granted, dated, scoped (named or anonymised), attributed to a role (not a name: the repository is public) and points to where the signed evidence is kept; `src/_data/insights.js` stops the build otherwise. `scripts/check-cases.mjs` (in `npm test`) |
+| Tools 1.16.0 | **Review** tab (`app/review.html`, `app/js/review/`): the day-90 business model check from the Pipeline, Proposals and invoice data, plus days logged and payments received. Retainer proposals can fill their schedule from the client's reporting calendar (`app/js/proposals/season.js`). Invoices now record the offer and the amount before VAT |

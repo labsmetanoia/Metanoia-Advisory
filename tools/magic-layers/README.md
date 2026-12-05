@@ -196,6 +196,10 @@ Each proposal gets a reference (MA/P/year/month/number) and is kept in this brow
 
 **Before the first proposal goes out.** The standard terms in `app/js/proposals/terms.js` are a working draft. Until **The standard terms have been reviewed by our counsel** is ticked in Settings, every document says on its cover and in its footer that it is a draft for review by counsel. Save any proposal as Word and send it to counsel with these questions: the legal entity that signs; the liability cap; tax wording (VAT, withholding); the prevailing language; how disputes are settled (court or arbitration, and where); stamp duty (*meterai*) on signed copies; acceptance by email; and the notice period. Put counsel's final wording into `terms.js` in both languages, then tick the box.
 
+### Results calendar for a retainer
+
+On an **Earnings-call retainer** proposal, **How it runs** has **Fill the results calendar**: choose the client's financial year end and the schedule lists the full-year, first-quarter, AGM and public-expose, half-year and nine-month decks in the twelve months from the proposal date, with the latest date for each under the usual reporting calendar (the same rules as the disclosure calendar and the Pipeline). The set-up and review steps are kept, and an assumption says the dates follow the client's own release dates.
+
 ### Invoices
 
 Once a proposal is accepted, **Invoice** (Proposals tab) issues one invoice per instalment, or per month for a retainer: numbered INV/YYYY/MM/NNN from a counter in Settings, dated, with the due date from the payment days, in Indonesian, English or both, with the amount in words, VAT when a rate is set in Settings, a request for the PPh 23 withholding slip, and, when VAT is charged, a note that the Faktur Pajak is issued separately in the tax system. It will not save until the firm's legal name, address and bank details are in Settings. Save it, open it and print to PDF. Issued invoices are listed in this browser so the numbers stay in sequence, and an instalment already invoiced is marked.
@@ -253,6 +257,20 @@ The **Carousel** tab turns a note into pages for a LinkedIn document post (the "
 3. **PDF** saves the carousel; on LinkedIn, start a post, choose **Add a document**, upload it and give it a title. **Pictures (ZIP)** saves each page as a PNG for other channels.
 
 Switch to **Bahasa Indonesia** to draft the Indonesian version from the same note; each language keeps its own edits. Pages are kept in this browser.
+
+## Business review
+
+The **Review** tab tests the business model with your own records. It reads what the other tabs keep in this browser (Pipeline accounts and touches, saved proposals, issued invoices) and adds two things entered here: **days logged** per engagement (against the proposal reference) and **payments received** (date, amount, whether the PPh 23 slip came).
+
+- **Against the 90-day plan:** approaches, conversations, audits, builds, retainers and revenue invoiced in the period, against targets you can change under **Targets**.
+- **Funnel:** accounts that reached Contacted, In conversation, Proposal sent and Won, and the conversion between stages.
+- **Outreach per week:** approaches and follow-ups recorded with the Pipeline's cadence button.
+- **Revenue:** invoiced before VAT, collected, outstanding and overdue; the largest client's share.
+- **Effective day rate:** revenue invoiced on each engagement divided by its days, by offer, against the target.
+- **Audit to follow-on:** clients first invoiced for a Deck Audit who were later invoiced for other work.
+- **Invoices and payments**, with **Invoices (CSV)** for bookkeeping; **Backup** and **Restore** for the days, payments and targets.
+
+Each section ends with a one-line reading of what the numbers suggest.
 
 ## Brand kit
 

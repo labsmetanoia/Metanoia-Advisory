@@ -37,7 +37,7 @@ collections:
     fields:
       - { name: key, label: "File name", widget: string, pattern: ['^[a-z0-9-]+$', 'Lower-case letters, digits and hyphens only'], hint: "For example note-titles-board-can-skim. Do not change it after publishing." }
       - { name: draft, label: "Draft (not on the public site)", widget: boolean, default: true }
-      - { name: type, label: Type, widget: select, options: [note, guide, newsletter, flagship], default: note }
+      - { name: type, label: Type, widget: select, options: [note, guide, case, newsletter, flagship], default: note }
       - { name: practice, label: Practice, widget: select, options: [{ label: "Strategic Storytelling", value: presentation }, { label: "Market Entry", value: marketEntry }, { label: "Strategy & Finance", value: advisory }], default: presentation }
       - name: slug
         label: "Web address"
@@ -107,6 +107,18 @@ collections:
               - pres-reports
               - pres-sales
               - pres-templates
+      - name: permission
+        label: "Client permission (cases only)"
+        widget: object
+        required: false
+        collapsed: true
+        hint: "A case cannot be published without the client's permission. Record the role of the person who gave it (not their name: this repository is public) and where the signed permission is kept."
+        fields:
+          - { name: granted, label: "Permission granted", widget: boolean, default: false }
+          - { name: date, label: "Date given", widget: datetime, type: date, format: "YYYY-MM-DD", time_format: false, picker_utc: true, required: false }
+          - { name: scope, label: "Scope", widget: select, options: [{ label: "Client named", value: named }, { label: "Anonymised (client cannot be identified)", value: anonymised }], required: false }
+          - { name: grantedByRole, label: "Given by (role, not name)", widget: string, required: false }
+          - { name: evidence, label: "Where the signed permission is kept", widget: string, required: false }
       - { name: chart, label: "Chart component (developers)", widget: string, required: false }
       - { name: benchmark, label: "Benchmark figures (flagship only)", widget: string, required: false, pattern: ['^[a-z0-9-]+$', 'The file name in content/benchmarks/, without .json'], hint: "The name of a file exported by the Benchmark tool (Website figures) and uploaded to content/benchmarks/, without .json. The figures appear after the article. The build stops if the file is missing." }
       - { name: forthcoming, label: "Forthcoming (flagship only)", widget: boolean, required: false }

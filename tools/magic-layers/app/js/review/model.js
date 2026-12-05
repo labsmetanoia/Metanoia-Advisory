@@ -1,0 +1,80 @@
+// Business review — the numbers that test the business model, from what the other tabs already keep in this browser:
+// Pipeline accounts (stages, touches), saved proposals and issued invoices; plus two things entered here: days spent per
+// engagement and payments received. No page code, so the tests can run it in Node.
+
+export const STAGE_ORDER = ["target", "researched", "contacted", "conversation", "proposal", "won"];
+export const OFFER_NAMES = { deckAudit: "Deck Audit", deckAuditQuarterly: "Quarterly Deck Audit", deckProject: "Deck build", retainer: "Results retainer", templateSystem: "Template system", report: "Report", custom: "Other" };
+const AUDITS = new Set(["deckAudit", "deckAuditQuarterly"]);
+const between = (d, from, to) => (!from || d >= from) && (!to || d <= to);
+
+// Did an account ever reach a stage (its current stage, or a logged stage change, counts)? Lost and Not now are exits.
+export function reached(a, stage) {
+  const k = STAGE_ORDER.indexOf(stage), cur = STAGE_ORDER.indexOf(a.stage || "target");
+  if (cur >= k) return true;
+  return (a.log || []).some((l) => l.stage && !l.imported && STAGE_ORDER.indexOf(l.stage) >= k) || (k <= 2 && (a.log || []).some((l) => Number(l.seq) >= 1));
+}
+// The funnel: how many accounts reached each stage, and the conversion from one stage to the next.
+export function funnel(accounts) {
+  const steps = ["contacted", "conversation", "proposal", "won"].map((s) => ({ stage: s, n: accounts.filter((a) => reached(a, s)).length }));
+  return steps.map((x, i) => ({ ...x, rate: i ? (steps[i - 1].n ? Math.round((x.n / steps[i - 1].n) * 100) : null) : null }));
+}
+// Outreach per ISO week (Monday start): approaches and follow-ups recorded with the Pipeline's cadence button.
+export function weeklyTouches(accounts, on, weeks = 8) {
+  const monday = (iso) => { const d = new Date(`${iso}T00:00:00Z`), w = (d.getUTCDay() + 6) % 7; return new Date(d.getTime() - w * 86400000).toISOString().slice(0, 10); };
+  const start = monday(on), out = [];
+  for (let i = weeks - 1; i >= 0; i--) { const wk = new Date(new Date(`${start}T00:00:00Z`).getTime() - i * 7 * 86400000).toISOString().slice(0, 10); out.push({ week: wk, approaches: 0, followUps: 0 }); }
+  for (const a of accounts) for (const l of a.log || []) { const s = Number(l.seq) || 0; if (!s || !l.date) continue; const row = out.find((w) => w.week === monday(l.date)); if (row) { if (s === 1) row.approaches++; else row.followUps++; } }
+  return out;
+}
+
+const net = (inv) => (typeof inv.subtotal === "number" ? inv.subtotal : inv.total);   // revenue before VAT
+// Invoices with their payment state on a date: paid, due, or overdue by n days.
+export function register(invoices, payments, on) {
+  return [...invoices].sort((a, b) => (a.date < b.date ? -1 : 1)).map((inv) => { const p = payments[inv.number] || null, paid = Boolean(p && p.date);
+    const overdue = !paid && inv.due && inv.due < on ? Math.round((new Date(`${on}T00:00:00Z`) - new Date(`${inv.due}T00:00:00Z`)) / 86400000) : 0;
+    return { ...inv, revenue: net(inv), paid, paidOn: p?.date || "", received: p?.amount ?? null, slip: Boolean(p?.slip), status: paid ? "paid" : overdue ? "overdue" : "due", overdue }; });
+}
+// Invoiced revenue (before VAT) by month, and what has been collected.
+export function revenue(reg, from, to) {
+  const rows = reg.filter((r) => between(r.date, from, to)), months = {};
+  for (const r of rows) { const m = r.date.slice(0, 7); months[m] = months[m] || { month: m, invoiced: 0, collected: 0 }; months[m].invoiced += r.revenue; if (r.paid) months[m].collected += r.revenue; }
+  const invoiced = rows.reduce((a, r) => a + r.revenue, 0), outstanding = reg.filter((r) => !r.paid).reduce((a, r) => a + r.total, 0), overdue = reg.filter((r) => r.status === "overdue").reduce((a, r) => a + r.total, 0);
+  return { invoiced, collected: rows.filter((r) => r.paid).reduce((a, r) => a + r.revenue, 0), outstanding, overdue, months: Object.values(months).sort((a, b) => (a.month < b.month ? -1 : 1)) };
+}
+// Effective day rate by offer: revenue invoiced on an engagement's proposal reference, divided by the days logged on it.
+export function dayRates(invoices, time, proposals = {}) {
+  const offerOf = (ref) => invoices.find((i) => i.ref === ref && i.offer)?.offer || proposals[ref]?.offer || "custom";
+  const byRef = {}; for (const i of invoices) { byRef[i.ref] = byRef[i.ref] || { ref: i.ref, client: i.client, revenue: 0, days: 0 }; byRef[i.ref].revenue += net(i); }
+  for (const t of time) { const r = byRef[t.ref] || (byRef[t.ref] = { ref: t.ref, client: t.client || proposals[t.ref]?.client?.company || "", revenue: 0, days: 0 }); r.days += Number(t.days) || 0; }
+  const engagements = Object.values(byRef).map((e) => ({ ...e, offer: offerOf(e.ref), rate: e.days ? Math.round(e.revenue / e.days) : null }));
+  const offers = {}; for (const e of engagements) { const o = offers[e.offer] || (offers[e.offer] = { offer: e.offer, name: OFFER_NAMES[e.offer] || e.offer, revenue: 0, days: 0, engagements: 0 }); o.revenue += e.revenue; o.days += e.days; o.engagements++; }
+  return { engagements, offers: Object.values(offers).map((o) => ({ ...o, rate: o.days ? Math.round(o.revenue / o.days) : null })) };
+}
+// Audit to follow-on: of the clients first invoiced for a Deck Audit, how many were later invoiced for something else.
+export function followOn(invoices) {
+  const byClient = {}; for (const i of [...invoices].sort((a, b) => (a.date < b.date ? -1 : 1))) (byClient[i.client] = byClient[i.client] || []).push(i);
+  const started = Object.entries(byClient).filter(([, l]) => AUDITS.has(l[0].offer)), converted = started.filter(([, l]) => l.some((i) => i.offer && !AUDITS.has(i.offer)));
+  return { audits: started.length, converted: converted.length, rate: started.length ? Math.round((converted.length / started.length) * 100) : null, clients: converted.map(([c]) => c) };
+}
+// Revenue concentration: the largest client's share of revenue invoiced.
+export function concentration(reg) {
+  const by = {}; for (const r of reg) by[r.client] = (by[r.client] || 0) + r.revenue; const total = Object.values(by).reduce((a, b) => a + b, 0);
+  const top = Object.entries(by).sort((a, b) => b[1] - a[1])[0]; return top ? { client: top[0], share: Math.round((top[1] / total) * 100), clients: Object.keys(by).length } : { client: "", share: null, clients: 0 };
+}
+// The 90-day plan's targets, from the assessment (editable on the page).
+export const PLAN = { approaches: 40, conversations: 12, audits: 6, builds: 2, retainers: 1, invoiced: 150000000, dayRate: 8000000, followOn: 33 };
+// Against the plan: counts from the Pipeline and the invoices, in the period.
+export function scorecard(accounts, reg, from, to, plan = PLAN) {
+  const inPeriod = (l) => between(l.date || "", from, to);
+  const approaches = accounts.filter((a) => (a.log || []).some((l) => Number(l.seq) === 1 && inPeriod(l))).length;
+  const conversations = accounts.filter((a) => (a.log || []).some((l) => l.stage === "conversation" && !l.imported && inPeriod(l))).length;
+  const refsBy = (pred) => new Set(reg.filter((r) => between(r.date, from, to) && pred(r.offer)).map((r) => r.ref)).size;
+  return [
+    { key: "approaches", label: "Approaches sent", actual: approaches, target: plan.approaches },
+    { key: "conversations", label: "Conversations", actual: conversations, target: plan.conversations },
+    { key: "audits", label: "Deck Audits invoiced", actual: refsBy((o) => AUDITS.has(o)), target: plan.audits },
+    { key: "builds", label: "Builds and other projects invoiced", actual: refsBy((o) => o && !AUDITS.has(o) && o !== "retainer"), target: plan.builds },
+    { key: "retainers", label: "Retainers invoiced", actual: refsBy((o) => o === "retainer"), target: plan.retainers },
+    { key: "invoiced", label: "Revenue invoiced (before VAT)", actual: reg.filter((r) => between(r.date, from, to)).reduce((a, r) => a + r.revenue, 0), target: plan.invoiced, money: true },
+  ];
+}

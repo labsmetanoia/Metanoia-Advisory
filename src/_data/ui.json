@@ -137,7 +137,9 @@
       "readMore": "Read more",
       "readLess": "Show less",
       "guide": "Guide",
-      "guides": "Guides"
+      "guides": "Guides",
+      "case": "Case",
+      "cases": "Cases"
     },
     "form": {
       "name": "Name",
@@ -365,7 +367,9 @@
       "readMore": "Baca selengkapnya",
       "readLess": "Tampilkan lebih sedikit",
       "guide": "Panduan",
-      "guides": "Panduan"
+      "guides": "Panduan",
+      "case": "Studi kasus",
+      "cases": "Studi kasus"
     },
     "form": {
       "name": "Nama",
