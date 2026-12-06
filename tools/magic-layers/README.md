@@ -183,7 +183,7 @@ The **Proposals** tab writes a proposal and engagement letter in one document: w
 ![Proposals](docs/proposals.jpg)
 
 1. **Settings** (once): the firm's legal entity name, the signatory, payment days, notice period, how long a proposal stays open, a VAT rate if the firm charges VAT, bank details, and whether the standard terms have been reviewed by counsel.
-2. **Offer**: Deck Audit, board and executive deck, earnings-call retainer, corporate template system, annual and sustainability report, or a custom engagement. The scope, steps, client inputs, assumptions, exclusions and payment schedule fill in from the offer, in wording taken from the service pages on the website. Edit any of them for this client.
+2. **Offer**: Deck Audit, board and executive deck, business case, Indonesia entry decision pack, the four transaction offers (below), earnings-call retainer, corporate template system, annual and sustainability report, or a custom engagement. The scope, steps, client inputs, assumptions, exclusions and payment schedule fill in from the offer, in wording taken from the service pages on the website. Edit any of them for this client.
 3. **Language**: Bilingual (Indonesian on the left, English on the right, the Indonesian text prevailing), Bahasa Indonesia or English. Agreements with Indonesian parties are generally required to be in Bahasa Indonesia, so the tool warns when an English-only letter goes to an Indonesian client.
 4. **Client and fee**: the client's company, contact and signatory, the subject, and the fee. The fee is never filled in for you; the field shows the working price from the business plan as a hint only. The amount is written out in words in both languages (*terbilang*).
 5. The panel above the preview lists what is missing. **Word** and **Print / PDF** stay off until the client, the fee and the firm's signatory are in, and the payment schedule adds up to 100%.
@@ -203,6 +203,17 @@ Each proposal has a **Status** section: Draft, Sent, Won, Lost (with the reason:
 ### Indonesia entry decision pack
 
 A fixed-fee offer for foreign companies deciding whether and how to enter Indonesia: market assessment, a regulatory and licensing map prepared with a named law firm, entry options compared, the business case to the modelling standard, and a board paper with a first-year plan. Legal opinions, company set-up and representation are left to the partners.
+
+### Transaction offers
+
+Four fixed-fee offers that prepare for a transaction, from the December 2026 M&A assessment. None of them runs a sale, contacts buyers or targets, or recommends securities: a sale process or a buy-side approach is a separate engagement with its own proposal (start it from **Custom engagement**). Each one's exclusions keep valuation reports and fairness opinions with a licensed appraiser (KJPP), legal work with a law firm, and audit-grade due diligence with a public accounting firm. The fee field has no working price yet: prices are on hold.
+
+- **Sell-side readiness package**: information-quality review, normalised financials and a model, an indicative price range for the shareholders' own decision (not a valuation report), equity story, information memorandum and teaser in both languages, data-room index, a longlist of plausible buyers, and a board paper with the options.
+- **Deal documents for an adviser (white-label)**: information memorandum, teaser and management presentation under a securities house's or M&A adviser's name, with a figure register. The regulated adviser role on listed-company deals stays with them.
+- **Succession and exit-options board pack**: the shareholders' objectives, options from family handover to full sale compared with an indicative value range for each, readiness gaps and a board paper. Family-governance counselling, estate planning and approaching buyers are excluded.
+- **Acquisition-led entry screening**: for foreign companies that would rather buy than build: sector map, a foreign-ownership and licensing screen with a named law firm, longlist and shortlist profiles from public and purchased data, build-partner-buy comparison and an approach plan. No target is contacted without the client's written approval.
+
+Before the first transaction proposal goes out, put the questions for counsel from the assessment (the investment-adviser boundary for private-company shares, success-fee terms, the wording of an indicative price range) to counsel along with the standard terms.
 
 ### Results calendar for a retainer
 

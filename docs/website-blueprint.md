@@ -1054,3 +1054,13 @@ The assessment's last open website item (phone performance; Lighthouse phone 76 
 | Photos | 70 photos have 480/800/1200 px copies in `src/assets/img/photos/w/` (`scripts/photo-variants.py`). The `photo-srcset` transform in `eleventy.config.js` adds `srcset` and `sizes` to every `<img>` from `/assets/img/photos/` that has no srcset of its own; tags with hand-made srcsets (home hero, slide fan, footer panorama) are untouched. `scripts/photo-sizes.mjs` measures, per page, how wide each photo is drawn at 360–1024 px (cropped photos are drawn wider than the screen) and stores it, so `sizes` never asks for a copy smaller than needed. Checked with a browser at 412 px (DPR 1.75), 390 px (DPR 3), 820, 1024, 1280 and 1440 px: no photo is drawn with fewer pixels than it needs |
 | Measured (Lighthouse 12, simulated phone, local build served with Brotli) | Home 88 → 91 (largest paint 3.8 → 3.4 s, 515 → 416 KB); market-entry hub 80 → 85 (5.3 → 4.4 s, 1,023 → 744 KB); advisory hub 84 → 87; storytelling hub 89 → 92; investor pitch decks 87 → 97 (4.1 → 2.5 s); About 92 → 97 (3.4 → 2.6 s); Insights 98 → 99 |
 | Left as is | The home hero photo (a 720 px copy saved 0.1 s and looked softer); the practice-hub heroes still load the full 1,920 px photo on phones because they are cropped to fill a tall box (a phone crop could halve them); the stylesheet (inlining it did not move the largest paint) |
+
+## 69. Transaction offers in the proposals tool (6 December 2026)
+
+The M&A opportunity assessment (6 December, private) recommended four fixed-fee transaction offers inside Strategy & Investment Advisory, ahead of any sell-side or buy-side mandate. They are now in the proposal kit; the website is unchanged.
+
+| Area | What changed |
+| --- | --- |
+| Tools 1.19.0 | Proposals: **Sell-side readiness package**, **Deal documents for an adviser (white-label)**, **Succession and exit-options board pack** and **Acquisition-led entry screening**, in both languages with steps, client inputs, assumptions, exclusions and a 50/50 schedule. No working price (prices on hold). None runs a sale, contacts buyers or targets, or recommends securities; each leaves valuation reports and fairness opinions to a KJPP, legal work to a law firm and audit-grade due diligence to a public accounting firm, and the price ranges are labelled "not a valuation report". Review names the four offers in win rates and day rates. A test checks the exclusions |
+| Website gap | Several deliverables (indicative price range, buyer longlist, succession options, target screening) go beyond what the service pages describe today; the pages mention information memoranda, teasers, data-room narratives and entry options including acquisition. Align the pages before marketing the offers |
+

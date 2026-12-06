@@ -105,6 +105,7 @@ export function deliveries(proposals, records = {}, manual = [], on) {
 
 /* ---------- months 7–12: recurring revenue, retainer renewals, workload, the year against the scenarios ---------- */
 OFFER_NAMES.entryPack = "Entry decision pack";
+Object.assign(OFFER_NAMES, { sellReady: "Sell-side readiness", dealDocs: "Deal documents (white-label)", successionPack: "Succession board pack", acqEntry: "Acquisition-led entry" });
 // months later or earlier, keeping the day but never running past the end of the target month (31 May − 3 months = 28 Feb)
 const addMonths = (iso, n) => { const [y, m, d] = iso.split("-").map(Number), last = new Date(Date.UTC(y, m - 1 + n + 1, 0)).getUTCDate(); return new Date(Date.UTC(y, m - 1 + n, Math.min(d, last))).toISOString().slice(0, 10); };
 const daysBetween = (a, b) => Math.round((new Date(`${b}T00:00:00Z`) - new Date(`${a}T00:00:00Z`)) / 86400000);
