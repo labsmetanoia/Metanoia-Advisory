@@ -1,7 +1,7 @@
 // Proposal kit — the screen. A form on the left, the document as it will print on the right. Everything stays in this
 // browser: the current proposal, the last thirty proposals and the firm's settings are kept in local storage.
 import { OFFERS, offerByKey } from "./offers.js";
-import { DEFAULT_SETTINGS, newProposal, makeRef, problems, proposalHtml, totals } from "./doc.js";
+import { DEFAULT_SETTINGS, newProposal, newMandate, makeRef, problems, proposalHtml, totals, successFee, termsReviewed, MANDATE_CAP } from "./doc.js";
 import { proposalDocx } from "./docx.js";
 import { money, moneyWords, parseAmount, CURRENCIES } from "./words.js";
 import { decodeBrief, proposalFromBrief } from "./brief.js";
@@ -107,10 +107,12 @@ function buildForm() {
     row.appendChild(field("Currency", select(Object.keys(CURRENCIES).map((k) => [k, k]), () => p.currency, (v) => { p.currency = v; changed(); showWords(); })));
     const fee = input(() => (p.fee ? money(p.fee, p.currency, "en").replace(/^\S+\s/, "") : ""), (v) => { p.fee = parseAmount(v); showWords(); }, { ph: o.planFee ? `Working price in the business plan: ${money(o.planFee, "IDR", "en")}` : "" }); fee.inputMode = "numeric";
     fee.addEventListener("blur", () => { fee.value = p.fee ? money(p.fee, p.currency, "en").replace(/^\S+\s/, "") : ""; });
-    row.appendChild(field(o.basis === "monthly" ? "Monthly fee" : "Fee", fee)); b.appendChild(row); b.appendChild(words);
-    if (o.basis === "monthly") { const m = input(() => p.months, (v) => { p.months = v; showWords(); }, { type: "number" }); m.min = 1; b.appendChild(field("Term (months)", m)); b.appendChild(pair("How it is invoiced", p, "payment", { area: true })); }
+    row.appendChild(field(o.basis === "monthly" ? "Monthly fee" : o.basis === "mandate" ? "Monthly retainer" : "Fee", fee)); b.appendChild(row); b.appendChild(words);
+    if (o.basis === "mandate") mandateFields(b, showWords);
+    else if (o.basis === "monthly") { const m = input(() => p.months, (v) => { p.months = v; showWords(); }, { type: "number" }); m.min = 1; b.appendChild(field("Term (months)", m)); b.appendChild(pair("How it is invoiced", p, "payment", { area: true })); }
     else { const sched = el("div", "pk__body"); sched.style.padding = "0"; const draw = () => { sched.textContent = ""; scheduleEditor(sched, draw); }; draw(); b.appendChild(sched); }
-    function showWords() { const T = totals(p, S.s); words.textContent = T.total ? `${money(T.total, p.currency, "en")}${T.basis === "monthly" ? ` for ${T.months} months` : ""}${T.rate ? ` including VAT ${T.rate}%` : ""}: ${moneyWords(T.total, p.currency, "en")} / ${moneyWords(T.total, p.currency, "id")}` : ""; }
+    function showWords() { const T = totals(p, S.s); if (T.basis === "mandate") { const ex = Number(p.mandate.example) || 0, sf = successFee(p, ex); words.textContent = `${T.total ? `Retainer ${money(T.total, p.currency, "en")} for ${T.months} months${T.rate ? ` including VAT ${T.rate}%` : ""}.` : ""}${ex && sf ? ` At ${money(ex, p.currency, "en")} the success fee is ${money(sf, p.currency, "en")}, ${money(Math.max(0, sf - T.retainer), p.currency, "en")} after the retainer is credited.` : ""}`; return; }
+      words.textContent = T.total ? `${money(T.total, p.currency, "en")}${T.basis === "monthly" ? ` for ${T.months} months` : ""}${T.rate ? ` including VAT ${T.rate}%` : ""}: ${moneyWords(T.total, p.currency, "en")} / ${moneyWords(T.total, p.currency, "id")}` : ""; }
     showWords();
   }));
   const lists = [["deliverables", "What you receive", "Item"], ["inputs", "What we need from you", "Item"], ["assumptions", "Assumptions", "Assumption"], ["exclusions", "Not included", "Item"]];
@@ -118,6 +120,21 @@ function buildForm() {
   f.appendChild(scope(...lists[0]));
   const steps = section("How it runs", false, (b) => { const draw = () => { b.textContent = ""; if (o.basis === "monthly") seasonFiller(b, draw); stepsEditor(b, p.steps, () => { draw(); steps.querySelector("small").textContent = String(p.steps.length); }); }; draw(); }, String(p.steps.length)); f.appendChild(steps);
   for (const x of lists.slice(1)) f.appendChild(scope(...x));
+}
+
+// A mandate's success fee, tail period and the checks that must be ticked before the letter can go out.
+function mandateFields(b, refresh) {
+  const p = S.p; if (!p.mandate) p.mandate = newMandate(); const md = p.mandate; md.checks = { ...newMandate().checks, ...(md.checks || {}) };
+  const amount = (label, key, hint) => { const i = input(() => (md[key] ? money(md[key], p.currency, "en").replace(/^\S+\s/, "") : ""), (v) => { md[key] = parseAmount(v); refresh(); }); i.inputMode = "numeric"; i.addEventListener("blur", () => { i.value = md[key] ? money(md[key], p.currency, "en").replace(/^\S+\s/, "") : ""; }); return field(label, i, hint); };
+  const rate = (label, key) => { const i = input(() => md[key], (v) => { md[key] = v.trim(); refresh(); }, { ph: "%" }); i.inputMode = "decimal"; return field(label, i); };
+  const m = input(() => p.months, (v) => { p.months = v; refresh(); }, { type: "number" }); m.min = 1;
+  let r = el("div", "pk__row"); r.appendChild(field("Retainer months (credited)", m)); r.appendChild(field("Tail period (months)", input(() => md.tail, (v) => { md.tail = v; changed(); }, { type: "number" }))); b.appendChild(r);
+  r = el("div", "pk__row"); r.appendChild(rate("Success fee rate (%)", "rate1")); r.appendChild(amount("Up to a transaction value of (optional)", "cap")); r.appendChild(rate("Rate above it (%)", "rate2")); b.appendChild(r);
+  b.appendChild(amount("Minimum success fee", "minFee", "A fixed completion fee is a minimum with no rate."));
+  b.appendChild(amount("Example transaction value (shown in the letter)", "example", "Optional. The letter works the success fee and the retainer credit through at this value, so the client sees every fee before signing."));
+  b.appendChild(amount("Transaction value at completion", "completion", "Enter it when the transaction completes: the invoice then offers the success fee less the retainer credited."));
+  b.appendChild(el("p", "pk__hint", `Before the letter can go out (the M&A pilot: at most ${MANDATE_CAP} mandates a year, only with partners in place):`));
+  for (const [k, label] of [["oneSide", "Conflict check done: we act only for this client in the transaction and take no fee from any other party"], ["kyc", "The client's identity and beneficial owners are checked"], ["partners", "Partners named for this mandate: law firm, public accounting firm, KJPP, and a licensed securities company if a listed company is involved"], ["insurance", "Professional indemnity insurance covers this mandate"]]) b.appendChild(check(label, () => md.checks[k], (v) => { md.checks[k] = v; }));
 }
 
 function switchOffer(key) {
@@ -148,7 +165,9 @@ function buildSettings() {
   f.appendChild(el("p", "pk__hint", "For example a named court or arbitration body. Leave empty until counsel advises: the clause then ends after 30 days of good-faith discussion."));
   f.appendChild(check("Leave space for stamp duty (meterai) in the Indonesian signature block", () => s.meterai, (v) => { s.meterai = v; saveSettings(); }));
   const rv = el("div", "pk__reviewed"); rv.appendChild(check("The standard terms have been reviewed by our counsel", () => s.reviewed, (v) => { s.reviewed = v; saveSettings(); }));
-  rv.appendChild(el("p", "pk__hint", "Until this is ticked, every proposal says it is a draft for review by counsel. The wording of the terms is in js/proposals/terms.js; tick this only once counsel has approved that text.")); f.appendChild(rv);
+  rv.appendChild(el("p", "pk__hint", "Until this is ticked, every proposal says it is a draft for review by counsel. The wording of the terms is in js/proposals/terms.js; tick this only once counsel has approved that text."));
+  rv.appendChild(check("The mandate terms (success fee, tail period, one side only, approaches) have been reviewed by our counsel", () => s.mandateReviewed, (v) => { s.mandateReviewed = v; saveSettings(); }));
+  rv.appendChild(el("p", "pk__hint", "Mandate letters stay drafts until both boxes are ticked. Tick this only once counsel has also answered whether advising on the sale or purchase of a private company's shares needs a licence.")); f.appendChild(rv);
   const foot = el("footer"), close = el("button", "btn btn--primary", "Done"); close.value = "done"; foot.appendChild(close); f.appendChild(foot);
 }
 
@@ -161,7 +180,7 @@ function render() {
   $("doc-name").textContent = p.ref; $("doc-meta").textContent = [o.name.en, p.client.company].filter(Boolean).join(" · ");
   frame.onload = () => { try { frame.contentWindow.scrollTo(0, y); } catch (e) { /* not yet ready */ } };
   frame.srcdoc = proposalHtml(p, S.s);
-  const list = $("problems"), ps = problems(p, S.s); list.textContent = "";
+  const list = $("problems"), ps = problems(p, S.s, Object.values(read(KEY.saved, {}))); list.textContent = "";
   for (const x of ps) list.appendChild(el("li", x.level === "error" ? "is-error" : "", x.text));
   if (!ps.length) list.appendChild(el("li", "is-ok", "Ready to send."));
   const blocked = ps.some((x) => x.level === "error"); $("btn-docx").disabled = blocked; $("btn-print").disabled = blocked;
@@ -176,7 +195,7 @@ function fillRecent() {
 }
 const fileBase = () => { const p = S.p; return [p.ref.replace(/[\\/:*?"<>|]+/g, "-"), p.client.company, offerByKey(p.offer).name[p.mode === "id" ? "id" : "en"]].filter(Boolean).join(" ").replace(/[\\/:*?"<>|]+/g, " ").trim(); };
 async function saveDocx() {
-  try { const blob = await proposalDocx(S.p, S.s, window.JSZip).generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }); download(blob, `${fileBase()}.docx`); toast(S.s.reviewed ? "Word document saved." : "Word document saved. It is marked as a draft until counsel has reviewed the terms."); }
+  try { const blob = await proposalDocx(S.p, S.s, window.JSZip).generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }); download(blob, `${fileBase()}.docx`); toast(termsReviewed(S.p, S.s) ? "Word document saved." : "Word document saved. It is marked as a draft until counsel has reviewed the terms."); }
   catch (e) { toast("The Word document could not be made.", "error"); }
 }
 function print() { const t = document.title; document.title = fileBase(); const w = $("preview").contentWindow; w.focus(); w.print(); setTimeout(() => { document.title = t; }, 1000); }
@@ -214,7 +233,8 @@ function seasonFiller(b, redraw) {
 // in a list in this browser (number, date, client, total) so the numbers stay in sequence.
 function openInvoice() {
   const p = S.p, f = $("invoice-form"); f.textContent = "";
-  const items = billable(p, S.s), sent = read("proposals:invoices", []), today = new Date().toISOString().slice(0, 10);
+  const sent = read("proposals:invoices", []), retainerMonths = new Set(sent.filter((x) => x.ref === p.ref).flatMap((x) => x.keys || []).filter((k) => /^m\d+$/.test(k))).size;
+  const items = billable(p, S.s, { retainerMonths }), today = new Date().toISOString().slice(0, 10);
   const st = { keys: new Set(), date: today, number: invoiceNumber(today, (Number(S.s.invoiceCounter) || 0) + 1), clientTaxId: "", lang: p.mode === "bi" ? "bi" : p.mode === "id" ? "id" : "en" };
   f.appendChild(el("h2", "", `Invoice for ${p.client.company || "this proposal"}`));
   f.appendChild(el("p", "pk__hint", `Proposal ${p.ref}. Choose what this invoice covers. The amounts are before VAT${vatOn() ? `; VAT ${S.s.vatRate}% is added` : ""}.`));
@@ -230,7 +250,7 @@ function openInvoice() {
   const err = el("ul", "pk__error"); f.appendChild(err);
   const foot = el("footer"), c = el("button", "btn", "Cancel"); c.type = "button"; c.addEventListener("click", () => $("invoice").close());
   const go = el("button", "btn btn--primary", "Save invoice"); go.type = "button"; foot.appendChild(c); foot.appendChild(go); f.appendChild(foot);
-  const model = () => invoiceModel(p, S.s, { number: st.number, date: st.date, keys: [...st.keys], clientTaxId: st.clientTaxId, lang: st.lang });
+  const model = () => invoiceModel(p, S.s, { number: st.number, date: st.date, keys: [...st.keys], clientTaxId: st.clientTaxId, lang: st.lang, retainerMonths });
   function upd() { const m = model(), pr = invoiceProblems(m); err.textContent = ""; for (const x of pr) err.appendChild(el("li", "", x)); go.disabled = pr.length > 0; go.textContent = m.total ? `Save invoice: ${money(m.total, m.cur, "en")}` : "Save invoice"; }
   go.addEventListener("click", () => { const m = model(); if (invoiceProblems(m).length) return; if (sent.some((x) => x.number === m.number) && !confirm(`Invoice ${m.number} was saved before. Save it again with the same number?`)) return;
     download(new Blob([invoiceHtml(m)], { type: "text/html" }), `${m.number.replace(/\//g, "-")} ${m.client.name}.html`.replace(/[\\:*?"<>|]+/g, " "));
@@ -261,7 +281,7 @@ function start() {
   $("brief-go").addEventListener("click", () => importBrief($("brief-text").value));
   $("btn-print").addEventListener("click", print);
   $("recent").addEventListener("change", (e) => { const x = read(KEY.saved, {})[e.target.value]; if (x) { S.p = x; buildForm(); render(); } });
-  window.__proposals = { S, render, buildForm, importBrief, problems: () => problems(S.p, S.s), html: () => proposalHtml(S.p, S.s), docx: () => proposalDocx(S.p, S.s, window.JSZip), fresh: (k) => { S.p = fresh(k); buildForm(); render(); } };
+  window.__proposals = { S, render, buildForm, importBrief, problems: () => problems(S.p, S.s, Object.values(read(KEY.saved, {}))), html: () => proposalHtml(S.p, S.s), docx: () => proposalDocx(S.p, S.s, window.JSZip), fresh: (k) => { S.p = fresh(k); buildForm(); render(); } };
   document.documentElement.dataset.ready = "1";
 }
 if (window.JSZip) start(); else window.addEventListener("load", start);

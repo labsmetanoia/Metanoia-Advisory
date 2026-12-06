@@ -183,7 +183,7 @@ The **Proposals** tab writes a proposal and engagement letter in one document: w
 ![Proposals](docs/proposals.jpg)
 
 1. **Settings** (once): the firm's legal entity name, the signatory, payment days, notice period, how long a proposal stays open, a VAT rate if the firm charges VAT, bank details, and whether the standard terms have been reviewed by counsel.
-2. **Offer**: Deck Audit, board and executive deck, business case, Indonesia entry decision pack, the four transaction offers (below), earnings-call retainer, corporate template system, annual and sustainability report, or a custom engagement. The scope, steps, client inputs, assumptions, exclusions and payment schedule fill in from the offer, in wording taken from the service pages on the website. Edit any of them for this client.
+2. **Offer**: Deck Audit, board and executive deck, business case, Indonesia entry decision pack, the four transaction offers and the two gated mandates (below), earnings-call retainer, corporate template system, annual and sustainability report, or a custom engagement. The scope, steps, client inputs, assumptions, exclusions and payment schedule fill in from the offer, in wording taken from the service pages on the website. Edit any of them for this client.
 3. **Language**: Bilingual (Indonesian on the left, English on the right, the Indonesian text prevailing), Bahasa Indonesia or English. Agreements with Indonesian parties are generally required to be in Bahasa Indonesia, so the tool warns when an English-only letter goes to an Indonesian client.
 4. **Client and fee**: the client's company, contact and signatory, the subject, and the fee. The fee is never filled in for you; the field shows the working price from the business plan as a hint only. The amount is written out in words in both languages (*terbilang*).
 5. The panel above the preview lists what is missing. **Word** and **Print / PDF** stay off until the client, the fee and the firm's signatory are in, and the payment schedule adds up to 100%.
@@ -206,7 +206,7 @@ A fixed-fee offer for foreign companies deciding whether and how to enter Indone
 
 ### Transaction offers
 
-Four fixed-fee offers that prepare for a transaction, from the December 2026 M&A assessment. None of them runs a sale, contacts buyers or targets, or recommends securities: a sale process or a buy-side approach is a separate engagement with its own proposal (start it from **Custom engagement**). Each one's exclusions keep valuation reports and fairness opinions with a licensed appraiser (KJPP), legal work with a law firm, and audit-grade due diligence with a public accounting firm. The fee field has no working price yet: prices are on hold.
+Four fixed-fee offers that prepare for a transaction, from the December 2026 M&A assessment. None of them runs a sale, contacts buyers or targets, or recommends securities: a sale process or a buy-side approach is a separate engagement with its own proposal (a mandate, below). Each one's exclusions keep valuation reports and fairness opinions with a licensed appraiser (KJPP), legal work with a law firm, and audit-grade due diligence with a public accounting firm. The fee field has no working price yet: prices are on hold.
 
 - **Sell-side readiness package**: information-quality review, normalised financials and a model, an indicative price range for the shareholders' own decision (not a valuation report), equity story, information memorandum and teaser in both languages, data-room index, a longlist of plausible buyers, and a board paper with the options.
 - **Deal documents for an adviser (white-label)**: information memorandum, teaser and management presentation under a securities house's or M&A adviser's name, with a figure register. The regulated adviser role on listed-company deals stays with them.
@@ -214,6 +214,16 @@ Four fixed-fee offers that prepare for a transaction, from the December 2026 M&A
 - **Acquisition-led entry screening**: for foreign companies that would rather buy than build: sector map, a foreign-ownership and licensing screen with a named law firm, longlist and shortlist profiles from public and purchased data, build-partner-buy comparison and an approach plan. No target is contacted without the client's written approval.
 
 Before the first transaction proposal goes out, put the questions for counsel from the assessment (the investment-adviser boundary for private-company shares, success-fee terms, the wording of an indicative price range) to counsel along with the standard terms.
+
+### Mandates (gated pilot)
+
+**Sell-side advisory mandate** and **Buy-side advisory mandate** are the step after readiness work, and the M&A assessment allows them only as a pilot: from about month 7 of 2027, at most two a year, only after readiness work has sold, and only with partners in place. The firm acts for one side only.
+
+- **Fee**: a monthly retainer for a set number of months, invoiced in advance and credited against a success fee; the success fee is a rate up to a transaction value and another rate above it (or one rate on the whole value), never below a minimum. A fixed completion fee is a minimum with no rate. No rate or amount is filled in.
+- **Disclosure**: the letter lists every fee, defines the transaction value, works the fee and the credit through at an example value if you enter one, and states that the firm takes no fee, commission or referral payment from any other party.
+- **Terms**: the no-success-fee clause becomes "Success fee and acting for one side", with a tail period (default 12 months) for transactions completed afterwards with parties introduced during the engagement; a clause on approaches (identified parties only, written approval, identity and beneficial-owner checks, never holding the parties' money); and termination keeps the success fee alive.
+- **Gate**: the letter cannot be produced until four boxes are ticked: the conflict check (one side only), the client's identity and beneficial owners, the partners named (law firm, public accounting firm, KJPP, and a licensed securities company if a listed company is involved), and professional indemnity insurance. It stays a draft until **The mandate terms have been reviewed by our counsel** is ticked in Settings as well as the standard terms, and a third mandate won in the same year is flagged.
+- **Invoices**: the retainer months, then, once **Transaction value at completion** is entered, the success fee less the retainer actually invoiced for that proposal.
 
 ### Results calendar for a retainer
 

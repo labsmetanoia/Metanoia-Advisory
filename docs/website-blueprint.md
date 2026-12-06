@@ -1077,3 +1077,15 @@ Closes the website gap noted in §69. The service pages now describe what the fo
 | Credentials PDFs | Regenerated (EN, ID) from the updated who/get lists |
 
 No page claims that the firm runs a sale process, approaches buyers or targets, or issues valuations. Prices remain unpublished.
+
+## 71. Mandates as a gated pilot (6 December 2026)
+
+The M&A assessment's third recommendation: sell-side and buy-side mandates only after readiness work has sold, from about month 7 of 2027, at most two in the year, with a retainer credited against a success fee and named partners. The tools are ready for that, with the gate built in; nothing about mandates is marketed on the website.
+
+| Area | What changed |
+| --- | --- |
+| Tools 1.20.0 | Proposals: **Sell-side advisory mandate** and **Buy-side advisory mandate** on a new fee type: a monthly retainer credited against a tiered success fee with a minimum. The letter discloses every fee and works it through at an example value; the terms replace "No success fee" with the success fee, a tail period and the one-side-only rule, and add a clause on approaches and the parties' money. The letter cannot be produced until the conflict, KYC, partner and insurance checks are ticked, stays a draft until counsel has reviewed the mandate terms (a second box in Settings), and flags a third mandate in a year. Invoices bill the retainer months and then the success fee less the retainer invoiced. No rates or prices are filled in |
+| Conflicts and confidentiality page | New section "Acting for one side in a transaction": one party only, no fee from any other party, every fee in the engagement letter before signing, identity and beneficial-owner checks, never holding the parties' money, licensed partners for licensed work |
+| Not changed | The FAQ still says "fixed fees and retainers only". It must change before a mandate is offered publicly |
+
+Before the first mandate: counsel's answers to the questions in the assessment (above all whether advising on a private company's shares needs an OJK licence, and whether the success fee and tail are enforceable), a professional indemnity quote, and signed referral terms with a law firm, a public accounting firm and a KJPP.

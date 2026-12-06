@@ -11,7 +11,7 @@ const copy = (v) => JSON.parse(JSON.stringify(v ?? null));
 export const DEFAULT_SETTINGS = {
   tradingName: "Metanoia Advisory", legalName: "", address: "Jakarta, Indonesia", email: "", phone: "", taxId: "",
   signatory: "", signatoryTitle: "", days: 14, notice: 30, validDays: 30, vatRate: "",
-  bankName: "", bankAccount: "", bankHolder: "", forum: { en: "", id: "" }, meterai: true, reviewed: false, counter: 0, invoiceCounter: 0, acceptUrl: "https://www.metanoiaadvisors.com",
+  bankName: "", bankAccount: "", bankHolder: "", forum: { en: "", id: "" }, meterai: true, reviewed: false, mandateReviewed: false, counter: 0, invoiceCounter: 0, acceptUrl: "https://www.metanoiaadvisors.com",
 };
 
 export const LABELS = {
@@ -23,7 +23,13 @@ export const LABELS = {
     payDays: (d) => `Invoices are payable within ${d} days of the invoice date.`, bank: (b) => `Payment to ${b.bankName}, account ${b.bankAccount}, in the name of ${b.bankHolder}.`,
     assumptions: "Assumptions", excluded: "Not included", assumeHead: "Assumptions and what is not included", terms: "Terms of engagement",
     accept: "Acceptance", acceptText: "Signed by the authorised representatives of both parties.", acceptOnline: (u) => `The proposal can also be accepted online, with its reference, at ${u}`, forFirm: "For", name: "Name", title: "Title", sign: "Signature", signDate: "Date", meterai: "Stamp duty",
-    footer: "Confidential", page: "Page" },
+    footer: "Confidential", page: "Page",
+    retainer: "Monthly retainer", retainerTotal: (n) => `Retainer for ${n} months`,
+    credit: "The retainer is invoiced monthly in advance from the date this letter is signed. It is not refundable, and the retainer invoiced up to completion is credited in full against the success fee; retainer months after completion are not invoiced.",
+    successHead: "Success fee", upTo: (a) => `Transaction value up to ${a}`, above: (a) => `Transaction value above ${a}`, whole: "The whole transaction value", minimum: "Minimum success fee", onCompletion: "Success fee on completion",
+    valueDef: "Transaction value means the total paid for the shares or assets, including debt the buyer takes on and deferred or contingent amounts. The success fee is invoiced on completion; on deferred or contingent amounts it is invoiced when they are paid.",
+    example: (v, f, c, b) => `Example: at a transaction value of ${v}, the success fee is ${f}; after the full retainer of ${c} is credited, ${b} is due on completion, before VAT.`,
+    allFees: (c) => `These are all the fees for this mandate. We act only for ${c} in this transaction and take no fee, commission or referral payment from any other party to it, its advisers or its financiers.` },
   id: { kicker: "Proposal dan surat penugasan", for: "untuk", preparedFor: "Disiapkan untuk", attention: "Up.", date: "Tanggal", ref: "Nomor", valid: "Berlaku hingga", by: "Disiapkan oleh",
     draft: (n) => `Draf untuk ditinjau penasihat hukum: ketentuan standar pada bagian ${n} belum ditinjau.`,
     situation: "Situasi Anda", scope: "Apa yang akan kami kerjakan", deliverables: "Yang Anda terima", steps: "Tahapan pekerjaan", step: "Tahap", what: "Kegiatan", when: "Waktu",
@@ -32,7 +38,13 @@ export const LABELS = {
     payDays: (d) => `Tagihan dibayar dalam ${d} hari sejak tanggal tagihan.`, bank: (b) => `Pembayaran ke ${b.bankName}, rekening ${b.bankAccount}, atas nama ${b.bankHolder}.`,
     assumptions: "Asumsi", excluded: "Tidak termasuk", assumeHead: "Asumsi dan hal yang tidak termasuk", terms: "Ketentuan penugasan",
     accept: "Persetujuan", acceptText: "Ditandatangani oleh wakil yang berwenang dari kedua belah pihak.", acceptOnline: (u) => `Proposal ini juga dapat diterima secara daring, dengan nomornya, di ${u}`, forFirm: "Untuk", name: "Nama", title: "Jabatan", sign: "Tanda tangan", signDate: "Tanggal", meterai: "Meterai",
-    footer: "Rahasia", page: "Halaman" },
+    footer: "Rahasia", page: "Halaman",
+    retainer: "Retainer bulanan", retainerTotal: (n) => `Retainer untuk ${n} bulan`,
+    credit: "Retainer ditagihkan setiap bulan di muka sejak tanggal surat ini ditandatangani. Retainer tidak dapat dikembalikan, dan retainer yang telah ditagihkan hingga penyelesaian transaksi diperhitungkan penuh terhadap success fee; retainer untuk bulan setelah penyelesaian transaksi tidak ditagihkan.",
+    successHead: "Success fee", upTo: (a) => `Nilai transaksi hingga ${a}`, above: (a) => `Nilai transaksi di atas ${a}`, whole: "Seluruh nilai transaksi", minimum: "Success fee minimum", onCompletion: "Success fee pada penyelesaian transaksi",
+    valueDef: "Nilai transaksi adalah seluruh jumlah yang dibayarkan untuk saham atau aset, termasuk utang yang diambil alih pembeli serta jumlah yang ditangguhkan atau bersyarat. Success fee ditagihkan pada saat penyelesaian transaksi; atas jumlah yang ditangguhkan atau bersyarat, success fee ditagihkan pada saat jumlah tersebut dibayarkan.",
+    example: (v, f, c, b) => `Contoh: pada nilai transaksi ${v}, success fee adalah ${f}; setelah diperhitungkan dengan seluruh retainer sebesar ${c}, jumlah yang terutang pada penyelesaian transaksi adalah ${b}, belum termasuk PPN.`,
+    allFees: (c) => `Inilah seluruh biaya untuk mandat ini. Kami hanya bertindak untuk ${c} dalam transaksi ini dan tidak menerima biaya, komisi maupun imbalan rujukan dari pihak lain dalam transaksi ini, penasihatnya maupun penyandang dananya.` },
 };
 
 const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -42,8 +54,15 @@ export function newProposal(offerKey = "deckAudit", settings = DEFAULT_SETTINGS,
     client: { company: "", address: "", contact: "", email: "", signatory: "", signatoryTitle: "", indonesian: true },
     subject: B("", ""), situation: B("", ""), team: B("", ""),
     deliverables: copy(o.deliverables), steps: copy(o.steps).map((s) => ({ ...s, when: s.when || B("", "") })), inputs: copy(o.inputs),
-    assumptions: copy(o.assumptions), exclusions: copy(o.exclusions), schedule: copy(o.schedule || []), payment: copy(o.payment || B("", "")) };
+    assumptions: copy(o.assumptions), exclusions: copy(o.exclusions), schedule: copy(o.schedule || []), payment: copy(o.payment || B("", "")),
+    ...(o.basis === "mandate" ? { mandate: newMandate() } : {}) };
 }
+// The success-fee terms of a mandate. Rates are percentages; cap is the transaction value where rate1 stops and rate2
+// starts (0 = rate1 on the whole value); example is an illustrative value for the letter; completion is the value at
+// completion, entered when the success fee is invoiced. No rate or amount is filled in: prices are the firm's decision.
+export const newMandate = () => ({ rate1: "", cap: 0, rate2: "", minFee: 0, tail: 12, example: 0, completion: 0, checks: { oneSide: false, kyc: false, partners: false, insurance: false } });
+// at most this many mandates won in a calendar year while the pilot runs (the M&A assessment: two in 2027)
+export const MANDATE_CAP = 2;
 // MA/P/2026/11/007
 export const makeRef = (date, n) => { const d = new Date(`${date}T00:00:00`); return `MA/P/${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(n).padStart(3, "0")}`; };
 export const langsOf = (mode) => (mode === "bi" ? ["id", "en"] : [mode === "id" ? "id" : "en"]);
@@ -51,11 +70,25 @@ const fmtDate = (iso, lang) => new Date(`${iso}T00:00:00`).toLocaleDateString(la
 const addDays = (iso, n) => { const d = new Date(`${iso}T00:00:00`); d.setDate(d.getDate() + Number(n || 0)); return ymd(d); };
 const filled = (b) => Boolean(b && ((b.en || "").trim() || (b.id || "").trim()));
 const pick = (b, lang) => ((b && (b[lang] || "").trim()) || (b && (b[lang === "id" ? "en" : "id"] || "").trim()) || "");
+const num = (v) => { const n = Number(String(v ?? "").replace(",", ".")); return Number.isFinite(n) && n > 0 ? n : 0; };
+const blank = (v) => String(v ?? "").trim() === "";
+const pctText = (r, lang) => `${String(r).replace(".", lang === "id" ? "," : ".")}%`;
+// a mandate letter is final only when counsel has reviewed both the standard terms and the mandate terms
+export const termsReviewed = (p, s) => Boolean(s.reviewed) && (offerByKey(p.offer).basis !== "mandate" || Boolean(s.mandateReviewed));
+// The success fee at a transaction value: rate1 up to the cap and rate2 above it, never below the minimum. Nothing is
+// due without a transaction (value 0).
+export function successFee(p, value) {
+  const m = p.mandate || {}, v = Math.max(0, Math.round(Number(value) || 0)); if (!v) return 0;
+  const r1 = num(m.rate1), r2 = blank(m.rate2) ? r1 : num(m.rate2), cap = num(m.cap);
+  const tiered = cap > 0 ? Math.min(v, cap) * r1 / 100 + Math.max(0, v - cap) * r2 / 100 : v * r1 / 100;
+  return Math.max(Math.round(num(m.minFee)), Math.round(tiered));
+}
 const vatRate = (s) => { const r = Number(String(s.vatRate ?? "").replace(",", ".")); return Number.isFinite(r) && r > 0 ? r : 0; };
 
 export function totals(p, s) {
   const o = offerByKey(p.offer), r = vatRate(s), fee = Math.round(Number(p.fee) || 0), months = Math.max(1, Math.round(Number(p.months) || 1));
   if (o.basis === "monthly") { const vat = Math.round(fee * r / 100); return { basis: "monthly", fee, vat, rate: r, months, total: (fee + vat) * months }; }
+  if (o.basis === "mandate") { const vat = Math.round(fee * r / 100); return { basis: "mandate", fee, vat, rate: r, months, retainer: fee * months, total: (fee + vat) * months }; }
   const vat = Math.round(fee * r / 100); return { basis: "fixed", fee, vat, rate: r, months: 1, total: fee + vat };
 }
 
@@ -65,7 +98,7 @@ export function buildBlocks(p, s, lang) {
   const validIso = addDays(p.date, s.validDays), title = `${pick(o.name, lang)} ${L.for} ${client}`;
   // terms section number, worked out in advance so the cover can name it
   const later = [filled(p.situation), true, p.steps.length > 0, p.inputs.length > 0, filled(p.team), true, p.assumptions.length + p.exclusions.length > 0].filter(Boolean).length, termsN = later + 1;
-  out.push({ t: "cover", kicker: L.kicker, title, draft: s.reviewed ? null : L.draft(termsN),
+  out.push({ t: "cover", kicker: L.kicker, title, draft: termsReviewed(p, s) ? null : L.draft(termsN),
     meta: [[L.preparedFor, [p.client.company, p.client.address].filter(Boolean).join(", ")], [L.attention, [p.client.contact, p.client.email].filter(Boolean).join(", ")], [L.date, fmtDate(p.date, lang)], [L.ref, p.ref], [L.valid, fmtDate(validIso, lang)], [L.by, [s.signatory, s.signatoryTitle, firm].filter(Boolean).join(", ")]].filter((m) => m[1]) });
   if (filled(p.situation)) { head(L.situation); for (const para of pick(p.situation, lang).split(/\n\s*\n/)) out.push({ t: "p", text: para.trim() }); }
   head(L.scope); out.push({ t: "p", text: pick(o.objective, lang).replace("{subject}", pick(p.subject, lang) || pick(o.subjectHint, lang)) });
@@ -76,19 +109,31 @@ export function buildBlocks(p, s, lang) {
   head(L.fee);
   const m = (v) => money(v, cur, lang), rows = [];
   if (T.basis === "monthly") { rows.push([L.monthly, m(T.fee)]); if (T.rate) rows.push([L.vat(T.rate), m(T.vat)]); rows.push([L.months, L.monthsN(T.months)]); rows.push([L.totalTerm(T.months), m(T.total)]); }
+  else if (T.basis === "mandate") { rows.push([L.retainer, m(T.fee)]); if (T.rate) rows.push([L.vat(T.rate), m(T.vat)]); rows.push([L.months, L.monthsN(T.months)]); rows.push([L.retainerTotal(T.months), m(T.total)]); }
   else { rows.push([`${L.feeLine}: ${pick(o.name, lang)}`, m(T.fee)]); if (T.rate) rows.push([L.vat(T.rate), m(T.vat)]); rows.push([L.total, m(T.total)]); }
   out.push({ t: "table", head: null, widths: [62, 38], rows, total: true, align: ["left", "right"] });
   out.push({ t: "p", text: `${L.words}: ${moneyWords(T.total, cur, lang)}.`, em: true });
   if (T.basis === "monthly") out.push({ t: "p", text: pick(p.payment, lang) });
+  else if (T.basis === "mandate") {
+    const md = p.mandate || newMandate(), r1 = num(md.rate1), r2 = blank(md.rate2) ? r1 : num(md.rate2), cap = num(md.cap), min = num(md.minFee), sr = [];
+    out.push({ t: "p", text: L.credit }); out.push({ t: "sub", text: L.successHead });
+    if (r1 > 0 || r2 > 0) { if (cap > 0) { sr.push([L.upTo(m(cap)), pctText(r1, lang)]); sr.push([L.above(m(cap)), pctText(r2, lang)]); } else sr.push([L.whole, pctText(r1, lang)]); }
+    if (min > 0) sr.push([r1 > 0 || r2 > 0 ? L.minimum : L.onCompletion, m(min)]);
+    if (sr.length) out.push({ t: "table", head: null, widths: [62, 38], rows: sr, align: ["left", "right"] });
+    out.push({ t: "p", text: L.valueDef });
+    const ex = num(md.example); if (ex > 0) { const sf = successFee(p, ex); out.push({ t: "p", text: L.example(m(ex), m(sf), m(T.retainer), m(Math.max(0, sf - T.retainer))) }); }
+    out.push({ t: "p", text: L.allFees(client) });
+    if (T.rate) out.push({ t: "p", text: L.plusVat });
+  }
   else if (p.schedule.length) { out.push({ t: "table", head: [L.instalment, L.share, L.amount], widths: [50, 18, 32], align: ["left", "right", "right"], rows: p.schedule.map((x) => [pick(x.label, lang), `${x.pct}%`, m(Math.round(T.fee * (Number(x.pct) || 0) / 100))]) }); if (T.rate) out.push({ t: "p", text: L.plusVat }); }
   out.push({ t: "p", text: [L.payDays(s.days), s.bankName && s.bankAccount && s.bankHolder ? L.bank(s) : ""].filter(Boolean).join(" ") });
   if (p.assumptions.length + p.exclusions.length) { head(L.assumeHead); if (p.assumptions.length) { out.push({ t: "sub", text: L.assumptions }); out.push({ t: "list", items: p.assumptions.map((d) => pick(d, lang)) }); } if (p.exclusions.length) { out.push({ t: "sub", text: L.excluded }); out.push({ t: "list", items: p.exclusions.map((d) => pick(d, lang)) }); } }
   const n = head(L.terms);
-  const ctx = { firm, client, days: s.days, notice: s.notice, vat: Boolean(T.rate), forum: (s.forum && (s.forum.en || s.forum.id)) ? { en: s.forum.en || s.forum.id, id: s.forum.id || s.forum.en } : null, bilingual: p.mode === "bi", basis: T.basis, validUntil: { en: fmtDate(validIso, "en"), id: fmtDate(validIso, "id") } };
+  const ctx = { firm, client, days: s.days, notice: s.notice, vat: Boolean(T.rate), forum: (s.forum && (s.forum.en || s.forum.id)) ? { en: s.forum.en || s.forum.id, id: s.forum.id || s.forum.en } : null, bilingual: p.mode === "bi", basis: T.basis, tail: Math.max(0, Math.round(Number(p.mandate?.tail) || 0)), validUntil: { en: fmtDate(validIso, "en"), id: fmtDate(validIso, "id") } };
   standardTerms(ctx, lang).forEach((c, i) => out.push({ t: "clause", n: `${n}.${i + 1}`, key: c.key, title: c.title, text: c.text }));
   head(L.accept); out.push({ t: "p", text: L.acceptText });
   // online acceptance is offered only once counsel has reviewed the terms it accepts
-  if (s.reviewed && (s.acceptUrl || "").trim()) out.push({ t: "p", text: L.acceptOnline(acceptLink(s.acceptUrl, lang, p.ref)) });
+  if (termsReviewed(p, s) && (s.acceptUrl || "").trim()) out.push({ t: "p", text: L.acceptOnline(acceptLink(s.acceptUrl, lang, p.ref)) });
   out.push({ t: "sign", meterai: Boolean(s.meterai) && lang === "id", parties: [{ label: `${L.forFirm} ${firm}`, name: s.signatory, title: s.signatoryTitle }, { label: `${L.forFirm} ${client}`, name: p.client.signatory, title: p.client.signatoryTitle }], L: { name: L.name, title: L.title, sign: L.sign, date: L.signDate, meterai: L.meterai } });
   return out;
 }
@@ -97,10 +142,24 @@ export function buildBlocks(p, s, lang) {
 export const acceptLink = (base, lang, ref) => `${String(base).trim().replace(/\/+$/, "")}/${lang === "id" ? "id/kontak/terima-proposal" : "en/contact/accept"}/?ref=${encodeURIComponent(ref || "")}`;
 
 // What stops the document from going out, and what deserves a second look.
-export function problems(p, s) {
+// saved: the other saved proposals (optional), used to count the mandates already won this year.
+export function problems(p, s, saved = []) {
   const out = [], o = offerByKey(p.offer), err = (text) => out.push({ level: "error", text }), warn = (text) => out.push({ level: "warn", text });
   if (!p.client.company.trim()) err("Add the client's company name.");
-  if (!(Number(p.fee) > 0)) err(o.basis === "monthly" ? "Enter the monthly fee." : "Enter the fee.");
+  if (!(Number(p.fee) > 0)) err(o.basis === "monthly" ? "Enter the monthly fee." : o.basis === "mandate" ? "Enter the monthly retainer." : "Enter the fee.");
+  if (o.basis === "mandate") {
+    const md = p.mandate || newMandate(), c = md.checks || {};
+    if (!(num(md.rate1) > 0 || num(md.minFee) > 0)) err("Set the success fee: a rate, a minimum, or both.");
+    if (num(md.cap) > 0 && blank(md.rate2)) err("Enter the rate above the threshold, or clear the threshold.");
+    if (!c.oneSide) err("Confirm the conflict check: the firm acts only for this client in the transaction and takes no fee from any other party.");
+    if (!c.kyc) err("Confirm that the client's identity and beneficial owners have been checked.");
+    if (!c.partners) err("Confirm the partners for this mandate: a law firm, a public accounting firm and a KJPP, and a licensed securities company if a listed company is involved.");
+    if (!c.insurance) err("Confirm that professional indemnity insurance covers this mandate.");
+    if (Number(md.tail) > 24) warn("A tail period longer than 24 months is unusual; check it with counsel.");
+    if (!s.mandateReviewed) warn("Counsel has not reviewed the mandate terms (success fee, tail period, one side only, approaches), so the document is marked as a draft. Do not sign a mandate before counsel has also answered whether advising on the sale or purchase of a private company's shares needs a licence.");
+    const year = String(p.date || "").slice(0, 4), won = (saved || []).filter((x) => x && x.ref !== p.ref && offerByKey(x.offer).basis === "mandate" && x.status?.state === "won" && String(x.status.date || x.date || "").slice(0, 4) === year).length;
+    if (won >= MANDATE_CAP) warn(`${won} mandates are already won in ${year}. The pilot allows at most ${MANDATE_CAP} a year until the twelve-month review; finish or close one before taking another.`);
+  }
   if (!s.signatory.trim()) err("Add the firm's signatory in Settings.");
   if (!s.legalName.trim()) warn(`The letter names "${s.tradingName}". Add the firm's legal entity name in Settings so the right party signs.`);
   if (!p.client.signatory.trim()) warn("Add the client's signatory, or they will sign on a blank name line.");
@@ -149,7 +208,7 @@ export function proposalHtml(p, s) {
     else body += `<div class="bi"><div lang="${langs[0]}">${blockHtml(x)}</div><div lang="${langs[1]}">${blockHtml(y)}</div></div>`;
   }
   if (last >= 0) body += "</div>";
-  const firm = s.legalName || s.tradingName, draft = s.reviewed ? "" : ` · ${b ? "DRAF / DRAFT" : p.mode === "id" ? "DRAF" : "DRAFT"}`;
+  const firm = s.legalName || s.tradingName, draft = termsReviewed(p, s) ? "" : ` · ${b ? "DRAF / DRAFT" : p.mode === "id" ? "DRAF" : "DRAFT"}`;
   return `<!doctype html><html lang="${langs[0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(p.ref || "Proposal")} ${esc(a[0].title)}</title><style>
 @page{size:A4;margin:18mm 16mm 20mm}*{box-sizing:border-box}body{font:12.5px/1.55 Inter,"Segoe UI",Arial,sans-serif;color:#111;max-width:820px;margin:0 auto;padding:36px 28px;background:#fff}
 .cover{padding:4px 0 22px;border-bottom:2px solid #C09200;margin-bottom:18px}.brand{font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em}.brand i{display:inline-block;width:1.5px;height:14px;background:#C09200;margin:0 9px -1px}.brand b{font:600 7.5px Manrope,Inter,Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;vertical-align:3px}

@@ -2,6 +2,7 @@
 // proposal never promises more than the site does. Every field is in English and Indonesian. Everything here is a
 // starting point: the form lets you edit the deliverables, steps, inputs, assumptions and payment schedule per proposal.
 // planFee is the working price from the business plan, shown only as a hint in the fee field; it is never filled in.
+// basis: "fixed" (instalments), "monthly" (retainer) or "mandate" (monthly retainer credited against a success fee).
 
 const B = (en, id) => ({ en, id });
 
@@ -327,6 +328,92 @@ export const OFFERS = [
       B("Valuation reports, and transactions involving listed companies, which need a licensed appraiser and a licensed securities company.", "Laporan penilaian, serta transaksi yang melibatkan perusahaan tercatat, yang memerlukan penilai berizin dan perusahaan efek berizin."),
     ],
     schedule: [{ label: B("On acceptance of this proposal", "Pada saat proposal ini diterima"), pct: 50 }, { label: B("On delivery of the board paper", "Pada saat makalah dewan diserahkan"), pct: 50 }],
+  },
+  // Mandates (December 2026 M&A assessment: a gated pilot from about month 7, at most two in 2027, only after readiness
+  // work has sold). A monthly retainer credited against a success fee with a minimum; the firm acts for one side only.
+  // No rates or prices are filled in: the form asks for them, and the letter stays a draft until counsel has reviewed
+  // the mandate terms (Settings), and cannot be produced until the conflict, KYC, partner and insurance checks are ticked.
+  {
+    key: "sellMandate", basis: "mandate", planFee: null, months: 6,
+    name: B("Sell-side advisory mandate", "Mandat penasihat sisi penjual"),
+    subjectHint: B("the sale of a majority stake in the company", "penjualan saham mayoritas perusahaan"),
+    objective: B("To act for the shareholders, and only for them, in {subject}: preparing the company and its documents, approaching a confidential list of buyers the shareholders approve, running the process and supporting the negotiation to signing and completion, with licensed partners for the work that needs a licence.",
+      "Bertindak untuk pemegang saham, dan hanya untuk mereka, dalam {subject}: menyiapkan perusahaan dan dokumennya, menghubungi daftar rahasia calon pembeli yang disetujui pemegang saham, menjalankan prosesnya dan mendukung negosiasi hingga penandatanganan dan penyelesaian transaksi, bersama mitra berizin untuk pekerjaan yang memerlukan izin."),
+    deliverables: [
+      B("Readiness work, where it has not been done: information-quality review, normalised financials and model, an indicative price range for the shareholders' own decision (not a valuation report), equity story, information memorandum and anonymous teaser in Indonesian and English", "Pekerjaan kesiapan, jika belum dilakukan: tinjauan kualitas informasi, laporan keuangan yang dinormalisasi dan model, kisaran harga indikatif untuk keputusan pemegang saham sendiri (bukan laporan penilaian), kisah ekuitas, memorandum informasi dan teaser anonim dalam bahasa Indonesia dan Inggris"),
+      B("A buyer list approved by the shareholders, each buyer checked (identity, beneficial owners, ability to pay, references) before it receives the information memorandum", "Daftar calon pembeli yang disetujui pemegang saham, dengan setiap calon pembeli diperiksa (identitas, pemilik manfaat, kemampuan membayar, referensi) sebelum menerima memorandum informasi"),
+      B("Process management: approaches, non-disclosure agreements, the data room, management meetings and the timetable", "Pengelolaan proses: pendekatan, perjanjian kerahasiaan, data room, pertemuan manajemen dan jadwal"),
+      B("Offers compared on price, structure, conditions and certainty, with a recommendation to the shareholders", "Perbandingan penawaran dari sisi harga, struktur, persyaratan dan kepastian, disertai rekomendasi kepada pemegang saham"),
+      B("Support in negotiating the commercial terms to signing, working with your lawyers on the transaction documents", "Dukungan dalam menegosiasikan ketentuan komersial hingga penandatanganan, bersama penasihat hukum Anda untuk dokumen transaksi"),
+      B("Coordination of the closing steps with the law firm, the notary and, where needed, the public accounting firm and the KJPP", "Koordinasi langkah penyelesaian transaksi bersama firma hukum, notaris dan, bila diperlukan, kantor akuntan publik dan KJPP"),
+    ],
+    steps: [
+      { title: B("Preparation", "Persiapan"), text: B("Readiness work where needed; the buyer list, the process and the timetable agreed with the shareholders.", "Pekerjaan kesiapan bila diperlukan; daftar calon pembeli, proses dan jadwal disepakati dengan pemegang saham."), when: B("Months 1–2", "Bulan 1–2") },
+      { title: B("Approach", "Pendekatan"), text: B("The teaser to the approved buyers; non-disclosure agreements; the information memorandum to those that pass the checks; first indications of interest.", "Teaser kepada calon pembeli yang disetujui; perjanjian kerahasiaan; memorandum informasi kepada yang lolos pemeriksaan; indikasi minat pertama."), when: B("Months 2–4", "Bulan 2–4") },
+      { title: B("Due diligence and offers", "Uji tuntas dan penawaran"), text: B("The data room and management meetings; binding offers compared and a recommendation made.", "Data room dan pertemuan manajemen; penawaran mengikat dibandingkan dan rekomendasi disampaikan."), when: B("Months 4–7", "Bulan 4–7") },
+      { title: B("Negotiation and completion", "Negosiasi dan penyelesaian"), text: B("Commercial terms agreed; your lawyers draft and negotiate the documents; signing and completion.", "Ketentuan komersial disepakati; penasihat hukum Anda menyusun dan menegosiasikan dokumen; penandatanganan dan penyelesaian transaksi."), when: B("From month 7", "Sejak bulan 7") },
+    ],
+    inputs: [
+      B("The readiness inputs (accounts, ledger, tax returns, corporate documents, licences and major contracts), where the readiness package has not been done", "Bahan kesiapan (laporan keuangan, buku besar, SPT pajak, dokumen perusahaan, perizinan dan kontrak utama), jika paket kesiapan belum dikerjakan"),
+      B("The shareholders' objectives: price, timing, the stake to be sold, roles after the sale and any buyers they would not sell to", "Tujuan pemegang saham: harga, waktu, porsi saham yang dijual, peran setelah penjualan dan calon pembeli yang tidak dikehendaki"),
+      B("One shareholder representative who approves every buyer before it is contacted and every document before it is sent", "Satu perwakilan pemegang saham yang menyetujui setiap calon pembeli sebelum dihubungi dan setiap dokumen sebelum dikirim"),
+      B("Your lawyers for the transaction documents; we can introduce a law firm", "Penasihat hukum Anda untuk dokumen transaksi; kami dapat memperkenalkan firma hukum"),
+    ],
+    assumptions: [
+      B("One transaction for one company or group perimeter agreed at the start.", "Satu transaksi untuk satu perusahaan atau satu batas grup yang disepakati di awal."),
+      B("The shareholders do not appoint another adviser for the same sale during the retainer.", "Pemegang saham tidak menunjuk penasihat lain untuk penjualan yang sama selama masa retainer."),
+      B("No buyer is contacted and no document is sent without the shareholders' written approval; approaches go only to identified buyers, never by public advertisement.", "Tidak ada calon pembeli yang dihubungi dan tidak ada dokumen yang dikirim tanpa persetujuan tertulis pemegang saham; pendekatan hanya dilakukan kepada calon pembeli yang teridentifikasi, tidak pernah melalui iklan publik."),
+      B("The timetable depends on buyers and on the information the company provides; a sale of this kind can take seven to twelve months or longer.", "Jadwal bergantung pada calon pembeli dan informasi yang diberikan perusahaan; penjualan seperti ini dapat memakan waktu tujuh hingga dua belas bulan atau lebih."),
+    ],
+    exclusions: [
+      B("Valuation reports and fairness opinions, which come from a licensed public appraiser (KJPP).", "Laporan penilaian dan pendapat kewajaran, yang dikerjakan oleh penilai publik berizin (KJPP)."),
+      B("Legal advice, legal due diligence and the transaction documents, which come from a law firm, and share-transfer deeds, which come from a notary.", "Nasihat hukum, uji tuntas hukum dan dokumen transaksi, yang dikerjakan oleh firma hukum, serta akta pemindahan hak atas saham, yang dibuat oleh notaris."),
+      B("Audit or financial due diligence with an assurance opinion, which comes from a public accounting firm.", "Audit atau uji tuntas keuangan dengan opini asurans, yang dikerjakan oleh kantor akuntan publik."),
+      B("Transactions involving a listed company or a public offering of securities, which need a licensed securities company; we can work alongside one under a separate agreement.", "Transaksi yang melibatkan perusahaan tercatat atau penawaran umum efek, yang memerlukan perusahaan efek berizin; kami dapat bekerja bersama perusahaan efek tersebut berdasarkan perjanjian terpisah."),
+      B("Holding deposits, escrow or any other money of the parties.", "Menyimpan uang muka, escrow atau dana lain milik para pihak."),
+      B("Merger notifications and other regulatory filings, which the parties' lawyers make; we coordinate.", "Notifikasi penggabungan usaha dan pelaporan regulasi lainnya, yang dilakukan oleh penasihat hukum para pihak; kami melakukan koordinasi."),
+    ],
+    schedule: [],
+  },
+  {
+    key: "buyMandate", basis: "mandate", planFee: null, months: 6,
+    name: B("Buy-side advisory mandate", "Mandat penasihat sisi pembeli"),
+    subjectHint: B("the acquisition of a majority stake in a company in Indonesia", "akuisisi saham mayoritas suatu perusahaan di Indonesia"),
+    objective: B("To act for you, and only for you, in {subject}: screening and approaching the targets you approve, assessing each business and its numbers, and supporting the offer and the negotiation to signing and completion, with licensed partners for the work that needs a licence.",
+      "Bertindak untuk Anda, dan hanya untuk Anda, dalam {subject}: menyaring dan menghubungi target yang Anda setujui, menilai setiap usaha beserta angkanya, serta mendukung penawaran dan negosiasi hingga penandatanganan dan penyelesaian transaksi, bersama mitra berizin untuk pekerjaan yang memerlukan izin."),
+    deliverables: [
+      B("Acquisition criteria, and a target longlist and shortlist screened for foreign-ownership limits and sector licences", "Kriteria akuisisi, serta daftar panjang dan daftar pendek target yang disaring berdasarkan batas kepemilikan asing dan izin sektoral"),
+      B("Approaches to the targets you approve, in your name or without naming you, under non-disclosure agreements", "Pendekatan kepada target yang Anda setujui, atas nama Anda atau tanpa menyebut nama Anda, berdasarkan perjanjian kerahasiaan"),
+      B("For each target that engages: the business and its numbers assessed, normalised financials, an indicative price range for your own decision (not a valuation report) and the questions for due diligence", "Untuk setiap target yang menanggapi: penilaian usaha dan angkanya, laporan keuangan yang dinormalisasi, kisaran harga indikatif untuk keputusan Anda sendiri (bukan laporan penilaian) dan pertanyaan untuk uji tuntas"),
+      B("Offer strategy and offer letters on the commercial terms, and support in the negotiation, working with your lawyers", "Strategi penawaran dan surat penawaran atas ketentuan komersial, serta dukungan dalam negosiasi, bersama penasihat hukum Anda"),
+      B("Coordination of due diligence by the law firm and the public accounting firm, and of the closing steps", "Koordinasi uji tuntas oleh firma hukum dan kantor akuntan publik, serta langkah penyelesaian transaksi"),
+    ],
+    steps: [
+      { title: B("Criteria and screen", "Kriteria dan penyaringan"), text: B("Criteria and budget agreed; foreign-ownership and licensing screen with the law firm; longlist and shortlist.", "Kriteria dan anggaran disepakati; penyaringan kepemilikan asing dan perizinan bersama firma hukum; daftar panjang dan daftar pendek."), when: B("Months 1–2", "Bulan 1–2") },
+      { title: B("Approach", "Pendekatan"), text: B("Approaches to the targets you approve; non-disclosure agreements; first meetings and information.", "Pendekatan kepada target yang Anda setujui; perjanjian kerahasiaan; pertemuan dan informasi awal."), when: B("Months 2–4", "Bulan 2–4") },
+      { title: B("Assessment and offer", "Penilaian dan penawaran"), text: B("Each engaged target assessed; an indicative offer; due diligence by the law firm and the public accounting firm.", "Setiap target yang menanggapi dinilai; penawaran indikatif; uji tuntas oleh firma hukum dan kantor akuntan publik."), when: B("Months 4–7", "Bulan 4–7") },
+      { title: B("Negotiation and completion", "Negosiasi dan penyelesaian"), text: B("Binding offer and commercial terms; your lawyers draft and negotiate the documents; signing and completion.", "Penawaran mengikat dan ketentuan komersial; penasihat hukum Anda menyusun dan menegosiasikan dokumen; penandatanganan dan penyelesaian transaksi."), when: B("From month 7", "Sejak bulan 7") },
+    ],
+    inputs: [
+      B("Your acquisition criteria: sector, size, capabilities wanted, the stake you want and the budget envelope", "Kriteria akuisisi Anda: sektor, ukuran, kapabilitas yang dicari, porsi saham yang diinginkan dan batas anggaran"),
+      B("The documents we need to check your company's identity and beneficial owners before we approach anyone on your behalf", "Dokumen yang kami perlukan untuk memeriksa identitas dan pemilik manfaat perusahaan Anda sebelum kami menghubungi pihak mana pun atas nama Anda"),
+      B("One decision-maker who approves every target before it is contacted and every offer before it is made", "Satu pengambil keputusan yang menyetujui setiap target sebelum dihubungi dan setiap penawaran sebelum diajukan"),
+      B("Your lawyers and accountants for due diligence and the documents; we can introduce both", "Penasihat hukum dan akuntan Anda untuk uji tuntas dan dokumen; kami dapat memperkenalkan keduanya"),
+    ],
+    assumptions: [
+      B("One acquisition programme for the criteria agreed at the start.", "Satu program akuisisi untuk kriteria yang disepakati di awal."),
+      B("No target is contacted and no offer is made without your written approval.", "Tidak ada target yang dihubungi dan tidak ada penawaran yang diajukan tanpa persetujuan tertulis Anda."),
+      B("Targets and their shareholders may decline to engage; the timetable depends on them.", "Target dan pemegang sahamnya dapat menolak untuk menanggapi; jadwal bergantung pada mereka."),
+    ],
+    exclusions: [
+      B("Valuation reports and fairness opinions, which come from a licensed public appraiser (KJPP).", "Laporan penilaian dan pendapat kewajaran, yang dikerjakan oleh penilai publik berizin (KJPP)."),
+      B("Legal advice, legal due diligence and the transaction documents, which come from a law firm, and share-transfer deeds, which come from a notary.", "Nasihat hukum, uji tuntas hukum dan dokumen transaksi, yang dikerjakan oleh firma hukum, serta akta pemindahan hak atas saham, yang dibuat oleh notaris."),
+      B("Audit or financial due diligence with an assurance opinion, which comes from a public accounting firm.", "Audit atau uji tuntas keuangan dengan opini asurans, yang dikerjakan oleh kantor akuntan publik."),
+      B("Transactions involving a listed company or a public offering of securities, which need a licensed securities company; we can work alongside one under a separate agreement.", "Transaksi yang melibatkan perusahaan tercatat atau penawaran umum efek, yang memerlukan perusahaan efek berizin; kami dapat bekerja bersama perusahaan efek tersebut berdasarkan perjanjian terpisah."),
+      B("Holding deposits, escrow or any other money of the parties.", "Menyimpan uang muka, escrow atau dana lain milik para pihak."),
+      B("Merger notifications, investment approvals and other regulatory filings, which the parties' lawyers make; we coordinate.", "Notifikasi penggabungan usaha, persetujuan penanaman modal dan pelaporan regulasi lainnya, yang dilakukan oleh penasihat hukum para pihak; kami melakukan koordinasi."),
+    ],
+    schedule: [],
   },
   {
     key: "retainer", basis: "monthly", planFee: 35000000, months: 12,

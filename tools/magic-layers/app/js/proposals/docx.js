@@ -1,7 +1,7 @@
 // Proposal kit — the same document as a Word file, for counsel and for clients who mark up in Word.
 // Written directly as Office Open XML with JSZip: headings, paragraphs, lists, tables, a footer with page numbers,
 // and for a bilingual letter a two-column table with Indonesian on the left and English on the right.
-import { buildBlocks, langsOf, LABELS } from "./doc.js";
+import { buildBlocks, langsOf, LABELS, termsReviewed } from "./doc.js";
 
 const X = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const PAGE_W = 11906, PAGE_H = 16838, MARGIN_X = 907, MARGIN_TOP = 1020, MARGIN_BOTTOM = 1134, BODY_W = PAGE_W - 2 * MARGIN_X, GAP = 360;
@@ -87,7 +87,7 @@ export function documentXml(p, s) {
 
 function footerXml(p, s) {
   const langs = langsOf(p.mode), L = LABELS[langs[0]], L2 = langs[1] ? LABELS[langs[1]] : null, firm = s.legalName || s.tradingName;
-  const text = `${firm} · ${p.ref} · ${L.footer}${L2 ? ` / ${L2.footer}` : ""}${s.reviewed ? "" : ` · ${L2 ? "DRAF / DRAFT" : p.mode === "id" ? "DRAF" : "DRAFT"}`} · ${L.page}${L2 ? ` / ${L2.page}` : ""} `;
+  const text = `${firm} · ${p.ref} · ${L.footer}${L2 ? ` / ${L2.footer}` : ""}${termsReviewed(p, s) ? "" : ` · ${L2 ? "DRAF / DRAFT" : p.mode === "id" ? "DRAF" : "DRAFT"}`} · ${L.page}${L2 ? ` / ${L2.page}` : ""} `;
   const o = { sz: 15, color: GREY };
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${para(run(text, o) + `<w:fldSimple w:instr=" PAGE "><w:r><w:rPr><w:sz w:val="15"/><w:color w:val="${GREY}"/></w:rPr><w:t>1</w:t></w:r></w:fldSimple>`, { border: `<w:top w:val="single" w:sz="4" w:space="6" w:color="${LINE}"/>` })}</w:ftr>`;
 }

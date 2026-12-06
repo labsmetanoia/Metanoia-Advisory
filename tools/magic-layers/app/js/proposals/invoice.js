@@ -1,8 +1,9 @@
-// Invoices from an accepted proposal: one invoice per instalment (fixed fee) or per month (retainer), numbered
+// Invoices from an accepted proposal: one invoice per instalment (fixed fee), per month (retainer or mandate retainer)
+// or for a mandate's success fee once the completion value is entered, numbered
 // INV/YYYY/MM/NNN, in the proposal's language or both. A commercial invoice only: when VAT is charged, the tax invoice
 // (Faktur Pajak) is issued separately in the tax system. No page code, so the tests can run it in Node.
 import { money, moneyWords } from "./words.js";
-import { totals } from "./doc.js";
+import { totals, successFee } from "./doc.js";
 
 const B = (en, id) => ({ en, id });
 const T = {
@@ -12,7 +13,8 @@ const T = {
   payText: (s, en, id) => B(`Please pay by ${en} to ${s.bankName}, account ${s.bankAccount}, in the name of ${s.bankHolder}, quoting the invoice number.`, `Mohon dibayarkan paling lambat ${id} ke ${s.bankName}, rekening ${s.bankAccount}, atas nama ${s.bankHolder}, dengan mencantumkan nomor tagihan.`),
   pph: (e) => B(`If you withhold income tax (PPh 23) on this invoice, please send the withholding slip (bukti potong) to ${e}.`, `Apabila Anda memotong PPh 23 atas tagihan ini, mohon kirimkan bukti potong ke ${e}.`),
   faktur: B("This is a commercial invoice. The tax invoice (Faktur Pajak) for the VAT is issued separately.", "Ini adalah tagihan komersial. Faktur Pajak atas PPN diterbitkan terpisah."),
-  month: (n, of) => B(`month ${n} of ${of}`, `bulan ke-${n} dari ${of}`), monthly: B("Monthly fee", "Biaya bulanan"),
+  month: (n, of) => B(`month ${n} of ${of}`, `bulan ke-${n} dari ${of}`), monthly: B("Monthly fee", "Biaya bulanan"), retainer: B("Monthly retainer", "Retainer bulanan"),
+  success: (en, id, cen, cid) => B(`Success fee on completion, transaction value ${en}, less the retainer of ${cen} credited`, `Success fee atas penyelesaian transaksi, nilai transaksi ${id}, dikurangi retainer sebesar ${cid} yang diperhitungkan`),
 };
 const pickL = (b, lang) => (lang === "bi" ? `${b.id} / ${b.en}` : b[lang === "id" ? "id" : "en"]);
 const txt = (b, lang) => (typeof b === "string" ? b : pickL(b, lang));
@@ -22,15 +24,24 @@ export const fmtDate = (iso, lang) => { const f = (l) => new Date(`${iso}T00:00:
 export const invoiceNumber = (iso, n) => `INV/${iso.slice(0, 4)}/${iso.slice(5, 7)}/${String(n).padStart(3, "0")}`;
 
 // What can be invoiced from this proposal: its instalments (fixed fee) or its months (retainer). Amounts before VAT.
-export function billable(p, s) {
+// A mandate bills its retainer months and, once the value at completion is entered, the success fee less the retainer
+// credited: the months already invoiced (opts.retainerMonths, counted from the saved invoices), or the full term.
+export function billable(p, s, opts = {}) {
   const t = totals(p, s);
+  if (t.basis === "mandate") {
+    const months = Array.from({ length: t.months }, (_, i) => ({ key: `m${i + 1}`, label: { en: `${T.retainer.en}, ${T.month(i + 1, t.months).en}`, id: `${T.retainer.id}, ${T.month(i + 1, t.months).id}` }, amount: t.fee }));
+    const value = Number(p.mandate?.completion) || 0, fee = successFee(p, value); if (!(value > 0 && fee > 0)) return months;
+    const paid = Number.isFinite(opts.retainerMonths) ? Math.min(t.months, Math.max(0, opts.retainerMonths)) : t.months, credit = t.fee * paid, cur = p.currency || "IDR";
+    const l = T.success(money(value, cur, "en"), money(value, cur, "id"), money(credit, cur, "en"), money(credit, cur, "id"));
+    return [...months, { key: "s", label: l, amount: Math.max(0, fee - credit) }];
+  }
   if (t.basis === "monthly") return Array.from({ length: t.months }, (_, i) => ({ key: `m${i + 1}`, label: { en: `${T.monthly.en}, ${T.month(i + 1, t.months).en}`, id: `${T.monthly.id}, ${T.month(i + 1, t.months).id}` }, amount: t.fee }));
   return (p.schedule || []).map((x, i) => ({ key: `i${i + 1}`, label: { en: `${x.label.en || x.label.id} (${x.pct}%)`, id: `${x.label.id || x.label.en} (${x.pct}%)` }, amount: Math.round(t.fee * (Number(x.pct) || 0) / 100) }));
 }
 
-// opts: { number, date (YYYY-MM-DD), keys: [billable keys], clientTaxId, lang: en | id | bi }
+// opts: { number, date (YYYY-MM-DD), keys: [billable keys], clientTaxId, lang: en | id | bi, retainerMonths (mandates) }
 export function invoiceModel(p, s, opts) {
-  const lang = opts.lang || (p.mode === "bi" ? "bi" : p.mode === "id" ? "id" : "en"), t = totals(p, s), all = billable(p, s);
+  const lang = opts.lang || (p.mode === "bi" ? "bi" : p.mode === "id" ? "id" : "en"), t = totals(p, s), all = billable(p, s, { retainerMonths: opts.retainerMonths });
   const items = all.filter((x) => (opts.keys || []).includes(x.key)), subtotal = items.reduce((a, x) => a + x.amount, 0);
   const rate = t.rate || 0, vat = Math.round(subtotal * rate / 100), total = subtotal + vat, cur = p.currency || "IDR", due = addDays(opts.date, s.days || 14);
   const subject = { en: p.subject?.en || "", id: p.subject?.id || "" };
