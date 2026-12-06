@@ -11,3 +11,10 @@
 /en/work/*  /en/  301
 /id/karya  /id/  301
 /id/karya/*  /id/  301
+# Short addresses printed on social posts and carousels (the art cannot carry a tappable link)
+/headline-check  /en/strategic-storytelling/headline-check/  301
+/headline-check/  /en/strategic-storytelling/headline-check/  301
+/deck-audit  /en/strategic-storytelling/deck-audit/  301
+/deck-audit/  /en/strategic-storytelling/deck-audit/  301
+/advisory  /en/advisory/  301
+/advisory/  /en/advisory/  301
