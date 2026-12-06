@@ -2227,7 +2227,7 @@ body.menu-open { overflow: hidden; }
   .door__photo { display: block; position: relative; margin: 0 -20px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--sand); }
   .door__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .door__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.62)); }
-  .door__photo + .door__kicker { position: relative; z-index: 1; margin: -48px 0 6px; color: #fff; letter-spacing: .14em; font-size: 12.5px; }
+  .door__photo + .door__kicker, .door__photo + .door__disc + .door__kicker { position: relative; z-index: 1; margin: -48px 0 6px; color: #fff; letter-spacing: .14em; font-size: 12.5px; }
   .door h3 { font-size: 26px; line-height: 1.15; }
   .door h3::after { content: ""; display: block; width: 56px; height: 2px; margin-top: 14px; background: var(--gold); }
   .door p { font-size: 15px; line-height: 24px; }
@@ -2246,4 +2246,57 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
   .arch__points li, .arch__photo img, .arch__points li::after, .door.is-entering > *, .door.is-entering .door__photo img { animation: none !important; transition: none !important; }
   .arch__photo img { transform: none; }
+}
+
+/* Where to start, screens 768 px and wider: photo-headed cards in the Advisory practices language (a diagonal gold
+   cut, a serif tag over the photo, icon discs on the service rows, a gold first-step button). Phones keep the tabbed
+   layout above; the icon and number elements added for this are hidden there. */
+@media (max-width: 767.98px) { .door__num, .door__disc, .door__list .tile__icon { display: none; } }
+@media (min-width: 768px) {
+  .doors__head { max-width: 860px; }
+  .doors__head h2 { font-size: clamp(34px, 4.2vw, 50px); line-height: 1.06; margin-top: 12px; }
+  .doors__em { display: block; color: var(--gold-text); }
+  .doors__grid { gap: 28px; align-items: stretch; }
+  .door { position: relative; gap: 0; padding: 0 28px 28px; background: #fff; border: 1px solid var(--grey-3); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 50px -44px rgba(0,0,0,.55); transition: transform 360ms cubic-bezier(.2,.7,.2,1), box-shadow 360ms ease, border-color 360ms ease; }
+  .door:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--gold) 45%, var(--grey-3)); box-shadow: 0 40px 60px -40px rgba(0,0,0,.6); }
+  .door__photo { display: block; position: relative; height: 230px; margin: 0 -28px; background: linear-gradient(160deg, var(--gold) 0%, var(--gold-dark) 100%); clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%); }
+  .door__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: polygon(0 0, 100% 0, 100% 74%, 0 91%); transition: transform 900ms cubic-bezier(.2,.7,.2,1); transform-origin: 60% 40%; }
+  .door__photo::after { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 74%, 0 91%); background: linear-gradient(170deg, rgba(10,8,0,.72) 0%, rgba(10,8,0,.25) 48%, rgba(10,8,0,0) 75%); }
+  .door:hover .door__photo img { transform: scale(1.06); }
+  .door__num { position: absolute; z-index: 2; right: 24px; top: 20px; font-family: var(--font-display); font-size: 15px; letter-spacing: .12em; color: rgba(255,255,255,.85); }
+  .door__disc { position: absolute; z-index: 3; right: 26px; top: 158px; width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 14px 26px -14px rgba(0,0,0,.55); transition: transform 360ms cubic-bezier(.2,.7,.2,1); }
+  .door__disc .tile__icon, .door__disc .tile__icon svg { width: 28px; height: 28px; }
+  .door:hover .door__disc { transform: rotate(-8deg) scale(1.05); }
+  .door__kicker { position: absolute; z-index: 2; left: 28px; top: 26px; max-width: 62%; font-family: var(--font-display); font-weight: 600; font-size: 15px; line-height: 21px; letter-spacing: .1em; color: var(--paper); }
+  .door__kicker::after { content: ""; display: block; width: 32px; height: 2px; margin-top: 10px; background: var(--gold); }
+  .door h3 { margin-top: 6px; font-size: clamp(22px, 2.1vw, 27px); line-height: 1.18; }
+  .door p { margin-top: 12px; font-size: 15.5px; line-height: 25px; }
+  .door__list { margin-top: 18px; padding: 0; border-top: 0; gap: 0; }
+  .door__list li + li a { border-top: 1px solid var(--grey-3); }
+  .door__list a { display: grid; grid-template-columns: 44px 1fr 18px; gap: 14px; align-items: center; padding: 11px 0; font-size: 14.5px; line-height: 21px; font-weight: 500; text-decoration: none; }
+  .door__list a::after { content: "→"; color: var(--gold-dark); opacity: 0; transform: translateX(-6px); transition: opacity 200ms ease, transform 200ms ease; }
+  .door__list a:hover::after, .door__list a:focus-visible::after { opacity: 1; transform: none; }
+  .door__list a:hover span { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  .door__list .tile__icon { width: 44px; height: 44px; border-radius: 50%; background: var(--tint-2); display: grid; place-items: center; transition: background-color 200ms ease; }
+  .door__list .tile__icon svg { width: 21px; height: 21px; }
+  .door__list a:hover .tile__icon { background: var(--gold); }
+  .door__list a:hover .tile__icon .g { stroke: var(--ink); }
+  .door__step { align-self: flex-start; margin-top: auto; min-height: 46px; padding: 0 20px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-weight: 600; transition: background-color 150ms ease; }
+  .door__step:hover { background: var(--accent-hover); text-decoration: none; }
+  .door__step::after { color: var(--ink); }
+  .door > .door__list { margin-bottom: 24px; }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  .door { display: grid; grid-template-columns: 44% 1fr; grid-template-rows: auto auto auto 1fr auto; column-gap: 28px; padding: 0 28px 0 0; }
+  .door__photo { grid-column: 1; grid-row: 1 / -1; height: auto; min-height: 100%; margin: 0; clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%); }
+  .door__photo img, .door__photo::after { clip-path: polygon(0 0, 92% 0, 76% 100%, 0 100%); }
+  .door__disc { top: auto; bottom: 24px; right: auto; left: 24px; }
+  .door__num { display: none; }
+  .door__kicker { left: 24px; max-width: 34%; }
+  .door > h3, .door > p, .door > .door__list, .door > .door__step { grid-column: 2; }
+  .door > h3 { margin-top: 28px; }
+  .door > .door__step { margin-bottom: 28px; justify-self: start; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .door, .door__photo img, .door__disc { transition: none; } .door:hover, .door:hover .door__photo img, .door:hover .door__disc { transform: none; }
 }

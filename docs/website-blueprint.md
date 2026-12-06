@@ -1150,3 +1150,17 @@ Founder's brief: changes for phones only; desktop stays exactly as it is. "Phone
 **Where to start.** On phones the three doors become tabs (an icon and the occasion, the active one in ink with a pointer to its panel), and one door shows at a time: a photo with the occasion over it, the title with a gold rule, the text, the services as full-width rows with an arrow, and the first step as a full-width button. Swiping the open door moves to the next. Without JavaScript the three doors simply stack. Photos and icons: `situations.doors[].photo` and `.icon`.
 
 The new elements (`.arch__photo`, `.arch__dots`, `.doors__tabs`, `.door__photo`) are hidden above the breakpoint, and all the new rules sit inside the mobile media query, so desktop and tablet render as before. Motion is off under reduced-motion settings.
+
+## 77. Desktop: Where to start redesigned (6 December 2026)
+
+Founder's brief: desktop only, phones unchanged (§76). From 768 px up, each door is a photo-headed card in the language of the Advisory practices cards:
+- a photo cut on a diagonal, with a gold band along the cut;
+- the occasion set over the photo as an uppercase serif tag with a short gold rule, and the card's number at the top right;
+- a white icon disc sitting on the cut;
+- the title and text;
+- the services as rows with tinted icon discs (each service's own icon; Deck Audit uses the document-list icon);
+- the first step as a gold button.
+
+On hover the card lifts, the photo zooms slightly, the disc tilts, and the row under the pointer fills its disc with gold and shows its arrow.
+
+The heading sets its last sentence in gold on its own line (`situations.textEm`). From 768 to 899 px the cards stack, with the photo on the left and a diagonal right edge. The new elements (`.door__num`, `.door__disc`, the row icons) are hidden on phones, and every new rule sits inside `min-width: 768px`. A screenshot comparison of the phone layout before and after shows no visible change.

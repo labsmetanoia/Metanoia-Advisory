@@ -39,20 +39,20 @@ pageKey: home
 {% set sit = c.situations %}{% if sit.doors %}
 <section class="section doors" aria-labelledby="doors-title">
   <div class="wrap">
-    <div class="doors__head"><span class="kicker kicker--rule">{{ sit.title | L(lang) }}</span><h2 id="doors-title">{{ sit.text | L(lang) }}</h2></div>
+    <div class="doors__head"><span class="kicker kicker--rule">{{ sit.title | L(lang) }}</span><h2 id="doors-title">{% set dt = sit.text | L(lang) %}{% set de = sit.textEm | L(lang) if sit.textEm else "" %}{% if de and (de in dt) %}{{ dt | replace(de, "") }}<span class="doors__em">{{ de }}</span>{% else %}{{ dt }}{% endif %}</h2></div>
     <div class="doors__tabs" role="tablist" aria-label="{{ sit.title | L(lang) }}">
       {% for d in sit.doors %}<button class="doors__tab{% if loop.first %} is-active{% endif %}" type="button" role="tab" id="doortab-{{ d.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="doorpanel-{{ d.key }}"{% if not loop.first %} tabindex="-1"{% endif %}>{% set icon = d.icon or "doc" %}{% include "components/icon.njk" %}<span class="doors__tablabel">{{ d.kicker | L(lang) }}</span></button>{% endfor %}
     </div>
     <div class="doors__grid">
       {% for d in sit.doors %}
       <article class="door" id="doorpanel-{{ d.key }}" aria-labelledby="door-{{ d.key }}">
-        {% if d.photo %}<span class="door__photo" aria-hidden="true"><img src="{{ d.photo }}" alt="" loading="lazy" decoding="async"></span>{% endif %}
+        {% if d.photo %}<span class="door__photo" aria-hidden="true"><img src="{{ d.photo }}" alt="" loading="lazy" decoding="async"><span class="door__num">0{{ loop.index }}</span></span><span class="door__disc" aria-hidden="true">{% set icon = d.icon or "doc" %}{% include "components/icon.njk" %}</span>{% endif %}
         <span class="door__kicker">{{ d.kicker | L(lang) }}</span>
         <h3 id="door-{{ d.key }}">{{ d.title | L(lang) }}</h3>
         <p>{{ d.text | L(lang) }}</p>
         <ul class="door__list">
-          {% for k in d.services %}{% set s = services | find("key", k) %}{% if s %}<li><a href="{{ s | serviceUrl(lang) }}">{{ s.title | L(lang) }}</a></li>{% endif %}{% endfor %}
-          {% if d.page %}<li><a href="{{ d.page | pageUrl(lang) }}">{{ pages[d.page].name | L(lang) }}</a></li>{% endif %}
+          {% for k in d.services %}{% set s = services | find("key", k) %}{% if s %}<li><a href="{{ s | serviceUrl(lang) }}">{% set icon = s.icon or "doc" %}{% include "components/icon.njk" %}<span>{{ s.title | L(lang) }}</span></a></li>{% endif %}{% endfor %}
+          {% if d.page %}<li><a href="{{ d.page | pageUrl(lang) }}">{% set icon = "doclist" %}{% include "components/icon.njk" %}<span>{{ pages[d.page].name | L(lang) }}</span></a></li>{% endif %}
         </ul>
         {% set stepKey = d.stepPage %}{% if stepKey == "headlineCheck" and site.tools.headlineCheck != "live" %}{% set stepKey = d.stepAlt %}{% endif %}
         <a class="arrow-link door__step" href="{{ stepKey | pageUrl(lang) }}{{ d.stepHash or '' }}" data-event="cta_click" data-location="door-{{ d.key }}">{{ d.step | L(lang) }}</a>
