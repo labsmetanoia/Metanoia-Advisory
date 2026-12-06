@@ -35,6 +35,29 @@ pageKey: home
 </section>
 
 {% if site.phase == 2 %}
+{% set sit = c.situations %}{% if sit.doors %}
+<section class="section doors" aria-labelledby="doors-title">
+  <div class="wrap">
+    <div class="doors__head"><span class="kicker kicker--rule">{{ sit.title | L(lang) }}</span><h2 id="doors-title">{{ sit.text | L(lang) }}</h2></div>
+    <div class="doors__grid">
+      {% for d in sit.doors %}
+      <article class="door" aria-labelledby="door-{{ d.key }}">
+        <span class="door__kicker">{{ d.kicker | L(lang) }}</span>
+        <h3 id="door-{{ d.key }}">{{ d.title | L(lang) }}</h3>
+        <p>{{ d.text | L(lang) }}</p>
+        <ul class="door__list">
+          {% for k in d.services %}{% set s = services | find("key", k) %}{% if s %}<li><a href="{{ s | serviceUrl(lang) }}">{{ s.title | L(lang) }}</a></li>{% endif %}{% endfor %}
+          {% if d.page %}<li><a href="{{ d.page | pageUrl(lang) }}">{{ pages[d.page].name | L(lang) }}</a></li>{% endif %}
+        </ul>
+        {% set stepKey = d.stepPage %}{% if stepKey == "headlineCheck" and site.tools.headlineCheck != "live" %}{% set stepKey = d.stepAlt %}{% endif %}
+        <a class="arrow-link door__step" href="{{ stepKey | pageUrl(lang) }}{{ d.stepHash or '' }}" data-event="cta_click" data-location="door-{{ d.key }}">{{ d.step | L(lang) }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="section" aria-labelledby="portfolio-title" style="padding-top:var(--section)">
   <div class="wrap">
     <div class="svc-head fade-up">

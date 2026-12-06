@@ -2171,3 +2171,18 @@ body.menu-open { overflow: hidden; }
 .root-choose__cols p { max-width: 52ch; }
 .root-choose__links { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }
 .root-choose__foot { margin-top: 56px; }
+
+/* Home: three doors by occasion */
+.doors { padding-top: var(--section); }
+.doors__head { max-width: 760px; margin-bottom: var(--s-5); }
+.doors__head h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; margin: 0; }
+.doors__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+.door { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4); background: var(--paper); border: 1px solid var(--grey-2); border-top: 3px solid var(--gold); border-radius: var(--radius); }
+.door__kicker { font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold-dark); }
+.door h3 { margin: 0; font-size: clamp(22px, 2.2vw, 26px); line-height: 1.2; }
+.door p { margin: 0; color: var(--grey-1); }
+.door__list { list-style: none; margin: 0; padding: var(--s-2) 0 0; border-top: 1px solid var(--grey-3); display: grid; gap: 10px; }
+.door__list a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--grey-2); text-underline-offset: 3px; }
+.door__list a:hover { text-decoration-color: var(--gold); }
+.door__step { margin-top: auto; padding-top: var(--s-2); }
+@media (max-width: 899px) { .doors__grid { grid-template-columns: 1fr; } .door { padding: var(--s-3); } }

@@ -1124,3 +1124,17 @@ The assessment's initiative I-5: publish the drafts, one or two a week. Before t
 | Three craft drafts | Example figures marked illustrative (commit af92e6d) |
 
 Still to check against primary texts before publishing: BKPM Regulation 5/2025 art. 26; IDX Kep-00087/BEI/12-2025; GR 33/2026 (cited in the buyers' guide's sources).
+
+## 75. Three doors on the home page (6 December 2026)
+
+The assessment's initiative I-6: website changes that need no credibility edits. A "Where to start" band now sits on the home page before the portfolio section. It sorts the offer by the moment a buyer is in, not by practice:
+
+| Door | Links to | First step |
+| --- | --- | --- |
+| Investors ("Your investors are about to read it.") | Earnings call presentations & investor reports; Investment-grade documentation and capital-raise readiness; Deck Audit | Free headline check (falls back to Deck Audit if `tools.headlineCheck` is not live) |
+| Boards ("Your board has to decide.") | Board & executive decks; Feasibility studies and financial modelling; Strategic planning and strategy refresh | One-page brief |
+| Entering Indonesia ("You are deciding on Indonesia.") | Market assessment and entry strategy; Partner, distributor and site search; Localization and go-to-market | Contact page, booking section (`#book`) |
+
+Content lives in `content/pages/home.json` under `situations.doors` (service keys, page keys and step labels), the markup in `src/pages/home.njk`, the styles under "Home: three doors by occasion" in `main.css`. Step links carry `data-event="cta_click"` and `data-location="door-<key>"`.
+
+Not changed: the hero headline (a brand decision for the founder), team and partner claims (excluded), and no separate "How we work" page (home and About already cover it, and some service standards it would describe are not yet in place). The `#book` step falls back to email until `calendarUrl` in `site.config.json` holds a booking page.

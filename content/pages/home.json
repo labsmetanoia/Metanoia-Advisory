@@ -48,7 +48,90 @@
     "title": {
       "en": "Where to start",
       "id": "Mulai dari mana"
-    }
+    },
+    "text": {
+      "en": "Three moments when a document decides the outcome. Start from yours.",
+      "id": "Tiga momen ketika sebuah dokumen menentukan hasilnya. Mulailah dari momen Anda."
+    },
+    "doors": [
+      {
+        "key": "investors",
+        "kicker": {
+          "en": "Investors",
+          "id": "Investor"
+        },
+        "title": {
+          "en": "Your investors are about to read it.",
+          "id": "Investor Anda akan segera membacanya."
+        },
+        "text": {
+          "en": "Results, public exposes, rights issues, placements and a wider free float: materials that new investors check against the prospectus and the reports.",
+          "id": "Paparan kinerja, public expose, rights issue, private placement, dan free float yang lebih luas: materi yang diperiksa investor baru terhadap prospektus dan laporan."
+        },
+        "services": [
+          "pres-earnings",
+          "adv-documentation"
+        ],
+        "page": "deckAudit",
+        "step": {
+          "en": "Check your slide titles free",
+          "id": "Cek judul slide Anda gratis"
+        },
+        "stepPage": "headlineCheck",
+        "stepAlt": "deckAudit"
+      },
+      {
+        "key": "boards",
+        "kicker": {
+          "en": "Boards",
+          "id": "Dewan"
+        },
+        "title": {
+          "en": "Your board has to decide.",
+          "id": "Dewan Anda harus memutuskan."
+        },
+        "text": {
+          "en": "An investment, a strategy, or the future ownership of the company: the paper, the model and the deck from one set of numbers.",
+          "id": "Investasi, strategi, atau kepemilikan perusahaan di masa depan: makalah, model, dan dek dari satu set angka."
+        },
+        "services": [
+          "pres-board-decks",
+          "adv-feasibility",
+          "adv-strategy"
+        ],
+        "step": {
+          "en": "Send a one-page brief",
+          "id": "Kirim brief satu halaman"
+        },
+        "stepPage": "brief"
+      },
+      {
+        "key": "entering",
+        "kicker": {
+          "en": "Entering Indonesia",
+          "id": "Masuk ke Indonesia"
+        },
+        "title": {
+          "en": "You are deciding on Indonesia.",
+          "id": "Anda sedang memutuskan soal Indonesia."
+        },
+        "text": {
+          "en": "Whether to enter, how (including by acquisition), with whom and where: answered for your board before the first commitment.",
+          "id": "Apakah masuk, bagaimana caranya (termasuk melalui akuisisi), dengan siapa, dan di mana: dijawab untuk dewan Anda sebelum komitmen pertama."
+        },
+        "services": [
+          "me-assessment",
+          "me-partner-search",
+          "me-localisation"
+        ],
+        "step": {
+          "en": "Talk to us about your market",
+          "id": "Bicarakan pasar Anda dengan kami"
+        },
+        "stepPage": "contact",
+        "stepHash": "#book"
+      }
+    ]
   },
   "practices": {
     "title": {
