@@ -11,12 +11,12 @@
     "id": "Dokumentasi berstandar investor dan kesiapan penggalangan dana"
   },
   "promise": {
-    "en": "Information memoranda, equity stories and business plans that stand up to investor and underwriter diligence, and a readiness programme that gets you there in time.",
-    "id": "Memorandum informasi, equity story, dan rencana bisnis yang tahan uji tuntas investor atau penjamin emisi, serta program kesiapan yang membawa Anda ke sana sebelum jendela terbuka."
+    "en": "Information memoranda, equity stories and business plans that stand up to investor, buyer and underwriter diligence, and a readiness programme that gets you there in time.",
+    "id": "Memorandum informasi, equity story, dan rencana bisnis yang tahan uji tuntas investor, pembeli, atau penjamin emisi, serta program kesiapan yang membawa Anda ke sana tepat waktu."
   },
   "metaDescription": {
-    "en": "Investment-grade documentation and capital-raise readiness in Indonesia: information memorandum, equity story, prospectus-grade business plan.",
-    "id": "Dokumentasi berstandar investor dan kesiapan penggalangan dana di Indonesia: memorandum informasi, equity story, rencana bisnis setara prospektus."
+    "en": "Investment-grade documentation and sale or capital-raise readiness in Indonesia: information memorandum, teaser, equity story, prospectus-grade plan.",
+    "id": "Dokumentasi berstandar investor dan kesiapan penjualan atau penggalangan dana: memorandum informasi, teaser, equity story, rencana setara prospektus."
   },
   "who": [
     {
@@ -28,14 +28,18 @@
       "id": "Perusahaan pra-IPO enam hingga delapan belas bulan sebelum keputusan pencatatan"
     },
     {
+      "en": "Owners and funds preparing a company for sale, and the securities houses and M&A advisers who act for them",
+      "id": "Pemilik dan dana investasi yang menyiapkan perusahaan untuk dijual, serta perusahaan efek dan penasihat M&A yang mewakili mereka"
+    },
+    {
       "en": "Sponsors who need documents an international investor will read without a translator",
       "id": "Sponsor yang membutuhkan dokumen yang dapat dibaca investor internasional tanpa penerjemah"
     }
   ],
   "get": [
     {
-      "en": "Information memorandum and data-room narrative reconciled to the model",
-      "id": "Memorandum informasi dan narasi data room yang direkonsiliasi dengan model"
+      "en": "Information memorandum, teaser and data-room narrative reconciled to the model",
+      "id": "Memorandum informasi, teaser, dan narasi data room yang direkonsiliasi dengan model"
     },
     {
       "en": "Equity story and management presentation",
@@ -46,8 +50,16 @@
       "id": "Rencana bisnis yang ditulis sesuai standar yang disyaratkan prospektus"
     },
     {
+      "en": "Sale readiness: what a buyer's due diligence will find, normalised financials, an indicative price range for the shareholders' own decision, and a longlist of plausible buyers",
+      "id": "Kesiapan penjualan: apa yang akan ditemukan uji tuntas pembeli, laporan keuangan yang dinormalisasi, kisaran harga indikatif untuk keputusan pemegang saham sendiri, dan daftar panjang calon pembeli yang masuk akal"
+    },
+    {
       "en": "Readiness assessment: governance, reporting, investor-relations function",
       "id": "Penilaian kesiapan: tata kelola, pelaporan, fungsi hubungan investor"
+    },
+    {
+      "en": "For advisers: the same documents produced under your firm's name",
+      "id": "Untuk penasihat: dokumen yang sama disusun atas nama firma Anda"
     },
     {
       "en": "Bilingual materials, with regulatory terms kept in their official form",
@@ -55,16 +67,16 @@
     }
   ],
   "getSummary": {
-    "en": "IM, data-room narrative, equity story, prospectus-grade plan, readiness",
-    "id": "IM, narasi data room, equity story, rencana setara prospektus, kesiapan"
+    "en": "IM, teaser, equity story, sale readiness, prospectus-grade plan",
+    "id": "IM, teaser, equity story, kesiapan penjualan, rencana setara prospektus"
   },
   "duration": {
     "en": "Scoped to the engagement. Smaller pieces of work are typically complete within a week; larger engagements take longer, and we agree the timeline with you before we start.",
     "id": "Disesuaikan dengan lingkup penugasan. Pekerjaan yang lebih kecil umumnya selesai dalam satu minggu; penugasan yang lebih besar membutuhkan waktu lebih lama, dan kami menyepakati jadwalnya bersama Anda sebelum mulai."
   },
   "how": {
-    "en": "We work alongside your underwriter, counsel and auditor, and never in place of them.",
-    "id": "Kami bekerja berdampingan dengan penjamin emisi, penasihat hukum, dan auditor Anda, tidak pernah menggantikan mereka."
+    "en": "We work alongside your underwriter, counsel and auditor, and never in place of them. An indicative price range is not a valuation report: formal valuations and fairness opinions come from a licensed appraiser (KJPP).",
+    "id": "Kami bekerja berdampingan dengan penjamin emisi, penasihat hukum, dan auditor Anda, tidak pernah menggantikan mereka. Kisaran harga indikatif bukan laporan penilaian: penilaian formal dan pendapat kewajaran dikerjakan oleh penilai publik berizin (KJPP)."
   },
   "next": {
     "en": "After the raise or listing: the investor-communication retainer, so the story told in the roadshow is the story told every quarter.",
@@ -78,8 +90,8 @@
     "/assets/img/photos/svc-templates-rel.webp"
   ],
   "promiseM": {
-    "en": "Information memoranda, equity stories and business plans that stand up to investor and underwriter diligence, ready in time.",
-    "id": "Memorandum informasi, equity story, dan rencana bisnis yang tahan uji tuntas investor dan penjamin emisi, siap tepat waktu."
+    "en": "Information memoranda, equity stories and business plans that stand up to investor, buyer and underwriter diligence, ready in time.",
+    "id": "Memorandum informasi, equity story, dan rencana bisnis yang tahan uji tuntas investor, pembeli, dan penjamin emisi, siap tepat waktu."
   },
   "nextM": {
     "en": "After the raise: the investor-communication retainer, so the roadshow story is the story told every quarter.",

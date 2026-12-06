@@ -30,6 +30,10 @@
     {
       "en": "Indonesian groups weighing a new segment or a foreign partner",
       "id": "Grup Indonesia yang menimbang segmen baru atau mitra asing"
+    },
+    {
+      "en": "Companies that would rather enter by acquiring a local business than build one",
+      "id": "Perusahaan yang lebih memilih masuk dengan mengakuisisi usaha lokal daripada membangunnya sendiri"
     }
   ],
   "get": [
@@ -42,8 +46,12 @@
       "id": "Peta regulasi: KBLI, batas kepemilikan asing, susunan izin, insentif"
     },
     {
-      "en": "Entry-mode options compared: distributor, joint venture, PT PMA, representative office",
-      "id": "Perbandingan moda masuk: distributor, usaha patungan, PT PMA, kantor perwakilan"
+      "en": "Entry-mode options compared: distributor, joint venture, PT PMA, representative office, acquisition",
+      "id": "Perbandingan moda masuk: distributor, usaha patungan, PT PMA, kantor perwakilan, akuisisi"
+    },
+    {
+      "en": "For entry by acquisition: a target longlist and shortlist from public and purchased data, screened for foreign-ownership limits, and an approach plan",
+      "id": "Untuk masuk melalui akuisisi: daftar panjang dan daftar pendek target dari data publik dan data berbayar, disaring terhadap batas kepemilikan asing, serta rencana pendekatan"
     },
     {
       "en": "Three-year P&L, capital and incentive plan, risk register",
@@ -55,8 +63,8 @@
     }
   ],
   "getSummary": {
-    "en": "Market and regulatory map, entry-mode comparison, three-year model, board recommendation",
-    "id": "Peta pasar dan regulasi, perbandingan moda masuk, model tiga tahun, rekomendasi dewan"
+    "en": "Market and regulatory map, entry modes including acquisition, model, board recommendation",
+    "id": "Peta pasar dan regulasi, moda masuk termasuk akuisisi, model, rekomendasi dewan"
   },
   "duration": {
     "en": "Scoped to the engagement. Smaller pieces of work are typically complete within a week; larger engagements take longer, and we agree the timeline with you before we start.",

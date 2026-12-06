@@ -1064,3 +1064,16 @@ The M&A opportunity assessment (6 December, private) recommended four fixed-fee 
 | Tools 1.19.0 | Proposals: **Sell-side readiness package**, **Deal documents for an adviser (white-label)**, **Succession and exit-options board pack** and **Acquisition-led entry screening**, in both languages with steps, client inputs, assumptions, exclusions and a 50/50 schedule. No working price (prices on hold). None runs a sale, contacts buyers or targets, or recommends securities; each leaves valuation reports and fairness opinions to a KJPP, legal work to a law firm and audit-grade due diligence to a public accounting firm, and the price ranges are labelled "not a valuation report". Review names the four offers in win rates and day rates. A test checks the exclusions |
 | Website gap | Several deliverables (indicative price range, buyer longlist, succession options, target screening) go beyond what the service pages describe today; the pages mention information memoranda, teasers, data-room narratives and entry options including acquisition. Align the pages before marketing the offers |
 
+
+## 70. Service pages aligned with the transaction offers (6 December 2026)
+
+Closes the website gap noted in §69. The service pages now describe what the four transaction offers deliver, inside the existing services (no new page or pillar).
+
+| Page | What changed |
+| --- | --- |
+| Investment-grade documentation and capital-raise readiness | Now covers sale readiness as well as capital raising: who adds owners and funds preparing a sale, and the securities houses and M&A advisers acting for them; deliverables add a sale-readiness pack (what a buyer's due diligence will find, normalised financials, an indicative price range for the shareholders' own decision, a longlist of plausible buyers) and documents produced under an adviser's own name. How states that an indicative price range is not a valuation report, and that formal valuations and fairness opinions come from a KJPP |
+| Strategic planning and strategy refresh | Who adds family shareholders deciding future ownership and leadership; deliverables add succession and exit options (handover, professional management, partial or full sale, growth capital) compared on value, risk and control |
+| Market assessment and entry strategy | Who adds companies that would rather enter by acquisition; entry modes include acquisition; deliverables add a target longlist and shortlist screened for foreign-ownership limits, with an approach plan |
+| Credentials PDFs | Regenerated (EN, ID) from the updated who/get lists |
+
+No page claims that the firm runs a sale process, approaches buyers or targets, or issues valuations. Prices remain unpublished.

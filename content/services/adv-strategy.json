@@ -15,8 +15,8 @@
     "id": "Rencana tiga tahun yang disetujui dewan dan dapat didengar pasar, karena equity story ditulis bersamanya, bukan sesudahnya."
   },
   "metaDescription": {
-    "en": "Strategic planning and strategy refresh for Indonesian mid-caps: strategy review, options, three-year plan and board paper, carried into the equity story.",
-    "id": "Perencanaan strategis dan pembaruan strategi untuk emiten menengah: tinjauan strategi, pilihan, rencana tiga tahun, materi dewan, hingga equity story."
+    "en": "Strategic planning for Indonesian mid-caps and family groups: strategy review, options, succession and exit options, three-year plan, board paper.",
+    "id": "Perencanaan strategis untuk emiten menengah dan grup keluarga: tinjauan strategi, pilihan, opsi suksesi dan divestasi, rencana tiga tahun, materi dewan."
   },
   "who": [
     {
@@ -30,6 +30,10 @@
     {
       "en": "Boards that want options appraised, not a single answer sold",
       "id": "Dewan yang ingin pilihan dinilai, bukan satu jawaban yang dijual"
+    },
+    {
+      "en": "Family shareholders deciding the company's future ownership and leadership",
+      "id": "Pemegang saham keluarga yang memutuskan kepemilikan dan kepemimpinan perusahaan ke depan"
     }
   ],
   "get": [
@@ -40,6 +44,10 @@
     {
       "en": "Strategic options appraised against capital, capability and risk",
       "id": "Pilihan strategis dinilai terhadap modal, kapabilitas, dan risiko"
+    },
+    {
+      "en": "Succession and exit options for family companies: handover, professional management, partial or full sale, growth capital, compared on value, risk and control",
+      "id": "Opsi suksesi dan divestasi untuk perusahaan keluarga: alih kelola, manajemen profesional, penjualan sebagian atau penuh, modal pertumbuhan, dibandingkan dari sisi nilai, risiko, dan kendali"
     },
     {
       "en": "Three-year plan with targets, initiatives, owners and a financial bridge",
@@ -55,8 +63,8 @@
     }
   ],
   "getSummary": {
-    "en": "Strategy review, options, three-year plan, board paper",
-    "id": "Tinjauan strategi, pilihan, rencana tiga tahun, materi dewan"
+    "en": "Strategy review, options, succession and exit options, three-year plan, board paper",
+    "id": "Tinjauan strategi, pilihan, opsi suksesi dan divestasi, rencana tiga tahun, materi dewan"
   },
   "duration": {
     "en": "Scoped to the engagement. Smaller pieces of work are typically complete within a week; larger engagements take longer, and we agree the timeline with you before we start.",
