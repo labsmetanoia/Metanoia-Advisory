@@ -264,6 +264,19 @@ The header turns red until a backup has been saved since the last change: browse
 
 If the website's rules change (`src/assets/disclosure-calendar/calendar.js`), copy the file to `app/js/pipeline/calendar.js`; the website's tests fail until the two match.
 
+## Deals
+
+The **Deals** tab is the transaction workflow from the December 2026 M&A assessment, built from what the firm already has rather than a platform: one record per sale or acquisition, with four parts.
+
+- **Overview**: a code name (it appears on exports and file names), sell-side or buy-side, the client, the proposal reference, the stage (Preparation, Approach, Information shared, Indications, Due diligence, Binding offers, Signed, Completed, On hold, Withdrawn), the next action and a log.
+- **Buyers or targets**: the register the assessment calls the "spreadsheet buyer register". Each party has its type, country, source and why it fits, scores of 1 to 5 on five criteria (weights editable per deal) and a fit score, and the gates. The status list enforces them: a party cannot be marked **Contacted** until the client's written approval is dated, or **Information shared** until an NDA is dated and the identity and beneficial-owner checks are ticked (for a buyer, also the ability to pay). A party recorded past a gate without them is listed on the left until it is fixed.
+- **Price range**: the normalised EBITDA, revenue or net profit, net debt and other adjustments, and the comparables with their multiples and sources. The range is the lower quartile, median and upper quartile of the multiples; it warns on fewer than three comparables, an unsourced multiple or a wide spread, and carries the label "indicative, not a valuation report" in both languages.
+- **Data request**: the first request to the company in 26 items across corporate, financial, tax, commercial, people, licences and assets, each tracked as requested, received or not applicable; it prints in both languages side by side.
+
+The left panel lists the deals, what is overdue or due this week, and the rules for AI and data in transaction work: client files only in enterprise AI tools under a data-processing agreement; every AI-produced figure reconciled to source by a person; every drafted section checked with the Deck Auditor and a second reader; every name on an AI-assisted longlist reviewed and every party approached checked; sources on every comparable.
+
+**Export** saves a backup of every deal, the register as a spreadsheet (CSV), the data request list to print, and the request tracker (CSV). Everything stays in this browser; a backup holds confidential deal information, so keep it in the firm's restricted folder, never in this repository.
+
 ## Prospect note
 
 The **Prospect note** tab writes a private one-page note to a listed company about its own public deck: the story its titles tell, up to three observations, the timing of its next reporting moment, and how the firm could help. It is the first message to a company in the Pipeline, and it shows what the firm sees before anyone has paid for it.
@@ -359,6 +372,7 @@ Where Canva is stronger: it uses large generative models, so it can rebuild comp
 | `app/charts.html`, `app/js/charts/` | The Chart Builder: data readers, preview, PowerPoint export |
 | `app/benchmark.html`, `app/js/audit/benchmark.js`, `bench-ui.js` | Benchmark: per-deck figures, aggregates, the study report |
 | `app/proposals.html`, `app/js/proposals/` | Proposals: offers, standard terms, amounts in words, the document, the Word writer |
+| `app/deals.html`, `app/js/deals/` | Deals: stages, the buyer or target register and its gates, the price range, the data request list |
 | `app/` | The application: interface, analysis worker, importers, exporters |
 | `app/vendor/` | Bundled libraries: Tesseract OCR with English and Indonesian data, pdf.js, PptxGenJS, JSZip, ag-psd |
 | `app/brand.json` | House typefaces and colours |

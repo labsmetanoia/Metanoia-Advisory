@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deals — Metanoia Advisory</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/proposals.css">
+<link rel="stylesheet" href="/css/pipeline.css">
+<link rel="stylesheet" href="/css/deals.css">
+<script type="module" src="/js/deals/ui.js"></script>
+</head>
+<body class="proposals pipe deals">
+<header class="top">
+  <div class="brand" title="Metanoia Advisory"><span class="lockup"><span>Metanoia</span><i></i><b>Advisory</b></span><nav class="switch" aria-label="Tools"><a href="/">Magic Layers</a><a href="/auditor.html">Deck Auditor</a><a href="/charts.html">Chart Builder</a><a href="/proposals.html">Proposals</a><a href="/benchmark.html">Benchmark</a><a href="/pipeline.html">Pipeline</a><a href="/deals.html" class="is-on" aria-current="page">Deals</a><a href="/prospect.html">Prospect note</a><a href="/carousel.html">Carousel</a><a href="/review.html">Review</a></nav></div>
+  <div class="doc"><span class="doc__name">Deals</span><span id="doc-meta" class="doc__meta"></span></div>
+  <div class="actions">
+    <button class="btn" id="btn-import" title="Restore a backup">Import</button>
+    <button class="btn" id="btn-export" title="Save a backup, the register or the data request list">Export</button>
+    <button class="btn btn--primary" id="btn-add">New deal</button>
+  </div>
+</header>
+<main class="pipe__main">
+  <aside class="pipe__side" aria-label="Deals and this week">
+    <section><h2>Deals</h2><div id="deals"></div></section>
+    <section><h2>This week</h2><div id="agenda"></div></section>
+    <section class="deal__rules"><h2>AI and data rules</h2><ul id="rules"></ul></section>
+  </aside>
+  <section class="deal__main" aria-label="Deal">
+    <div id="deal"></div>
+    <div class="pipe__empty" id="empty" hidden>
+      <h2>No deals yet</h2>
+      <p>One record per transaction: its stage, the buyers or targets on its register scored by fit, the indicative price range from sourced comparables, and the data request list. Give each deal a code name; the register stays in this browser.</p>
+      <p>The register keeps the firm's rules: nobody is contacted without the client's written approval, and nobody receives confidential information before a non-disclosure agreement and the identity and beneficial-owner checks (and, for a buyer, proof of the ability to pay).</p>
+      <p><button class="btn btn--primary" id="btn-add2">New deal</button></p>
+      <p class="pk__hint">Everything stays in this browser on this computer: nothing is sent anywhere. Export a backup now and then and keep it on the firm's drive.</p>
+    </div>
+  </section>
+</main>
+<dialog class="pk__settings pipe__dialog" id="edit"><form method="dialog" id="edit-form"></form></dialog>
+<div class="menu" id="menu" hidden></div>
+<input type="file" id="file" accept=".json" hidden>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

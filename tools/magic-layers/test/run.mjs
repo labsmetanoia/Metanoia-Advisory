@@ -201,6 +201,23 @@ try {
     check("Word: bilingual text, fee in words and the draft line in the footer", doc.includes("Audit Dek untuk PT Contoh &lt;Klien&gt;") && doc.includes("lima belas juta rupiah") && doc.includes("fifteen million rupiah") && /DRAF \/ DRAFT/.test(foot) && /PAGE/.test(foot)); }
 } catch (e) { check("proposal kit loads in Node", false, e.message); }
 
+console.log("\nDeals");
+try {
+  const M = await import("../app/js/deals/model.js");
+  const d = M.newDeal("d1", "sell", "2027-07-01"), p = { ...M.newParty("p1"), name: "PT Pembeli" }; d.parties.push(p);
+  const b1 = M.blockers(d, p, "contacted"), b2 = M.blockers(d, { ...p, approvedOn: "2027-07-02" }, "contacted"), b3 = M.blockers(d, { ...p, approvedOn: "2027-07-02", ndaOn: "2027-07-05", checks: { identity: true, owners: true } }, "info");
+  const b4 = M.blockers(d, { ...p, approvedOn: "2027-07-02", ndaOn: "2027-07-05", checks: { identity: true, owners: true, ability: true } }, "info"), bb = M.blockers({ ...d, kind: "buy" }, { ...p, approvedOn: "x", ndaOn: "y", checks: { identity: true, owners: true } }, "info");
+  check("deals: no contact without the client's approval; no information before an NDA and the checks (ability to pay for buyers only)", b1.length === 1 && /approved/.test(b1[0]) && b2.length === 0 && b3.length === 1 && /ability to pay/.test(b3[0]) && b4.length === 0 && bb.length === 0 && M.blockers(d, p, "declined").length === 0);
+  const q = { ...p, scores: { fit: 5, pay: 3 } }, d2 = { ...d, parties: [p, { ...p, id: "p2", name: "PT Dua", status: "info" }] };
+  check("deals: the fit score is the weighted average of the criteria scored, and a party past a gate without its checks is listed", M.fitScore(d, q) === 4 && M.fitScore(d, p) === null && M.fitScore({ ...d, weights: { pay: 0 } }, q) === 5 && M.registerSummary(d2).breaches.join() === "PT Dua" && M.agenda([d2], "2027-07-10").breaches.length === 1);
+  const r = M.priceRange({ metric: "ebitda", value: 20e9, netDebt: 5e9, other: 0, comps: [{ name: "A", multiple: 6, source: "s" }, { name: "B", multiple: 8, source: "s" }, { name: "C", multiple: 10, source: "" }] });
+  const r2 = M.priceRange({ metric: "earnings", value: 10e9, netDebt: 99e9, other: 1e9, comps: [{ name: "A", multiple: 10, source: "s" }] });
+  check("deals: the price range takes the quartiles of sourced multiples, deducts net debt, and warns on thin or unsourced comparables", r.ok && r.multiples.low === 7 && r.multiples.mid === 8 && r.ev.mid === 160e9 && r.equity.low === 135e9 && r.warnings.some((w) => /No source for C/.test(w)) && !r.warnings.some((w) => /at least three/.test(w)) && r2.ok && r2.equity.mid === 101e9 && r2.ev === null && r2.warnings.some((w) => /at least three/.test(w)) && !M.priceRange({ comps: [] }).ok && /not a valuation report/.test(M.RANGE_NOTE.en) && /bukan laporan penilaian/.test(M.RANGE_NOTE.id));
+  const holes = M.DRL.flatMap((s) => s.items.filter(([, t]) => !t.en.trim() || !t.id.trim()).map(([k]) => k)); d.drl = { "fin-statements": { status: "received" }, "tax-vat": { status: "na" }, "fin-ledger": { status: "requested" } };
+  const pg = M.drlProgress(d), html = M.drlHtml({ ...d, name: "Project <Kenari>" }), csv = M.partiesCsv({ ...d, parties: [{ ...q, why: 'Same channel, "core" fit' }] });
+  check("deals: the data request list is bilingual, tracked, printable and escaped; the register exports with its scores and gates", holes.length === 0 && new Set(M.DRL_KEYS).size === M.DRL_KEYS.length && pg.received === 1 && pg.na === 1 && pg.requested === 1 && pg.open === M.DRL_KEYS.length - 3 && html.includes("Project &lt;Kenari&gt;") && html.includes("Laporan keuangan tiga tahun") && csv.split("\r\n").length === 2 && csv.includes('"Same channel, ""core"" fit"') && csv.includes(",4,"));
+} catch (e) { check("deals load in Node", false, e.message); }
+
 console.log("\nChart Builder rules");
 try {
   const D = await import("../app/js/charts/data.js"), R = await import("../app/js/charts/render.js");
@@ -336,6 +353,19 @@ else {
     await pg.evaluate((t) => window.__pipeline.importFile(t, "backup"), backupText); await pg.waitForTimeout(200);
     const pl3 = await pg.evaluate(() => ({ n: window.__pipeline.S.accounts.length, stage: window.__pipeline.S.accounts.find((x) => x.code === "SATU")?.stage, warn: document.getElementById("doc-meta").classList.contains("is-warn") }));
     check("pipeline: a list is imported without duplicates, a stage change and a note are logged, and a backup restores everything", pEmpty && pl1.n === 2 && pl1.rows === 2 && pl1.overdue && pl1.warn && pl2.stage === "proposal" && pl2.log === 3 && /Proposals sent1/.test(pl2.month) && pl3.n === 2 && pl3.stage === "proposal" && !pl3.warn, JSON.stringify({ pl1, pl2, pl3 }));
+    // the deals screen: a deal, a buyer held at the approval gate, then let through; a backup restores it
+    await pg.goto(`${base}/deals.html`); await pg.evaluate(() => localStorage.clear()); await pg.reload(); await pg.waitForFunction(() => document.documentElement.dataset.ready === "1", null, { timeout: 20000 });
+    const dEmpty = await pg.evaluate(() => !document.getElementById("empty").hidden);
+    await pg.click("#btn-add"); await pg.click('[data-tab="parties"]'); await pg.click(".deal__bar .btn--primary"); await pg.fill("#edit-form input >> nth=0", "PT Calon Pembeli"); await pg.click("#edit-form footer .btn--primary"); await pg.waitForTimeout(150);
+    await pg.selectOption(".deal__reg select", "contacted"); await pg.waitForTimeout(100);
+    const dl1 = await pg.evaluate(() => ({ status: window.__deals.deal().parties[0].status, toast: document.getElementById("toasts").textContent }));
+    await pg.evaluate(() => { window.__deals.deal().parties[0].approvedOn = "2027-07-02"; window.__deals.render(); }); await pg.selectOption(".deal__reg select", "contacted"); await pg.waitForTimeout(100);
+    const dl2 = await pg.evaluate(() => window.__deals.deal().parties[0].status);
+    await pg.click('[data-tab="drl"]'); await pg.click(".deal__bar .btn:not(.btn--primary)"); await pg.waitForTimeout(100);
+    await pg.click("#btn-export"); const [ddl] = await Promise.all([pg.waitForEvent("download"), pg.click("#menu .menu__item:nth-child(1)")]); const dpath = join(out, "deals-backup.json"); await ddl.saveAs(dpath);
+    await pg.evaluate(() => { localStorage.clear(); window.__deals.S.deals = []; window.__deals.render(); }); await pg.evaluate((t) => window.__deals.restore(t), readFileSync(dpath, "utf8")); await pg.waitForTimeout(150);
+    const dl3 = await pg.evaluate(() => ({ n: window.__deals.S.deals.length, status: window.__deals.deal()?.parties[0]?.status, drl: document.querySelector('[data-tab="drl"]')?.textContent || "" }));
+    check("deals: a buyer is held at the approval gate and let through once approval is recorded; the data request list and a backup round-trip", dEmpty && dl1.status === "longlist" && /not approved/.test(dl1.toast) && dl2 === "contacted" && dl3.n === 1 && dl3.status === "contacted" && /0%/.test(dl3.drl), JSON.stringify({ dl1, dl2, dl3 }));
     // the carousel screen: a note in, a PDF out that the Deck Auditor's PDF reader opens page by page
     await pg.goto(`${base}/carousel.html`); await pg.evaluate(() => localStorage.clear()); await pg.reload(); await pg.waitForFunction(() => document.documentElement.dataset.ready === "1", null, { timeout: 20000 });
     const noteJson = JSON.parse(readFileSync(join(root, "test/samples/note.json"), "utf8"));

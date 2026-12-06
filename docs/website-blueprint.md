@@ -1089,3 +1089,13 @@ The M&A assessment's third recommendation: sell-side and buy-side mandates only 
 | Not changed | The FAQ still says "fixed fees and retainers only". It must change before a mandate is offered publicly |
 
 Before the first mandate: counsel's answers to the questions in the assessment (above all whether advising on a private company's shares needs an OJK licence, and whether the success fee and tail are enforceable), a professional indemnity quote, and signed referral terms with a law firm, a public accounting firm and a KJPP.
+
+## 72. The transaction workflow in the tools (6 December 2026)
+
+The M&A assessment's fifth recommendation: a tech-enabled workflow built from existing tools and bought data, with disciplined AI use, and no custom platform before the twelve-month review. Its MVP table asked for deal stages in the pipeline, a spreadsheet buyer register scored by fit, an internal price-range method, and a structured data request rather than a portal. Those are now one local tab; the website is unchanged.
+
+| Area | What changed |
+| --- | --- |
+| Tools 1.21.0 | New **Deals** tab: deal stages and a log; a buyer or target register with fit scores on five weighted criteria and the governance gates enforced (no contact without the client's dated written approval; no confidential information before a dated NDA and the identity, beneficial-owner and, for buyers, ability-to-pay checks); an indicative price range from the quartiles of sourced comparables, labelled "not a valuation report" in both languages; and a 26-item bilingual data request list, tracked and printable. The rules for AI and data in transaction work are on the screen. Exports: backup, register (CSV), data request list, request tracker. Data stays in the browser |
+| Still bought or rented, not built | Company and deal data (one regional subscription, to confirm), the enterprise AI licence under a data-processing agreement, and a data room per deal |
+| Deferred or declined, as the assessment advised | Buyer and seller registration, business-for-sale listings, automated valuation or matching |

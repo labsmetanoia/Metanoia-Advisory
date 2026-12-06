@@ -1,0 +1,31 @@
+/* Deals: the deals and what is due on the left, one deal with its tabs on the right. */
+.deal__main { min-width: 0; overflow: auto; background: var(--canvas); padding: 16px 20px 40px; }
+.deal__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.deal__head h1 { margin: 0; font: 600 22px/1.2 Fraunces, Georgia, serif; }
+.deal__stage--closed { background: #EEEBE6; color: var(--muted); }
+.deal__tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; flex-wrap: wrap; }
+.deal__tabs button { border: 0; background: none; padding: 8px 12px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.deal__tabs button.is-on { color: var(--ink); border-bottom-color: var(--gold-dark); }
+.deal__body { display: grid; gap: 10px; max-width: 1100px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.deal__body h3 { margin: 10px 0 2px; font-size: 13px; }
+.deal__body .field input, .deal__body .field select, .deal__body .field textarea, .deal__comps input, .deal__comps select, .deal__reg select, .deal__drl select { width: 100%; min-height: 30px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; background: #fff; font: inherit; }
+.deal__bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .deal__bar p { margin: 0; flex: 1 1 320px; }
+.deal__tablewrap { padding: 0; }
+.deal__reg td { vertical-align: middle; } .deal__reg tbody tr { cursor: default; } .deal__reg tr.is-ended { color: var(--muted); }
+.deal__link { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; text-align: left; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); }
+.deal__score { font-variant-numeric: tabular-nums; font-weight: 600; text-align: center; }
+.deal__gates span { display: inline-block !important; margin: 0 8px 2px 0; color: var(--muted); font-size: 12px; } .deal__gates span.is-ok { color: #2E6B3A; }
+.deal__weights summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.deal__wgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-top: 8px; }
+.deal__check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; } .deal__check small { color: var(--muted); }
+.deal__comps td { padding: 5px 6px; } .deal__comps td:nth-child(3) { width: 90px; } .deal__comps td:nth-child(5) { width: 140px; }
+.deal__range { display: grid; gap: 6px; } .deal__rt td, .deal__rt th { padding: 6px 10px; } .deal__n { text-align: right; font-variant-numeric: tabular-nums; }
+.deal__note { margin: 0; font-size: 12px; color: var(--muted); }
+.deal__meter { height: 6px; background: var(--sand); border-radius: 3px; overflow: hidden; } .deal__meter i { display: block; height: 100%; background: var(--gold-dark); }
+.deal__drl { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.deal__drl li { display: grid; grid-template-columns: minmax(0, 1fr) 170px 90px; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.deal__drl li small { display: block; color: var(--muted); } .deal__when { font-size: 12px; color: var(--muted); }
+.deal__rules ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.pipe__item.is-on { border-color: var(--gold-dark); box-shadow: inset 3px 0 0 var(--gold-dark); }
+.deals .pipe__logadd { grid-template-columns: 160px minmax(0, 1fr) auto; align-items: end; }
+@media (max-width: 860px) { .deals .pipe__main { grid-template-columns: 1fr; height: auto; } .deal__drl li { grid-template-columns: 1fr; } }
