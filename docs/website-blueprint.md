@@ -1099,3 +1099,14 @@ The M&A assessment's fifth recommendation: a tech-enabled workflow built from ex
 | Tools 1.21.0 | New **Deals** tab: deal stages and a log; a buyer or target register with fit scores on five weighted criteria and the governance gates enforced (no contact without the client's dated written approval; no confidential information before a dated NDA and the identity, beneficial-owner and, for buyers, ability-to-pay checks); an indicative price range from the quartiles of sourced comparables, labelled "not a valuation report" in both languages; and a 26-item bilingual data request list, tracked and printable. The rules for AI and data in transaction work are on the screen. Exports: backup, register (CSV), data request list, request tracker. Data stays in the browser |
 | Still bought or rented, not built | Company and deal data (one regional subscription, to confirm), the enterprise AI licence under a data-processing agreement, and a data room per deal |
 | Deferred or declined, as the assessment advised | Buyer and seller registration, business-for-sale listings, automated valuation or matching |
+
+## 73. Two transaction guides (drafts, 6 December 2026)
+
+The M&A assessment's entry strategy (§11.3) puts content after channels: two guides published from the insights system, to give referral partners and owners something to read and share. Both are drafts for the founder's review, in English and Indonesian, type `guide`, practice Strategy & Finance; they appear in the preview build only.
+
+| Draft | What it covers | Links to |
+| --- | --- | --- |
+| `guide-how-buyers-read-the-numbers.json`: "How buyers read an Indonesian company's numbers" | Eight questions a buyer works through (whether the figures can be relied on, normalised earnings, tax returns, cash conversion, debt-like items, the perimeter and beneficial owners, dependence on the owner, consistency across documents) and a checklist before going to market | Investment-grade documentation and capital-raise readiness |
+| `guide-five-decisions-before-selling-a-family-company.json`: "Five decisions before you sell a family company" | What the family wants, all or part, which buyers, what exactly is sold, when and how ready; advisers and how they are paid (one side only, fees in writing) | Strategic planning and strategy refresh |
+
+No statistics are used. Regulatory points carry sources: Company Law arts 57 and 68, SAK EP, beneficial-ownership rules, the Personal Data Protection Law, the investment list, BKPM Regulation 5/2025 and the public-appraiser regulation. Neither guide states fees, a track record or a deal count. Before publishing: check each regulatory point against its primary text (several sources were read through secondary summaries) and decide whether the founder signs them.
