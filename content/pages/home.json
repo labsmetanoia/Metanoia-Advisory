@@ -78,7 +78,9 @@
           "id": "Cek judul slide Anda gratis"
         },
         "stepPage": "headlineCheck",
-        "stepAlt": "deckAudit"
+        "stepAlt": "deckAudit",
+        "photo": "/assets/img/photos/svc-pitch.webp",
+        "icon": "chartup"
       },
       {
         "key": "boards",
@@ -103,7 +105,9 @@
           "en": "Send a one-page brief",
           "id": "Kirim brief satu halaman"
         },
-        "stepPage": "brief"
+        "stepPage": "brief",
+        "photo": "/assets/img/photos/svc-board-hero.webp",
+        "icon": "board"
       },
       {
         "key": "entering",
@@ -129,7 +133,9 @@
           "id": "Bicarakan pasar Anda dengan kami"
         },
         "stepPage": "contact",
-        "stepHash": "#book"
+        "stepHash": "#book",
+        "photo": "/assets/img/photos/me-1.webp",
+        "icon": "globe"
       }
     ]
   },
@@ -199,7 +205,8 @@
         "text": {
           "en": "The answer first, the evidence behind it, an action title on every page.",
           "id": "Jawaban dahulu, bukti di belakangnya, judul tindakan di setiap halaman."
-        }
+        },
+        "photo": "/assets/img/photos/svc-consulting.webp"
       },
       {
         "title": {
@@ -209,7 +216,8 @@
         "text": {
           "en": "One chart standard, one accent, your brand. No decoration that costs attention.",
           "id": "Satu standar grafik, satu aksen, merek Anda. Tanpa dekorasi yang menyita perhatian."
-        }
+        },
+        "photo": "/assets/img/photos/svc-templates.webp"
       },
       {
         "title": {
@@ -219,7 +227,8 @@
         "text": {
           "en": "A reconciliation log on every deliverable and a four-eyes check before release.",
           "id": "Log rekonsiliasi pada setiap keluaran dan pemeriksaan empat mata sebelum dirilis."
-        }
+        },
+        "photo": "/assets/img/photos/svc-charts.webp"
       }
     ],
     "textM": {

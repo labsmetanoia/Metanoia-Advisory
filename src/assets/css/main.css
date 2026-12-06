@@ -2186,3 +2186,64 @@ body.menu-open { overflow: hidden; }
 .door__list a:hover { text-decoration-color: var(--gold); }
 .door__step { margin-top: auto; padding-top: var(--s-2); }
 @media (max-width: 899px) { .doors__grid { grid-template-columns: 1fr; } .door { padding: var(--s-3); } }
+
+/* Mobile only (≤ 767.98px): the core-practice principles as swipeable photo cards, and "Where to start" as tabs.
+   The extra elements stay hidden on larger screens, so the desktop and tablet layouts are unchanged. */
+.arch__photo, .arch__dots, .doors__tabs, .door__photo { display: none; }
+@keyframes m-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes m-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@media (max-width: 767.98px) {
+  /* Principles: a horizontal, snap-scrolling row; the next card peeks in so the row reads as swipeable */
+  .arch__points { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin: var(--s-3) calc(-1 * var(--side)) 0; padding: 6px var(--side) 20px; scroll-padding: 0 var(--side); scrollbar-width: none; counter-reset: ap; }
+  .arch__points::-webkit-scrollbar { display: none; }
+  .arch__points li { flex: 0 0 80%; scroll-snap-align: center; display: flex; flex-direction: column; padding: 0 20px 22px; border: 1px solid rgba(0,0,0,.06); border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 22px 40px -30px rgba(0,0,0,.55); font-size: 14.5px; line-height: 22px; color: var(--grey-1); transform: none; opacity: .72; transition: opacity 360ms ease, box-shadow 360ms ease, border-color 360ms ease; cursor: default; }
+  .arch__points li.is-hot { opacity: 1; transform: none; border-color: color-mix(in srgb, var(--gold) 55%, transparent); box-shadow: 0 0 0 3px rgba(234,178,0,.14), 0 26px 44px -30px rgba(192,146,0,.85); }
+  .arch__points li::before { content: "0" counter(ap); position: absolute; z-index: 2; left: 14px; top: 14px; padding: 7px 11px 6px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 6px 16px -8px rgba(0,0,0,.45); font-size: 15px; letter-spacing: .02em; color: var(--gold-dark); }
+  .arch__points li.is-hot::before { color: var(--ink); }
+  .arch__points li::after { left: 20px; top: auto; bottom: 0; width: calc(100% - 40px); height: 3px; border-radius: 3px 3px 0 0; background: var(--gold); transform: scaleX(0); transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+  .arch__points li.is-hot::after { transform: scaleX(1); }
+  .arch__photo { display: block; position: relative; margin: 0 -20px 18px; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sand); }
+  .arch__photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1200ms cubic-bezier(.2,.7,.2,1); transform: scale(1.06); }
+  .arch__points li.is-hot .arch__photo img { transform: scale(1); }
+  .arch__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.28)); }
+  .arch__points strong { font-size: 21px; line-height: 26px; margin-bottom: 6px; color: var(--ink); }
+  .arch__dots { display: flex; justify-content: center; gap: 8px; margin: 0 0 var(--s-3); }
+  .arch__dots i { width: 8px; height: 8px; border-radius: 8px; background: color-mix(in srgb, var(--ink) 18%, transparent); transition: width 360ms ease, background-color 360ms ease; }
+  .arch__dots i.is-on { width: 26px; background: var(--gold); }
+
+  /* Where to start: three tabs with an icon, one door at a time */
+  .doors__head { margin-bottom: var(--s-3); }
+  .doors.has-tabs .doors__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+  .doors__tab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 92px; padding: 14px 6px 12px; border: 1px solid var(--grey-3); border-radius: 14px; background: #fff; color: var(--grey-1); font: 600 12.5px/1.25 var(--font-text); letter-spacing: .02em; text-align: center; cursor: pointer; transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease, box-shadow 280ms ease; -webkit-tap-highlight-color: transparent; }
+  .doors__tab .tile__icon, .doors__tab .tile__icon svg { width: 30px; height: 30px; }
+  .doors__tab .tile__icon { color: currentColor; }
+  .doors__tab.is-active { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: 0 16px 28px -18px rgba(0,0,0,.7); }
+  .doors__tab.is-active .tile__icon .g { stroke: var(--gold); }
+  .doors__tab.is-active::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px; background: var(--ink); transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+  .doors__tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .doors.has-tabs .door:not(.is-active) { display: none; }
+  .doors__grid { gap: 14px; }
+  .door { gap: 14px; padding: 0 20px 22px; border: 1px solid rgba(0,0,0,.06); border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 26px 44px -32px rgba(0,0,0,.55); }
+  .door__photo { display: block; position: relative; margin: 0 -20px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--sand); }
+  .door__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .door__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.62)); }
+  .door__photo + .door__kicker { position: relative; z-index: 1; margin: -48px 0 6px; color: #fff; letter-spacing: .14em; font-size: 12.5px; }
+  .door h3 { font-size: 26px; line-height: 1.15; }
+  .door h3::after { content: ""; display: block; width: 56px; height: 2px; margin-top: 14px; background: var(--gold); }
+  .door p { font-size: 15px; line-height: 24px; }
+  .door__list { gap: 0; padding: 0; border-top: 0; }
+  .door__list li + li a { border-top: 1px solid var(--grey-3); }
+  .door__list a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 10px 0; font-size: 15px; font-weight: 500; line-height: 1.3; text-decoration: none; }
+  .door__list a::after { content: "→"; flex: 0 0 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--tint-2); color: var(--ink); font-size: 15px; transition: background-color 200ms ease, transform 200ms ease; }
+  .door__list a:active::after, .door__list a:hover::after { background: var(--gold); transform: translateX(2px); }
+  .door__step { justify-content: center; min-height: 50px; margin-top: 4px; padding: 13px 18px; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-weight: 600; text-align: center; text-decoration: none; }
+  .door__step::after { color: var(--ink); }
+  .door.is-entering > * { animation: m-rise 480ms cubic-bezier(.2,.7,.2,1) both; }
+  .door.is-entering > :nth-child(2) { animation-delay: 60ms; } .door.is-entering > :nth-child(3) { animation-delay: 110ms; } .door.is-entering > :nth-child(4) { animation-delay: 160ms; } .door.is-entering > :nth-child(5) { animation-delay: 210ms; } .door.is-entering > :nth-child(6) { animation-delay: 260ms; } .door.is-entering > :nth-child(7) { animation-delay: 300ms; }
+  .door.is-entering .door__photo { animation: none; }
+  .door.is-entering .door__photo img { animation: m-zoom 1400ms cubic-bezier(.2,.7,.2,1) both; }
+}
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .arch__points li, .arch__photo img, .arch__points li::after, .door.is-entering > *, .door.is-entering .door__photo img { animation: none !important; transition: none !important; }
+  .arch__photo img { transform: none; }
+}

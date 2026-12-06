@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{% if lang == "id" and alternates.en %}<script src="/assets/js/lang-gate.js?v={{ assetVersion }}" data-en="{{ alternates.en }}"></script>{% endif %}
 <title>{{ pageTitle | truncate(70) }}</title>
 {% if pageDescription %}<meta name="description" content="{{ pageDescription | truncate(160) }}">{% endif %}
 {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}

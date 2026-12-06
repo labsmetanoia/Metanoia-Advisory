@@ -1138,3 +1138,15 @@ The assessment's initiative I-6: website changes that need no credibility edits.
 Content lives in `content/pages/home.json` under `situations.doors` (service keys, page keys and step labels), the markup in `src/pages/home.njk`, the styles under "Home: three doors by occasion" in `main.css`. Step links carry `data-event="cta_click"` and `data-location="door-<key>"`.
 
 Not changed: the hero headline (a brand decision for the founder), team and partner claims (excluded), and no separate "How we work" page (home and About already cover it, and some service standards it would describe are not yet in place). The `#book` step falls back to email until `calendarUrl` in `site.config.json` holds a booking page.
+
+## 76. Mobile: English by default, and two home sections redesigned (6 December 2026)
+
+Founder's brief: changes for phones only; desktop stays exactly as it is. "Phone" means the site's existing mobile breakpoint, 767.98 px and below.
+
+**Language.** On a phone the site opens in English. An Indonesian page shows only after the visitor picks Bahasa Indonesia in the language selector (stored as `langChoice`), or follows a link carrying `?lang=id`. `src/assets/js/lang-gate.js` loads in the head of Indonesian pages only and sends phones to the English equivalent before anything is drawn. `root-lang.js` sends phones from the root to `/en/` (or `/id/` after an explicit choice). Search-engine crawlers are never redirected, so the Indonesian pages stay indexed. Larger screens keep the previous behaviour: the root offers both languages and remembers the last one used. Consequence: an Indonesian link sent to someone who will open it on a phone needs `?lang=id`, or it opens in English.
+
+**Core-practice principles** (the three points under the hero). On phones they become a swipeable row of photo cards: a photo with a numbered chip, the title and text, a gold rule that draws in under the card in the middle, and dots that follow the swipe. The next card peeks in to show the row scrolls. Photos: `svc-consulting`, `svc-templates`, `svc-charts`, set as `flagship.points[].photo` in `home.json`.
+
+**Where to start.** On phones the three doors become tabs (an icon and the occasion, the active one in ink with a pointer to its panel), and one door shows at a time: a photo with the occasion over it, the title with a gold rule, the text, the services as full-width rows with an arrow, and the first step as a full-width button. Swiping the open door moves to the next. Without JavaScript the three doors simply stack. Photos and icons: `situations.doors[].photo` and `.icon`.
+
+The new elements (`.arch__photo`, `.arch__dots`, `.doors__tabs`, `.door__photo`) are hidden above the breakpoint, and all the new rules sit inside the mobile media query, so desktop and tablet render as before. Motion is off under reduced-motion settings.

@@ -58,7 +58,7 @@
   var lang = d.documentElement.lang === "id" ? "id" : "en";
   store("lang", lang);
   qsa("[data-lang-switch]").forEach(function (a) {
-    a.addEventListener("click", function () { store("lang", a.getAttribute("data-lang-switch")); track("language_switch", { to: a.getAttribute("data-lang-switch") }); });
+    a.addEventListener("click", function () { store("lang", a.getAttribute("data-lang-switch")); store("langChoice", a.getAttribute("data-lang-switch")); track("language_switch", { to: a.getAttribute("data-lang-switch") }); });
   });
 
   /* ---- Consent and tag loading ---- */
@@ -444,19 +444,48 @@
     select(0);
     tabs.forEach(function (t, i) { t.addEventListener("click", function () { select(i); }); });
   });
-  /* Core-practice principles: one card lit at a time until the reader taps */
-  var pts = qsa(".arch__points li");
-  if (pts.length && !(window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-    var cur = 0, timer = null, manual = false;
-    function light(i) { pts.forEach(function (li, k) { li.classList.toggle("is-hot", k === i); }); }
-    function start() { if (timer || manual) return; light(cur); timer = setInterval(function () { cur = (cur + 1) % pts.length; light(cur); }, 2800); }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    pts.forEach(function (li, i) { li.addEventListener("click", function () { manual = true; stop(); cur = i; light(i); }); });
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); }, { threshold: 0.4 });
-      io.observe(pts[0].parentNode);
-    } else start();
+  /* Core-practice principles: a swipeable row of photo cards; the card in the middle is lit and the dots follow it */
+  var mq = phone, pts = qsa(".arch__points li");
+  if (pts.length) {
+    var row = pts[0].parentNode, dots = qsa(".arch__dots i"), cur = -1, raf = 0;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var light = function (i) { cur = i; pts.forEach(function (li, k) { li.classList.toggle("is-hot", k === i); }); dots.forEach(function (dt, k) { dt.classList.toggle("is-on", k === i); }); };
+    var centred = function () { var mid = row.scrollLeft + row.clientWidth / 2, best = 0, gap = Infinity; pts.forEach(function (li, k) { var dd = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid); if (dd < gap) { gap = dd; best = k; } }); return best; };
+    row.setAttribute("tabindex", "0");
+    row.setAttribute("aria-label", document.documentElement.lang === "id" ? "Tiga prinsip; geser untuk melihat semuanya" : "Three principles; swipe to see each");
+    row.addEventListener("scroll", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { var i = centred(); if (i !== cur) light(i); }); }, { passive: true });
+    pts.forEach(function (li) { li.addEventListener("click", function () { li.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest", inline: "center" }); }); });
+    light(centred());
   }
+  /* Where to start: on phones the three doors become tabs (swipe the open door to move to the next) */
+  qsa(".doors").forEach(function (root) {
+    var tabs = qsa(".doors__tab", root), doors = qsa(".door", root);
+    if (!tabs.length || tabs.length !== doors.length) return;
+    var on = -1;
+    function select(i, anim) {
+      on = i;
+      tabs.forEach(function (t, k) { t.classList.toggle("is-active", k === i); t.setAttribute("aria-selected", String(k === i)); t.setAttribute("tabindex", k === i ? "0" : "-1"); });
+      doors.forEach(function (p, k) { p.classList.toggle("is-active", k === i); p.classList.remove("is-entering"); if (k === i && anim) { void p.offsetWidth; p.classList.add("is-entering"); } });
+    }
+    function mode() {
+      var phone = !!(mq && mq.matches);
+      root.classList.toggle("has-tabs", phone);
+      doors.forEach(function (p, k) { if (phone) { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", "doortab-" + tabs[k].id.slice(8)); } else { p.removeAttribute("role"); p.setAttribute("aria-labelledby", "door-" + tabs[k].id.slice(8)); p.classList.remove("is-entering"); } });
+      if (phone && on < 0) select(0, false);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { if (i !== on) select(i, true); });
+      t.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); var n = (i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length; select(n, true); tabs[n].focus(); } });
+    });
+    var x0 = null, y0 = 0;
+    root.addEventListener("touchstart", function (e) { if (!root.classList.contains("has-tabs") || !e.target.closest(".door")) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    root.addEventListener("touchend", function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) { var n = (on + (dx < 0 ? 1 : tabs.length - 1)) % tabs.length; select(n, true); }
+    }, { passive: true });
+    mode();
+    if (mq) { mq.addEventListener ? mq.addEventListener("change", mode) : mq.addListener(mode); }
+  });
 })();
 
 /* ---- Service finder ---- */

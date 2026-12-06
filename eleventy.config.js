@@ -59,7 +59,7 @@ export default function (eleventyConfig) {
     if (!sha) { try { sha = execSync("git rev-parse HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch (e) { sha = "unknown"; } }
     return { sha: sha.slice(0, 7), date: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", revision: "2.12" };
   });
-  eleventyConfig.addGlobalData("assetVersion", () => createHash("sha1").update(readFileSync("src/assets/css/main.css")).update(readFileSync("src/assets/js/main.js")).digest("hex").slice(0, 10));
+  eleventyConfig.addGlobalData("assetVersion", () => createHash("sha1").update(readFileSync("src/assets/css/main.css")).update(readFileSync("src/assets/js/main.js")).update(readFileSync("src/assets/js/root-lang.js")).update(readFileSync("src/assets/js/lang-gate.js")).digest("hex").slice(0, 10));
   eleventyConfig.addFilter("t", (ui, lang, key) => {
     const parts = key.split(".");
     let cur = ui[lang];
