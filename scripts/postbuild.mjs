@@ -15,3 +15,17 @@ if (!process.env.NETLIFY && (process.env.CF_PAGES || process.env.REDIRECTS_PLAIN
   writeFileSync("_site/_redirects", kept.join("\n"));
   console.log(`_site/_redirects: ${lines.length - kept.length} Netlify-only rule(s) removed for this host`);
 }
+
+// IndexNow: on a production deploy at Cloudflare Pages, tell Bing (and the other IndexNow engines) which addresses exist,
+// so new and changed pages are crawled without waiting to be discovered. The key below is public by design: the same
+// value is served at /bb805ecb957a35c79c07068bd613fe59.txt, which is how the engines check that the site itself sent the list.
+// A failure never stops the build. Set INDEXNOW=0 in the host's environment to switch it off.
+if (process.env.CF_PAGES && process.env.CF_PAGES_BRANCH === "main" && process.env.INDEXNOW !== "0" && existsSync("_site/sitemap.xml")) {
+  const key = "bb805ecb957a35c79c07068bd613fe59", urls = [...readFileSync("_site/sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  try {
+    if (!urls.length || !existsSync(`_site/${key}.txt`)) throw new Error("no addresses in the sitemap, or the key file is missing");
+    const host = new URL(urls[0]).host;
+    const res = await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body: JSON.stringify({ host, key, keyLocation: `https://${host}/${key}.txt`, urlList: urls }), signal: AbortSignal.timeout(15000) });
+    console.log(`IndexNow: ${urls.length} addresses sent, answer ${res.status}`);
+  } catch (e) { console.warn(`IndexNow: not sent (${e.message})`); }
+}

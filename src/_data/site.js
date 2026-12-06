@@ -55,6 +55,8 @@ export default {
   // search engine verification (meta tags) and the other names people search for the firm by
   searchConsole: { google: (process.env.GOOGLE_SITE_VERIFICATION || (cfg.searchConsole && cfg.searchConsole.google) || "").trim(), bing: (process.env.BING_SITE_VERIFICATION || (cfg.searchConsole && cfg.searchConsole.bing) || "").trim() },
   alternateNames: cfg.alternateNames || [],
+  // the firm's own profiles elsewhere (footer links; "sameAs" in the organisation's structured data)
+  sameAs: [cfg.linkedin, cfg.instagram].filter(Boolean),
   portal: { enabled: Boolean(process.env.PORTAL === "1" || (cfg.portal && cfg.portal.enabled)) },
   tools: { ...(cfg.tools || {}), deckCheck: process.env.DECK_CHECK || (cfg.tools && cfg.tools.deckCheck) || "off", headlineCheck: process.env.HEADLINE_CHECK || (cfg.tools && cfg.tools.headlineCheck) || "off", disclosureCalendar: process.env.DISCLOSURE_CALENDAR || (cfg.tools && cfg.tools.disclosureCalendar) || "off" },
   baseUrl: cfg.domain ? cfg.domain.replace(/\/$/, "") : "",

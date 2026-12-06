@@ -1164,3 +1164,13 @@ Founder's brief: desktop only, phones unchanged (§76). From 768 px up, each doo
 On hover the card lifts, the photo zooms slightly, the disc tilts, and the row under the pointer fills its disc with gold and shows its arrow.
 
 The heading sets its last sentence in gold on its own line (`situations.textEm`). From 768 to 899 px the cards stack, with the photo on the left and a diagonal right edge. The new elements (`.door__num`, `.door__disc`, the row icons) are hidden on phones, and every new rule sits inside `min-width: 768px`. A screenshot comparison of the phone layout before and after shows no visible change.
+
+## 78. Bing visibility, IndexNow and social links (6 December 2026)
+
+Finding: on 6 December a Bing search for `site:metanoiaadvisors.com` returned no results. The site answers Bing's crawler normally (pages, `robots.txt`, sitemap), so the cause is that it was never registered with Bing Webmaster Tools and has no inbound links. Edge, Copilot and DuckDuckGo use Bing's index.
+
+What the site now does:
+- **IndexNow.** On each Cloudflare production deploy (`CF_PAGES` set and `CF_PAGES_BRANCH=main`), `scripts/postbuild.mjs` sends every address in the sitemap to `api.indexnow.org`. The key file is `src/root/bb805ecb957a35c79c07068bd613fe59.txt` and is served at the site root; the key is public by design. A failed call only logs a warning and never fails the build. Set `INDEXNOW=0` to switch it off. Preview and local builds send nothing.
+- **Social links.** `site.config.json` has `linkedin` and `instagram`. When filled, each shows in the footer and both go into the organisation's `sameAs` in the structured data (`site.sameAs`).
+
+Still to do by the founder: register the site in Bing Webmaster Tools (import from Google Search Console), confirm the sitemap, request indexing of the main pages, and optionally put the Bing verification code in `searchConsole.bing`.
