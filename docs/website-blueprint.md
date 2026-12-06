@@ -1110,3 +1110,17 @@ The M&A assessment's entry strategy (§11.3) puts content after channels: two gu
 | `guide-five-decisions-before-selling-a-family-company.json`: "Five decisions before you sell a family company" | What the family wants, all or part, which buyers, what exactly is sold, when and how ready; advisers and how they are paid (one side only, fees in writing) | Strategic planning and strategy refresh |
 
 No statistics are used. Regulatory points carry sources: Company Law arts 57 and 68, SAK EP, beneficial-ownership rules, the Personal Data Protection Law, the investment list, BKPM Regulation 5/2025 and the public-appraiser regulation. Neither guide states fees, a track record or a deal count. Before publishing: check each regulatory point against its primary text (several sources were read through secondary summaries) and decide whether the founder signs them.
+
+## 74. Insight drafts checked before publishing (6 December 2026)
+
+The assessment's initiative I-5: publish the drafts, one or two a week. Before the founder's review, every factual and regulatory statement in the twelve drafts was checked (search excerpts of primary and secondary sources; several primary sites could not be opened from the build environment). All twelve stay drafts.
+
+| Draft | What changed |
+| --- | --- |
+| `note-bkpm-5-2025` | Full name and date of the regulation; the investment-plan test stated precisely; the KBLI 2025 sentence no longer says entrants missed a deadline; "the capital funds the first year" replaced by a check with counsel (summaries report a minimum holding period); the context paragraph no longer says sentiment weakened in 2026, which the investment data contradict, and cites Q3 2026 realisation |
+| `flagship-entry-note` | Findings rewritten: the 19% US tariff is out of date, the EU CEPA is not in force, and the "sentiment lag" claim had no source; sources added |
+| `flagship-investor-communication` | The public-expose obligation stated as a rule, with IDX Rule I-E (Kep-00087/BEI/12-2025) as source |
+| `guide-five-decisions-…` | Public-appraiser regulation cited as last amended by 228/PMK.01/2019 |
+| Three craft drafts | Example figures marked illustrative (commit af92e6d) |
+
+Still to check against primary texts before publishing: BKPM Regulation 5/2025 art. 26; IDX Kep-00087/BEI/12-2025; GR 33/2026 (cited in the buyers' guide's sources).

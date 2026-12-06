@@ -20,31 +20,36 @@
   "authors": [],
   "readingTime": 2,
   "summary": {
-    "en": "A ten-page note for boards weighing Indonesia in 2027: the lower PT PMA capital threshold, the US tariff and EU CEPA corridors, the licence stack that did not change, and how to read a sentiment cycle that lags FDI by two to four quarters.",
-    "id": "Catatan sepuluh halaman untuk dewan yang menimbang Indonesia pada 2027: ambang modal PT PMA yang lebih rendah, koridor tarif AS dan CEPA Uni Eropa, susunan izin yang tidak berubah, dan cara membaca siklus sentimen yang tertinggal dua hingga empat kuartal dari PMA."
+    "en": "A ten-page note for boards weighing Indonesia in 2027: the lower PT PMA capital threshold, the US tariff and EU CEPA corridors, the licence stack that did not change, and how to time an entry decision through the investment cycle.",
+    "id": "Catatan sepuluh halaman untuk dewan yang menimbang Indonesia pada 2027: ambang modal PT PMA yang lebih rendah, koridor tarif AS dan CEPA Uni Eropa, susunan izin yang tidak berubah, dan cara menentukan waktu keputusan masuk di tengah siklus investasi."
   },
   "findings": [
     {
-      "en": "Entry just got cheaper: the PT PMA threshold fell 75% in October 2025.",
-      "id": "Masuk pasar menjadi lebih murah: ambang PT PMA turun 75% pada Oktober 2025."
+      "en": "Entry just got cheaper: the minimum paid-up capital for a PT PMA fell 75%, to IDR 2.5 billion, in October 2025.",
+      "id": "Masuk pasar menjadi lebih murah: modal disetor minimum PT PMA turun 75%, menjadi Rp2,5 miliar, pada Oktober 2025."
     },
     {
-      "en": "Two trade deals redirect flows from 2026: a 19% US tariff and the Indonesia–EU CEPA concluded in September 2025.",
-      "id": "Dua perjanjian dagang mengalihkan arus investasi sejak 2026: tarif AS 19% dan CEPA Indonesia–UE yang disepakati September 2025."
+      "en": "Trade terms are moving: US tariffs on Indonesian goods have changed several times since 2025, and the Indonesia–EU CEPA, concluded in September 2025, is not yet in force.",
+      "id": "Syarat perdagangan sedang bergeser: tarif AS atas barang Indonesia berubah beberapa kali sejak 2025, dan CEPA Indonesia–UE, yang disepakati September 2025, belum berlaku."
     },
     {
-      "en": "The cycle is the risk: FDI growth was flat in 2025 and sentiment weakened in H1 2026 before recovering.",
-      "id": "Siklus adalah risikonya: pertumbuhan PMA mendatar pada 2025 dan sentimen melemah pada paruh pertama 2026 sebelum pulih."
+      "en": "Timing matters: foreign investment was flat in 2025 and grew again in 2026.",
+      "id": "Waktu menentukan: penanaman modal asing mendatar pada 2025 dan kembali tumbuh pada 2026."
     }
   ],
   "body": {
-    "en": "## Outline\n\n1. The decision boards are actually making in 2027.\n2. Capital: BKPM Regulation 5/2025 and what it changes for entry mode.\n3. Trade: the US tariff deal and the Indonesia–EU CEPA as sources of new entrants.\n4. Rules that did not move: KBLI, the Positive List, OSS, LKPM, sector licences.\n5. Sentiment: reading the 2026 cycle and what it means for timing.\n6. Three questions to answer before the next board meeting.\n\nPublished as a bilingual PDF. Subscribe below to receive it.",
-    "id": "## Garis besar\n\n1. Keputusan yang sebenarnya diambil dewan pada 2027.\n2. Modal: Peraturan BKPM 5/2025 dan perubahannya bagi moda masuk.\n3. Perdagangan: kesepakatan tarif AS dan CEPA Indonesia–UE sebagai sumber pendatang baru.\n4. Aturan yang tidak bergeser: KBLI, Daftar Positif, OSS, LKPM, izin sektor.\n5. Sentimen: membaca siklus 2026 dan artinya bagi penentuan waktu.\n6. Tiga pertanyaan yang harus dijawab sebelum rapat dewan berikutnya.\n\nTerbit sebagai PDF dwibahasa. Berlangganan di bawah untuk menerimanya."
+    "en": "## Outline\n\n1. The decision boards are actually making in 2027.\n2. Capital: BKPM Regulation 5/2025 and what it changes for entry mode.\n3. Trade: US tariffs and the Indonesia–EU CEPA as sources of new entrants.\n4. Rules that did not move: KBLI, the Positive List, OSS, LKPM, sector licences.\n5. Sentiment: reading the 2026 cycle and what it means for timing.\n6. Three questions to answer before the next board meeting.\n\nPublished as a bilingual PDF. Subscribe below to receive it.",
+    "id": "## Garis besar\n\n1. Keputusan yang sebenarnya diambil dewan pada 2027.\n2. Modal: Peraturan BKPM 5/2025 dan perubahannya bagi moda masuk.\n3. Perdagangan: tarif AS dan CEPA Indonesia–UE sebagai sumber pendatang baru.\n4. Aturan yang tidak bergeser: KBLI, Daftar Positif, OSS, LKPM, izin sektor.\n5. Sentimen: membaca siklus 2026 dan artinya bagi penentuan waktu.\n6. Tiga pertanyaan yang harus dijawab sebelum rapat dewan berikutnya.\n\nTerbit sebagai PDF dwibahasa. Berlangganan di bawah untuk menerimanya."
   },
   "chart": "chart-fdi-share",
   "pdf": "",
   "relatedServices": [
     "me-assessment",
     "me-partner-search"
+  ],
+  "sources": [
+    "BKPM Regulation 5/2025 on PT PMA capital requirements, via [ASEAN Briefing](https://www.aseanbriefing.com/doing-business-guide/indonesia/company-establishment/capital-requirements-pt-pma-indonesia)",
+    "BKPM 2025 investment realisation, via [Jawa Pos, 16 Jan 2026](https://www.jawapos.com/ekonomi/2601160018/realisasi-investasi-ri-pada-2025-capai-rp-1931-triliun-serap-27-juta-tenaga-kerja-pmdn-mendominasi)",
+    "Investment realisation in Q3 2026, via [Katadata](https://katadata.co.id/berita/industri/6ad6203a93a8b/realisasi-investasi-indonesia-capai-rp-5287-triliun-pada-kuartal-iii-2026)"
   ]
 }
