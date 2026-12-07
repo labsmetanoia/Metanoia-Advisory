@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metanoia Advisory: brand introduction film</title>
+<!--
+  Brand introduction film, 1920 x 1080, 82 seconds. How to build it: README.md in this folder.
+  One page, one clock: every motion is a function of the time passed to seek(t), so a frame
+  can be rendered at any moment and the render is repeatable. Open with ?t=12.5 to inspect
+  one moment, or ?play=1 to watch it in real time. render.mjs turns it into an MP4.
+  Every figure on screen is an example and is labelled "Illustrative".
+-->
+<style>
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 500 600; src: url("../../../src/assets/fonts/fraunces-normal-latin.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 500 600; src: url("../../../src/assets/fonts/fraunces-italic-latin.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 600; src: url("../../../src/assets/fonts/inter-normal-latin.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; src: url("../../../src/assets/fonts/cormorant-garamond-normal-latin.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; src: url("../../../src/assets/fonts/manrope-normal-latin.woff2") format("woff2"); }
+
+:root { --paper: #FAF8F4; --sand: #EEE7DA; --gold: #EAB200; --gold-d: #C09200; --gold-t: #9A7200; --ink: #000; --muted: #5E5A53; --line: #DDD5C5; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000; font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+.ink { background: #000; color: var(--paper); }
+.paper { background: var(--paper); color: #000; }
+.goldbg { background: var(--gold); color: #000; }
+.glow { position: absolute; inset: -20%; background:
+  radial-gradient(38% 42% at 80% 22%, rgba(234,178,0,.22), transparent 70%),
+  radial-gradient(34% 38% at 12% 92%, rgba(234,178,0,.10), transparent 70%); }
+.paper .glow { background:
+  radial-gradient(40% 44% at 84% 16%, rgba(234,178,0,.16), transparent 70%),
+  radial-gradient(36% 40% at 6% 96%, rgba(238,231,218,.9), transparent 70%); }
+.serif { font-family: "Fraunces", Georgia, serif; font-weight: 500; letter-spacing: -.018em; }
+em { font-style: italic; color: var(--gold); }
+.paper em { color: var(--gold-t); }
+.abs { position: absolute; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: .1em .1em .2em; margin: -.1em -.1em -.2em; }
+.wi { display: inline-block; will-change: transform; }
+.ln { display: block; }
+.kick { font: 600 21px/1 "Inter", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 20px; white-space: nowrap; }
+.kick i { display: block; width: 60px; height: 2px; background: var(--gold); transform-origin: 0 50%; }
+.paper .kick { color: var(--gold-t); }
+.illus { position: absolute; font: 600 15px/1 "Inter", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: rgba(250,248,244,.55); }
+.paper .illus { color: rgba(0,0,0,.5); }
+.card { position: absolute; background: #fff; border-radius: 14px; box-shadow: 0 50px 80px -50px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.05); color: #000; overflow: hidden; }
+.ink .card { box-shadow: 0 60px 90px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.06); }
+.card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.dim { position: absolute; inset: 0; background: #000; opacity: 0; }
+.pill { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border-radius: 999px; font: 600 18px/1 "Inter", sans-serif; letter-spacing: .04em; white-space: nowrap; }
+.pill--topic { border: 1.5px solid #B9B1A2; color: #6B665E; background: #fff; }
+.pill--ok { background: var(--gold); color: #000; }
+
+/* Wordmark: the site's lockup, same faces and proportions. */
+.wordmark { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; letter-spacing: -.02em; line-height: 1; display: inline-flex; align-items: center; color: #000; white-space: nowrap; }
+.wordmark__bar { display: inline-block; flex: none; width: .05em; min-width: 1.5px; height: .72em; background: var(--gold-d); margin: 0 .38em 0 .34em; transform-origin: 50% 50%; }
+.wordmark__sub { font-family: "Manrope", system-ui, sans-serif; font-weight: 600; font-size: .34em; letter-spacing: .42em; text-transform: uppercase; line-height: 1; margin-right: -.42em; position: relative; top: .04em; }
+.mark { position: absolute; left: 120px; top: 66px; font-size: 34px; }
+.ink .mark { color: var(--paper); }
+.ink .mark .wordmark__bar { background: var(--gold); }
+
+/* Scene 1 */
+#s1bar { left: 170px; top: 352px; width: 6px; height: 392px; background: var(--gold); transform-origin: 50% 0; }
+#s1t { left: 232px; top: 336px; font-size: 124px; line-height: 1.1; }
+#s1u { left: 0; bottom: -.02em; height: 5px; width: 100%; background: var(--gold); transform-origin: 0 50%; }
+
+/* Scene 2 */
+.s2txt { left: 150px; top: 372px; width: 860px; }
+.s2txt h2 { font-size: 90px; line-height: 1.08; margin-top: 44px; }
+.c16 { left: 1010px; top: 318px; width: 780px; height: 439px; transform-origin: 50% 0; }
+#s2prog { left: 150px; top: 900px; display: flex; align-items: center; gap: 22px; font: 600 20px/1 "Inter", sans-serif; letter-spacing: .14em; color: rgba(250,248,244,.7); }
+#s2prog b { display: block; position: relative; width: 320px; height: 2px; background: rgba(250,248,244,.2); }
+#s2prog b i { position: absolute; inset: 0; background: var(--gold); transform-origin: 0 50%; }
+#s2il { left: 1010px; top: 792px; }
+
+/* Scene 3 */
+#s3txt { left: 150px; top: 356px; width: 800px; font-size: 74px; line-height: 1.12; }
+#s3txt .ln + .ln { margin-top: 34px; }
+.s3card { left: 1020px; top: 318px; width: 760px; height: 428px; padding: 46px 50px; }
+.sk { position: absolute; background: #EAE5DA; border-radius: 4px; }
+.s3card h3 { font: 500 46px/1.1 "Fraunces", serif; letter-spacing: -.015em; margin-top: 22px; }
+.minikick { display: flex; align-items: center; gap: 12px; font: 600 13px/1 "Inter", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-t); }
+.minikick i { width: 34px; height: 2px; background: var(--gold); display: block; }
+.s3pg { position: absolute; top: 46px; width: 300px; height: 336px; border: 1.5px solid var(--line); border-radius: 10px; padding: 30px; background: #FDFCFA; }
+.s3pg small { font: 600 13px/1 "Inter", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #8B857A; }
+.s3pg p { font: 500 19px/1.3 "Inter", sans-serif; color: var(--muted); margin-top: 60px; }
+.s3pg strong { display: inline-block; position: relative; font: 500 58px/1 "Fraunces", serif; letter-spacing: -.02em; margin-top: 14px; padding: 12px 16px; margin-left: -16px; }
+.ring { position: absolute; inset: 0; border: 3px solid var(--gold); border-radius: 999px; }
+#s3ne { left: 352px; top: 196px; width: 56px; height: 56px; border-radius: 50%; background: #000; color: var(--gold); font: 600 34px/56px "Inter", sans-serif; text-align: center; }
+#s3pill { left: 1540px; top: 356px; height: 54px; padding: 0 26px; font-size: 21px; border-color: var(--gold); color: #000; box-shadow: 0 14px 30px -14px rgba(0,0,0,.6); }
+#s3il { left: 1020px; top: 780px; }
+#s3big { left: 0; right: 0; top: 330px; text-align: center; font-size: 112px; line-height: 1.14; }
+#s3big .dimw { color: rgba(250,248,244,.42); }
+
+/* Scene 4 */
+#s4t { left: 0; right: 0; top: 330px; text-align: center; font-size: 176px; line-height: 1.08; color: #000; }
+#s4t em { color: #000; }
+#s4cap { left: 0; right: 0; top: 668px; text-align: center; font: 500 34px/1 "Inter", sans-serif; letter-spacing: .01em; color: rgba(0,0,0,.82); }
+#lock { left: 0; top: 0; font-size: 216px; transform-origin: 0 0; display: none; }
+
+/* Scene 5 */
+#s5rule { left: 930px; top: 618px; width: 60px; height: 3px; background: var(--gold); }
+#s5line { left: 0; right: 0; top: 664px; text-align: center; font-size: 58px; line-height: 1.15; }
+#s5pills { left: 0; right: 0; top: 800px; display: flex; justify-content: center; gap: 18px; }
+#s5pills span { display: inline-flex; align-items: center; height: 52px; padding: 0 28px; border-radius: 999px; border: 1.5px solid rgba(0,0,0,.22); font: 600 17px/1 "Inter", sans-serif; letter-spacing: .16em; text-transform: uppercase; background: rgba(255,255,255,.6); }
+
+/* Scene 6 */
+#s6kick { left: 150px; top: 236px; }
+.s6p { left: 150px; top: 322px; width: 620px; }
+.s6p .num { font: 500 30px/1 "Fraunces", serif; color: var(--gold-t); letter-spacing: .02em; }
+.s6p h2 { font-size: 76px; line-height: 1.06; margin-top: 26px; }
+.s6p p { font: 400 30px/1.42 "Inter", sans-serif; color: #3B3833; margin-top: 34px; max-width: 560px; }
+#s6seg { left: 150px; top: 880px; display: flex; gap: 14px; }
+#s6seg b { display: block; position: relative; width: 96px; height: 3px; background: rgba(0,0,0,.14); }
+#s6seg b i { position: absolute; inset: 0; background: var(--gold); transform-origin: 0 50%; }
+.s6card { left: 850px; top: 232px; width: 940px; height: 600px; padding: 54px 58px; }
+#s6il { left: 850px; top: 866px; }
+.d1old { left: 58px; top: 104px; font: 500 50px/1.1 "Fraunces", serif; letter-spacing: -.015em; color: #8E887D; white-space: nowrap; }
+.d1strike { left: -8px; right: -8px; top: 54%; height: 3px; background: #000; transform-origin: 0 50%; }
+.d1new { left: 58px; top: 96px; width: 680px; font: 500 46px/1.14 "Fraunces", serif; letter-spacing: -.015em; }
+.d1tag { right: 54px; top: 46px; }
+.d1chart { left: 58px; top: 250px; }
+.d2t { left: 58px; top: 92px; font: 500 42px/1.14 "Fraunces", serif; letter-spacing: -.015em; white-space: nowrap; }
+.d2s { left: 58px; top: 152px; font: 400 19px/1 "Inter", sans-serif; color: var(--muted); }
+.d2chart { left: 58px; top: 200px; overflow: visible; }
+.d3row { left: 58px; top: 132px; display: flex; gap: 40px; }
+.d3doc { position: relative; width: 248px; height: 320px; border: 1.5px solid var(--line); border-radius: 12px; background: #FDFCFA; padding: 28px; }
+.d3doc h4 { font: 600 15px/1 "Inter", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #000; display: flex; align-items: center; gap: 12px; }
+.d3doc h4 svg { width: 26px; height: 26px; flex: none; }
+.d3doc p { font: 500 17px/1.3 "Inter", sans-serif; color: var(--muted); margin-top: 84px; }
+.d3doc strong { display: block; font: 500 66px/1 "Fraunces", serif; letter-spacing: -.02em; margin-top: 10px; white-space: nowrap; }
+.d3doc .tick { position: absolute; right: 22px; bottom: 22px; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); }
+.d3doc .tick svg { position: absolute; inset: 7px; width: 20px; height: 20px; }
+.d3sign { position: absolute; top: 272px; opacity: 0; width: 40px; height: 40px; border-radius: 50%; font: 600 24px/40px "Inter", sans-serif; text-align: center; z-index: 2; }
+.d3t { left: 58px; top: 58px; font: 500 30px/1.1 "Fraunces", serif; letter-spacing: -.01em; }
+.d3line { left: 58px; top: 496px; display: flex; align-items: center; gap: 16px; font: 600 19px/1 "Inter", sans-serif; letter-spacing: .04em; }
+.d3line i { display: block; width: 824px; height: 3px; background: var(--gold); transform-origin: 0 50%; position: absolute; left: 0; top: -22px; }
+
+/* Scene 7 */
+#s7kick { left: 150px; top: 212px; }
+.s7row { left: 150px; width: 860px; }
+.s7row .n { font: 600 20px/1 "Inter", sans-serif; letter-spacing: .16em; color: var(--gold); }
+.s7row h3 { font-size: 56px; line-height: 1.08; margin-top: 16px; white-space: nowrap; }
+.s7row p { font: 500 22px/1.3 "Inter", sans-serif; color: rgba(250,248,244,.78); margin-top: 18px; white-space: nowrap; }
+.s7row p span { color: var(--gold); padding: 0 .5em; }
+#s7bar { left: 112px; top: 0; width: 5px; height: 150px; background: var(--gold); transform-origin: 50% 50%; }
+.fan { left: 1440px; top: 560px; width: 0; height: 0; }
+.fan .card { left: -250px; top: -141px; width: 500px; height: 281px; }
+.fan .card.tall { left: -200px; top: -250px; width: 400px; height: 500px; }
+#s7il { left: 1150px; top: 930px; width: 540px; text-align: center; }
+
+/* Scene 8 */
+#s8t { left: 0; right: 0; top: 372px; text-align: center; font-size: 98px; line-height: 1.16; white-space: nowrap; }
+#s8t .ch { opacity: 0; }
+#s8cur { left: 0; top: 0; width: 6px; height: 96px; background: var(--gold); }
+#s8u { left: 0; top: 0; height: 5px; background: var(--gold); transform-origin: 0 50%; }
+#s8sub { left: 0; right: 0; top: 700px; text-align: center; font: 600 21px/1 "Inter", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(250,248,244,.72); }
+#s8sub span { color: var(--gold); padding: 0 1.1em; }
+
+/* Scene 9 */
+#s9kick { left: 150px; top: 300px; }
+#s9t { left: 150px; top: 362px; font-size: 112px; line-height: 1.06; }
+#s9url { left: 150px; top: 668px; height: 76px; padding: 0 40px; border-radius: 999px; background: #000; color: var(--paper); font: 600 28px/76px "Inter", sans-serif; letter-spacing: .01em; white-space: nowrap; }
+#s9url b { color: var(--gold); font-weight: 600; }
+#s9priv { left: 150px; top: 778px; font: 400 25px/1.3 "Inter", sans-serif; color: #3B3833; }
+#s9card { left: 1010px; top: 262px; width: 780px; height: 520px; padding: 44px 48px; }
+#s9card h4 { font: 600 15px/1 "Inter", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #6B665E; }
+.s9r { position: absolute; left: 48px; right: 48px; height: 96px; border-bottom: 1.5px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 20px; font: 500 25px/1.25 "Inter", sans-serif; }
+.s9r span.t { max-width: 440px; }
+#s9sum { position: absolute; left: 48px; bottom: 40px; font: 500 30px/1 "Fraunces", serif; letter-spacing: -.01em; }
+#s9il { left: 1010px; top: 814px; }
+
+/* Scene 10 */
+#s10pan { left: 0; bottom: 0; width: 1920px; height: 720px; transform-origin: 50% 100%; }
+#s10pan img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; }
+#s10fade { left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(180deg, var(--paper) 0%, var(--paper) 50%, rgba(250,248,244,.86) 62%, rgba(250,248,244,.25) 80%, rgba(250,248,244,0) 100%); }
+#s10name { left: 0; right: 0; top: 188px; text-align: center; font: 600 236px/1 "Cormorant Garamond", serif; letter-spacing: -.02em; }
+#s10sub { left: 0; right: 0; top: 442px; display: flex; justify-content: center; align-items: center; gap: 34px; font: 600 40px/1 "Manrope", sans-serif; letter-spacing: .42em; text-transform: uppercase; }
+#s10sub span { margin-right: -.42em; }
+#s10sub i { display: block; width: 110px; height: 3px; background: var(--gold); }
+#s10tag { left: 0; right: 0; top: 566px; text-align: center; font: italic 500 44px/1.2 "Fraunces", serif; letter-spacing: -.01em; color: #1b1a18; }
+#s10url { left: 0; right: 0; top: 668px; text-align: center; font: 600 24px/1 "Inter", sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+#s10url span { color: var(--gold-t); padding: 0 .9em; }
+
+/* Wipes */
+#band { position: absolute; inset: 0; background: var(--gold); display: none; }
+#grain { position: absolute; inset: 0; pointer-events: none; opacity: .055; mix-blend-mode: overlay; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1. Cold open -->
+<section class="scene ink" id="s1">
+  <div class="glow" id="g1"></div>
+  <div class="abs" id="s1bar"></div>
+  <h1 class="abs serif" id="s1t">
+    <span class="ln" id="s1a">When a document</span>
+    <span class="ln" id="s1b">decides the outcome,</span>
+    <span class="ln" id="s1c">it has to <span style="position:relative;display:inline-block"><em id="s1h">hold.</em><i class="abs" id="s1u"></i></span></span>
+  </h1>
+</section>
+
+<!-- 2. Three moments -->
+<section class="scene ink" id="s2">
+  <div class="glow"></div>
+  <div class="abs s2txt" id="m1"><div class="kick"><i></i>Investors</div><h2 class="serif">Your investors are<br>about to read it.</h2></div>
+  <div class="abs s2txt" id="m2"><div class="kick"><i></i>Boards</div><h2 class="serif">Your board<br>has to decide.</h2></div>
+  <div class="abs s2txt" id="m3"><div class="kick"><i></i>Entering Indonesia</div><h2 class="serif">You are deciding<br>on Indonesia.</h2></div>
+  <figure class="card c16" id="c1"><img src="../../photos/hero-slide-3.png" alt=""><div class="dim"></div></figure>
+  <figure class="card c16" id="c2"><img src="../../photos/hero-slide-1.png" alt=""><div class="dim"></div></figure>
+  <figure class="card c16" id="c3"><img src="../../../src/assets/img/photos/me-1.webp" alt=""><div class="dim"></div></figure>
+  <div class="abs" id="s2prog"><span id="s2n">01</span><b><i id="s2fill"></i></b><span>03</span></div>
+  <div class="illus" id="s2il">Illustrative pages</div>
+</section>
+
+<!-- 3. What goes wrong -->
+<section class="scene ink" id="s3">
+  <div class="glow"></div>
+  <p class="abs serif" id="s3txt">
+    <span class="ln" id="s3a">A title that<br>names a topic,</span>
+    <span class="ln" id="s3b">or a figure that<br>disagrees with itself,</span>
+  </p>
+  <div class="card s3card" id="s3c1">
+    <div class="minikick"><i></i>Section 2</div>
+    <h3>Market overview</h3>
+    <div class="sk" style="left:50px;top:176px;width:250px;height:12px"></div>
+    <div class="sk" style="left:50px;top:204px;width:290px;height:12px"></div>
+    <div class="sk" style="left:50px;top:232px;width:210px;height:12px"></div>
+    <div class="sk" style="left:50px;top:284px;width:270px;height:12px"></div>
+    <div class="sk" style="left:50px;top:312px;width:230px;height:12px"></div>
+    <div class="sk" style="left:420px;top:296px;width:44px;height:84px"></div>
+    <div class="sk" style="left:480px;top:250px;width:44px;height:130px"></div>
+    <div class="sk" style="left:540px;top:270px;width:44px;height:110px"></div>
+    <div class="sk" style="left:600px;top:214px;width:44px;height:166px"></div>
+    <div class="sk" style="left:660px;top:184px;width:44px;height:196px"></div>
+  </div>
+  <div class="abs pill pill--topic" id="s3pill">Names a topic</div>
+  <div class="card s3card" id="s3c2">
+    <div class="s3pg" style="left:50px"><small>Page 4</small><p>Revenue, full year</p><strong>Rp 76 tn<i class="ring" id="r1"></i></strong></div>
+    <div class="s3pg" style="left:410px"><small>Page 12</small><p>Revenue, full year</p><strong>Rp 74 tn<i class="ring" id="r2"></i></strong></div>
+    <div class="abs" id="s3ne">&ne;</div>
+  </div>
+  <div class="illus" id="s3il">Illustrative</div>
+  <p class="abs serif" id="s3big">
+    <span class="ln" id="s3d">moves the discussion</span>
+    <span class="ln" id="s3e"><span class="dimw">from the decision</span></span>
+    <span class="ln" id="s3f">to <em>the document.</em></span>
+  </p>
+</section>
+
+<!-- 5. The name (paper), under the gold field -->
+<section class="scene paper" id="s5">
+  <div class="glow"></div>
+  <div class="abs" id="s5rule"></div>
+  <p class="abs serif" id="s5line">Board and investor documents, <em>built in Jakarta.</em></p>
+  <div class="abs" id="s5pills"><span>Strategic storytelling</span><span>Strategy &amp; financial analysis</span><span>Indonesia market entry</span></div>
+</section>
+
+<!-- 6. How every page is made -->
+<section class="scene paper" id="s6">
+  <div class="glow"></div>
+  <div class="wordmark mark" id="s6mark"><span>Metanoia</span><span class="wordmark__bar"></span><span class="wordmark__sub">Advisory</span></div>
+  <div class="abs kick" id="s6kick"><i></i>How every page is made</div>
+  <div class="abs s6p" id="p1"><div class="num">01</div><h2 class="serif">Consulting structure</h2><p>The answer first, the evidence behind it, an action title on every page.</p></div>
+  <div class="abs s6p" id="p2"><div class="num">02</div><h2 class="serif">Executive-grade design</h2><p>One chart standard, one accent, your brand.</p></div>
+  <div class="abs s6p" id="p3"><div class="num">03</div><h2 class="serif">Numbers that match</h2><p>The paper, the model and the deck come from one set of numbers.</p></div>
+  <div class="abs" id="s6seg"><b><i id="sg1"></i></b><b><i id="sg2"></i></b><b><i id="sg3"></i></b></div>
+
+  <div class="card s6card" id="d1">
+    <div class="minikick"><i></i>Market assessment</div>
+    <div class="abs d1old" id="d1old">Market overview<i class="abs d1strike" id="d1strike"></i></div>
+    <div class="abs d1new" id="d1new">Port volumes recovered <em>faster than the market expected</em></div>
+    <div class="abs pill pill--topic d1tag" id="d1t1">Names a topic</div>
+    <div class="abs pill pill--ok d1tag" id="d1t2">Conclusion</div>
+    <svg class="abs d1chart" id="d1svg" width="824" height="296" viewBox="0 0 824 296">
+      <line x1="0" y1="262" x2="824" y2="262" stroke="#D9D2C3" stroke-width="1.5"/>
+      <g font-family="Inter" font-size="15" fill="#8B857A" font-weight="500">
+        <text x="20" y="288">Q1</text><text x="176" y="288">Q2</text><text x="332" y="288">Q3</text><text x="488" y="288">Q4</text><text x="644" y="288">Q1</text>
+      </g>
+      <path id="d1exp" d="M24 190 L180 176 L336 162 L492 148 L648 134 L700 129" fill="none" stroke="#B9B1A2" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <path id="d1act" d="M24 196 L180 214 L336 168 L492 112 L648 58 L700 44" fill="none" stroke="#EAB200" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle id="d1dot" cx="700" cy="44" r="10" fill="#EAB200"/>
+      <text id="d1la" x="718" y="50" font-family="Inter" font-size="17" font-weight="600" fill="#000">Actual</text>
+      <text id="d1le" x="718" y="135" font-family="Inter" font-size="17" font-weight="500" fill="#8B857A">Expected</text>
+    </svg>
+  </div>
+
+  <div class="card s6card" id="d2">
+    <div class="minikick"><i></i>Operating performance</div>
+    <div class="abs d2t">EBITDA margin recovered to <em>14% in Q3</em></div>
+    <div class="abs d2s">EBITDA margin, %, by quarter</div>
+    <svg class="abs d2chart" id="d2svg" width="824" height="350" viewBox="0 0 824 350"></svg>
+  </div>
+
+  <div class="card s6card" id="d3">
+    <div class="abs d3t">EBITDA margin, Q3</div>
+    <div class="abs d3row">
+      <div class="d3doc"><h4><svg viewBox="0 0 24 24" fill="none" stroke="#9A7200" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>The paper</h4><p>Board paper, page 3</p><strong id="n1">14%</strong><span class="tick" id="k1"><svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg></span></div>
+      <div class="d3doc"><h4><svg viewBox="0 0 24 24" fill="none" stroke="#9A7200" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16M15 4v16"/></svg>The model</h4><p>Summary sheet</p><strong id="n2">13.6%</strong><span class="tick" id="k2"><svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg></span></div>
+      <div class="d3doc"><h4><svg viewBox="0 0 24 24" fill="none" stroke="#9A7200" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M12 17v3M8 20h8M7 13l3-3 3 2 4-4"/></svg>The deck</h4><p>Slide 7</p><strong id="n3">14.2%</strong><span class="tick" id="k3"><svg viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg></span></div>
+    </div>
+    <div class="d3sign" id="q1" style="left:306px">&ne;</div>
+    <div class="d3sign" id="q2" style="left:594px">&ne;</div>
+    <div class="abs d3line" id="d3line"><i id="d3rule"></i><span id="d3cap">One set of numbers</span></div>
+  </div>
+  <div class="illus" id="s6il">Illustrative</div>
+</section>
+
+<!-- 4. Gold field -->
+<section class="scene goldbg" id="s4">
+  <p class="abs serif" id="s4t"><span class="ln" id="s4a">From topic</span><span class="ln" id="s4b"><em>to conclusion.</em></span></p>
+  <p class="abs" id="s4cap">From the Greek: a change of mind.</p>
+</section>
+
+<!-- The lockup that carries from the gold field to the paper -->
+<div class="wordmark abs" id="lock"><span id="lockname">Metanoia</span><span class="wordmark__bar" id="lockbar"></span><span class="wordmark__sub" id="locksub">Advisory</span></div>
+
+<!-- 7. What we build -->
+<section class="scene ink" id="s7">
+  <div class="glow"></div>
+  <div class="wordmark mark"><span>Metanoia</span><span class="wordmark__bar"></span><span class="wordmark__sub">Advisory</span></div>
+  <div class="abs kick" id="s7kick"><i></i>What we build</div>
+  <div class="abs" id="s7bar"></div>
+  <div class="abs s7row" id="w1" style="top:306px"><div class="n">01</div><h3 class="serif">Board and investor documents</h3><p>Board packs<span>/</span>Results and public-expose decks<span>/</span>Investor reports</p></div>
+  <div class="abs s7row" id="w2" style="top:498px"><div class="n">02</div><h3 class="serif">The analysis behind them</h3><p>Feasibility studies<span>/</span>Financial models<span>/</span>Business cases</p></div>
+  <div class="abs s7row" id="w3" style="top:690px"><div class="n">03</div><h3 class="serif">Indonesia entry decisions</h3><p>Market assessment<span>/</span>Partner search<span>/</span>Localisation</p></div>
+  <div class="abs fan" id="f1">
+    <figure class="card"><img src="../../photos/hero-slide-5.png" alt=""></figure>
+    <figure class="card"><img src="../../photos/hero-slide-4.png" alt=""></figure>
+    <figure class="card"><img src="../../photos/hero-slide-1.png" alt=""></figure>
+  </div>
+  <div class="abs fan" id="f2">
+    <figure class="card"><img src="../../../src/assets/img/photos/svc-consulting.webp" alt=""></figure>
+    <figure class="card"><img src="../../../src/assets/img/photos/svc-pitch.webp" alt=""></figure>
+    <figure class="card"><img src="../../photos/hero-slide-3.png" alt=""></figure>
+  </div>
+  <div class="abs fan" id="f3">
+    <figure class="card"><img src="../../pdf/about-hero-skyline.jpg" alt=""></figure>
+    <figure class="card"><img src="../../photos/hero-slide-2.png" alt=""></figure>
+    <figure class="card"><img src="../../../src/assets/img/photos/me-1.webp" alt=""></figure>
+  </div>
+  <div class="illus" id="s7il">Illustrative pages</div>
+</section>
+
+<!-- 8. The promise, typed -->
+<section class="scene ink" id="s8">
+  <div class="glow"></div>
+  <div class="wordmark mark"><span>Metanoia</span><span class="wordmark__bar"></span><span class="wordmark__sub">Advisory</span></div>
+  <p class="abs serif" id="s8t"><span class="ln" id="s8a">Turning <span id="s8x">complex ideas</span></span><span class="ln" id="s8b">into <span id="s8y">compelling business outcomes.</span></span></p>
+  <i class="abs" id="s8u"></i>
+  <i class="abs" id="s8cur"></i>
+  <p class="abs" id="s8sub">Consulting structure<span>/</span>Executive-grade design<span>/</span>Numbers that match</p>
+</section>
+
+<!-- 9. Where to start -->
+<section class="scene paper" id="s9">
+  <div class="glow"></div>
+  <div class="wordmark mark"><span>Metanoia</span><span class="wordmark__bar"></span><span class="wordmark__sub">Advisory</span></div>
+  <div class="abs kick" id="s9kick"><i></i>Free headline check</div>
+  <h2 class="abs serif" id="s9t"><span class="ln">Start with your</span><span class="ln"><em>slide titles.</em></span></h2>
+  <div class="abs" id="s9url">metanoiaadvisors.com<b>/headline-check</b></div>
+  <p class="abs" id="s9priv">What you paste stays in your browser.</p>
+  <div class="card" id="s9card">
+    <h4>Your slide titles</h4>
+    <div class="s9r" id="h1" style="top:84px"><span class="t">Market overview</span><span class="pill pill--topic" id="hp1">Names a topic</span></div>
+    <div class="s9r" id="h2" style="top:180px"><span class="t">Capital expenditure</span><span class="pill pill--topic" id="hp2">Names a topic</span></div>
+    <div class="s9r" id="h3" style="top:276px"><span class="t">Three projects take 70% of next year&rsquo;s capex</span><span class="pill pill--ok" id="hp3">Conclusion</span></div>
+    <div id="s9sum">1 of 3 titles state a conclusion</div>
+  </div>
+  <div class="illus" id="s9il">Illustrative</div>
+</section>
+
+<!-- 10. Close -->
+<section class="scene paper" id="s10">
+  <div class="abs" id="s10pan"><img src="../../photos/footer-panorama.png" alt=""></div>
+  <div class="abs" id="s10fade"></div>
+  <div class="abs" id="s10name"><span id="s10n">Metanoia</span></div>
+  <div class="abs" id="s10sub"><i id="s10r1"></i><span id="s10adv">Advisory</span><i id="s10r2"></i></div>
+  <p class="abs" id="s10tag">Turning complex ideas into compelling business outcomes.</p>
+  <p class="abs" id="s10url">metanoiaadvisors.com<span>/</span>Jakarta</p>
+</section>
+
+<div id="band"></div>
+<div id="grain"></div>
+</div>
+
+<script>
+"use strict";
+const DURATION = 82, W = 1920, H = 1080;
+const E = { tracks: new Map(), fns: [], scenes: [] };
+const ease = {
+  lin: (p) => p,
+  out: (p) => 1 - Math.pow(1 - p, 3),
+  out4: (p) => 1 - Math.pow(1 - p, 4),
+  out5: (p) => 1 - Math.pow(1 - p, 5),
+  in: (p) => p * p * p,
+  io: (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+  back: (p) => { const c = 1.4; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+};
+const $ = (s) => (typeof s === "string" ? document.querySelector(s) : s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* tw: animate numeric properties of one element between two values. */
+function tw(el, t0, dur, props, e = "out") {
+  el = $(el);
+  let tr = E.tracks.get(el);
+  if (!tr) { tr = {}; E.tracks.set(el, tr); }
+  for (const k in props) (tr[k] = tr[k] || []).push({ t0, dur, from: props[k][0], to: props[k][1], e: ease[e] });
+}
+/* fn: call f(progress, t) every frame; progress is 0 before t0 and 1 after t0 + dur. */
+function fn(t0, dur, f, e = "out") { E.fns.push({ t0, dur, f, e: ease[e] }); }
+function scene(id, t0, t1) { E.scenes.push({ el: $(id), t0, t1 }); }
+function val(segs, t) {
+  let s = segs[0];
+  if (t <= s.t0) return s.from;
+  for (let i = segs.length - 1; i >= 0; i--) if (segs[i].t0 <= t) { s = segs[i]; break; }
+  const p = s.dur <= 0 ? 1 : Math.min(1, (t - s.t0) / s.dur);
+  return s.from + (s.to - s.from) * s.e(p);
+}
+function seek(t) {
+  for (const sc of E.scenes) sc.el.style.display = t >= sc.t0 && t < sc.t1 ? "block" : "none";
+  for (const [el, tr] of E.tracks) {
+    const g = (k, d) => (tr[k] ? val(tr[k], t) : d);
+    if (tr.o) el.style.opacity = g("o", 1);
+    if (tr.x || tr.y || tr.xp || tr.yp || tr.s || tr.sx || tr.sy || tr.r) {
+      const s = g("s", 1);
+      el.style.transform = `translate(${g("x", 0)}px,${g("y", 0)}px) translate(${g("xp", 0)}%,${g("yp", 0)}%) rotate(${g("r", 0)}deg) scale(${s * g("sx", 1)},${s * g("sy", 1)})`;
+    }
+    if (tr.ct || tr.cr || tr.cb || tr.cl) el.style.clipPath = `inset(${g("ct", 0)}% ${g("cr", 0)}% ${g("cb", 0)}% ${g("cl", 0)}%)`;
+    if (tr.bl) { const b = g("bl", 0); el.style.filter = b > .05 ? `blur(${b}px)` : "none"; }
+  }
+  for (const f of E.fns) { const p = t <= f.t0 ? 0 : (f.dur <= 0 ? 1 : Math.min(1, (t - f.t0) / f.dur)); f.f(f.e(p), t); }
+}
+
+/* Words: wrap each word so it can rise from behind its own baseline. */
+function split(el) {
+  el = $(el);
+  const out = [];
+  (function walk(n) {
+    for (const c of [...n.childNodes]) {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach((tok) => {
+          if (!tok) return;
+          if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(" ")); return; }
+          const w = document.createElement("span"); w.className = "w";
+          const i = document.createElement("span"); i.className = "wi"; i.textContent = tok;
+          w.appendChild(i); frag.appendChild(w); out.push(i);
+        });
+        n.replaceChild(frag, c);
+      } else if (c.nodeType === 1 && c.tagName !== "BR" && c.tagName !== "I") walk(c);
+    }
+  })(el);
+  return out;
+}
+function reveal(el, t0, { st = .09, d = .75, e = "out4" } = {}) {
+  const ws = split(el);
+  ws.forEach((w, i) => { tw(w, t0 + i * st, d, { yp: [112, 0] }, e); tw(w, t0 + i * st, d * .45, { o: [0, 1] }, "lin"); });
+  return t0 + ws.length * st;
+}
+const fadeIn = (el, t, d = .6, y = 26) => { tw(el, t, d, { o: [0, 1] }, "lin"); if (y) tw(el, t, d + .2, { y: [y, 0] }, "out4"); };
+const fadeOut = (el, t, d = .45, y = -22) => { tw(el, t, d, { o: [1, 0] }, "lin"); if (y) tw(el, t, d, { y: [0, y] }, "in"); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const mix = (c1, c2, p) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const a = h(c1), b = h(c2); return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], p))).join(",")})`; };
+
+/* Diagonal wipe: the scene is uncovered from the left behind a leaning edge, as on the site's cut panels. */
+const SL = 320;
+function wipeIn(el, t0, dur) {
+  el = $(el);
+  fn(t0, dur, (p) => { const x = lerp(-SL - 40, W + 40, p); el.style.clipPath = p >= 1 ? "none" : `polygon(0 0, ${x + SL}px 0, ${x}px 100%, 0 100%)`; }, "io");
+}
+function wipeOut(el, t0, dur) {
+  el = $(el);
+  fn(t0, dur, (p, t) => { if (t < t0) return; const x = lerp(-SL - 40, W + 40, p); el.style.clipPath = `polygon(${x + SL}px 0, ${W + 10}px 0, ${W + 10}px 100%, ${x}px 100%)`; }, "io");
+}
+
+function build() {
+  /* ---------- 1. Cold open: 0 to 6.0 ---------- */
+  scene("#s1", 0, 6.0);
+  tw("#g1", 0, 6, { s: [1, 1.12] }, "lin");
+  tw("#s1bar", .35, 1.0, { sy: [0, .3] }, "out4");
+  tw("#s1bar", 1.2, 3.2, { sy: [.3, 1] }, "io");
+  reveal("#s1a", 1.2, { st: .13 });
+  reveal("#s1b", 2.4, { st: .13 });
+  reveal("#s1c", 3.6, { st: .15 });
+  tw("#s1u", 4.35, .7, { sx: [0, 1] }, "out4");
+  tw("#s1t", 5.4, .55, { o: [1, 0], y: [0, -40] }, "in");
+  tw("#s1bar", 5.4, .5, { sy: [1, 0] }, "in");
+
+  /* ---------- 2. Three moments: 6.0 to 15.6 ---------- */
+  scene("#s2", 6.0, 15.6);
+  const M = [6.0, 9.0, 12.0];
+  ["#m1", "#m2", "#m3"].forEach((m, i) => {
+    const t = M[i] + .15, k = $(m).querySelector(".kick"), h = $(m).querySelector("h2");
+    tw(k, t, .5, { o: [0, 1] }, "lin"); tw(k.querySelector("i"), t, .7, { sx: [0, 1] }, "out4");
+    reveal(h, t + .15, { st: .1 });
+    tw(m, M[i] + 2.72, .28, { o: [1, 0], y: [0, -30] }, "in");
+    tw(m, 0, 0, { o: [1, 1] });
+  });
+  const C = ["#c1", "#c2", "#c3"];
+  C.forEach((c, i) => {
+    const t = M[i] + .1;
+    tw(c, t, 1.0, { y: [760, 0], r: [5, 0] }, "out5");
+    tw(c, t, .3, { o: [0, 1] }, "lin");
+    for (let j = i + 1; j < 3; j++) {            // step back as later cards arrive
+      const d = j - i, tj = M[j] + .1;
+      tw(c, tj, .9, { y: [-(d - 1) * 58, -d * 58], s: [1 - (d - 1) * .09, 1 - d * .09] }, "out4");
+      tw($(c).querySelector(".dim"), tj, .9, { o: [(d - 1) * .34, d * .34] }, "out");
+    }
+    tw(c, 15.0 + (2 - i) * .07, .5, { y: [-(2 - i) * 58, 900], r: [0, -6] }, "in");
+    tw($(c).querySelector("img"), M[i], 9.6 - i * 3, { s: [1.1, 1] }, "lin");
+  });
+  tw("#s2prog", 6.2, .5, { o: [0, 1] }, "lin"); tw("#s2prog", 15.0, .4, { o: [1, 0] }, "lin");
+  tw("#s2fill", 6.2, 8.8, { sx: [0, 1] }, "lin");
+  fn(0, 0, (p, t) => { $("#s2n").textContent = t < 9 ? "01" : t < 12 ? "02" : "03"; });
+  tw("#s2il", 6.9, .5, { o: [0, 1] }, "lin"); tw("#s2il", 11.9, .4, { o: [1, 0] }, "lin");
+
+  /* ---------- 3. What goes wrong: 15.6 to 24.3 ---------- */
+  scene("#s3", 15.6, 24.4);
+  reveal("#s3a", 15.75, { st: .1 });
+  tw("#s3c1", 15.7, 1.0, { y: [700, 0], r: [4, -2] }, "out5"); tw("#s3c1", 15.7, .3, { o: [0, 1] }, "lin");
+  tw("#s3pill", 16.7, .5, { s: [.6, 1] }, "back"); tw("#s3pill", 16.7, .25, { o: [0, 1] }, "lin");
+  tw("#s3il", 16.3, .5, { o: [0, 1] }, "lin");
+  // second half of the sentence
+  tw("#s3a", 18.0, .5, { o: [1, .4] }, "lin");
+  reveal("#s3b", 18.15, { st: .1 });
+  tw("#s3pill", 17.95, .25, { o: [1, 0] }, "lin");
+  tw("#s3c1", 18.0, .9, { y: [0, -46], s: [1, .9], r: [-2, -5] }, "out4"); tw("#s3c1", 18.0, .6, { o: [1, .0] }, "lin");
+  tw("#s3c2", 18.05, 1.0, { y: [700, 0], r: [-4, 1.5] }, "out5"); tw("#s3c2", 18.05, .3, { o: [0, 1] }, "lin");
+  ["#r1", "#r2"].forEach((r, i) => { tw(r, 19.0 + i * .18, .5, { s: [1.5, 1] }, "out4"); tw(r, 19.0 + i * .18, .25, { o: [0, 1] }, "lin"); });
+  tw("#s3ne", 19.45, .5, { s: [0, 1] }, "back"); tw("#s3ne", 19.45, .2, { o: [0, 1] }, "lin");
+  // the consequence
+  tw("#s3txt", 20.25, .4, { o: [1, 0], y: [0, -30] }, "in");
+  tw("#s3il", 20.25, .3, { o: [1, 0] }, "lin");
+  tw("#s3c2", 20.25, 1.4, { x: [0, -430], y: [0, 70], s: [1, 1.5], r: [1.5, -4] }, "io"); tw("#s3c2", 20.25, 1.0, { o: [1, .09], bl: [0, 10] }, "lin");
+  reveal("#s3d", 20.65, { st: .11 });
+  reveal("#s3e", 21.5, { st: .11 });
+  reveal("#s3f", 22.3, { st: .13 });
+  tw("#s3big", 20.6, 3.6, { s: [1, 1.035] }, "lin");
+
+  /* ---------- 4. Gold field: 23.7 to 29.4 ---------- */
+  scene("#s4", 23.7, 29.45);
+  wipeIn("#s4", 23.7, .75);
+  reveal("#s4a", 24.3, { st: .14 });
+  reveal("#s4b", 24.9, { st: .14 });
+  tw("#s4t", 26.15, .4, { o: [1, 0], y: [0, -50] }, "in");
+  wipeOut("#s4", 28.8, .65);
+
+  /* The name: appears on gold, stays in place while the field leaves, then becomes the lockup. */
+  const lock = $("#lock"); lock.style.display = "inline-flex";
+  const LW = lock.offsetWidth, LH = lock.offsetHeight, NW = $("#lockname").offsetWidth;
+  const xa = W / 2 - NW / 2, ya = 500 - LH / 2, xb = W / 2 - LW / 2, yb = 430 - LH / 2;
+  const mk = $("#s6mark"); $("#s6").style.display = "block";
+  const mr = mk.getBoundingClientRect(), sr = $("#stage").getBoundingClientRect(), k = mr.width / LW;
+  $("#s6").style.display = "none";
+  tw(lock, 0, 0, { o: [0, 0] }); tw(lock, 26.55, .01, { o: [1, 1] });
+  tw("#lockname", 26.55, 1.0, { cr: [100, 0] }, "io");
+  tw("#lockname", 26.55, 1.2, { x: [-40, 0] }, "out4");
+  tw("#s4cap", 27.3, .5, { o: [0, 1], y: [20, 0] }, "out"); tw("#s4cap", 28.6, .3, { o: [1, 0] }, "lin");
+  tw(lock, 26.55, 0, { x: [xa, xa], y: [ya, ya], s: [1, 1] });
+  tw(lock, 29.15, 1.0, { x: [xa, xb], y: [ya, yb] }, "io");
+  tw("#lockbar", 0, 0, { sy: [0, 0] }); tw("#lockbar", 29.35, .7, { sy: [0, 1] }, "out4");
+  tw("#locksub", 0, 0, { o: [0, 0] }); tw("#locksub", 29.6, .6, { o: [0, 1] }, "lin"); tw("#locksub", 29.6, .9, { x: [-50, 0] }, "out4");
+  // to the corner, where the paper scenes keep it
+  tw(lock, 33.05, .95, { x: [xb, mr.left - sr.left], y: [yb, mr.top - sr.top], s: [1, k] }, "io");
+  tw(lock, 34.02, 0, { o: [0, 0] });
+  tw("#s6mark", 0, 0, { o: [0, 0] }); tw("#s6mark", 34.0, 0, { o: [1, 1] });
+
+  /* ---------- 5. The name on paper: 28.8 to 34.0 ---------- */
+  scene("#s5", 28.8, 33.9);
+  tw("#s5rule", 30.2, .6, { sx: [0, 1] }, "out4");
+  $("#s5line").style.opacity = 1;
+  reveal("#s5line", 30.3, { st: .08 });
+  $$("#s5pills span").forEach((p, i) => fadeIn(p, 31.3 + i * .14, .5, 22));
+  ["#s5rule", "#s5line", "#s5pills"].forEach((e) => tw(e, 32.8, .35, { o: [1, 0] }, "lin"));
+
+  /* ---------- 6. How every page is made: 33.6 to 48.6 ---------- */
+  scene("#s6", 33.6, 48.7);
+  tw("#s6kick", 34.0, .5, { o: [0, 1] }, "lin"); tw("#s6kick i", 34.0, .7, { sx: [0, 1] }, "out4");
+  const P = [34.1, 38.4, 43.2], PE = [38.4, 43.2, 48.0];
+  ["#p1", "#p2", "#p3"].forEach((p, i) => {
+    const el = $(p), t = P[i] + (i ? .25 : 0);
+    tw(el.querySelector(".num"), t, .5, { o: [0, 1] }, "lin");
+    reveal(el.querySelector("h2"), t + .08, { st: .09 });
+    fadeIn(el.querySelector("p"), t + .5, .6, 20);
+    if (i < 2) tw(el, PE[i] - .2, .3, { o: [1, 0], y: [0, -24] }, "in");
+    tw(["#sg1", "#sg2", "#sg3"][i], P[i], PE[i] - P[i], { sx: [0, 1] }, "lin");
+  });
+  tw("#s6seg", 34.1, .5, { o: [0, 1] }, "lin");
+  ["#d1", "#d2", "#d3"].forEach((d, i) => {
+    const t = P[i] + (i ? .1 : .15);
+    tw(d, t, 1.0, { y: [640, 0], r: [3, 0] }, "out5"); tw(d, t, .3, { o: [0, 1] }, "lin");
+    tw(d, t + 1.0, PE[i] - t - 1.15, { y: [0, -12] }, "lin");
+    if (i < 2) { tw(d, PE[i] - .15, .7, { y: [-12, -52], s: [1, .94] }, "out4"); tw(d, PE[i] - .15, .45, { o: [1, 0] }, "lin"); }
+  });
+  tw("#s6il", 34.9, .5, { o: [0, 1] }, "lin");
+  // demo 1: a topic becomes a conclusion
+  tw("#d1t1", 35.1, .4, { s: [.6, 1] }, "back"); tw("#d1t1", 35.1, .2, { o: [0, 1] }, "lin");
+  tw("#d1strike", 35.75, .45, { sx: [0, 1] }, "io");
+  tw("#d1old", 36.2, .35, { o: [1, 0], y: [0, -26] }, "in"); tw("#d1t1", 36.2, .25, { o: [1, 0] }, "lin");
+  $("#d1new").style.opacity = 1; reveal("#d1new", 36.4, { st: .07, d: .6 });
+  tw("#d1t2", 37.0, .45, { s: [.5, 1] }, "back"); tw("#d1t2", 37.0, .2, { o: [0, 1] }, "lin");
+  const act = $("#d1act"), exp = $("#d1exp"), L = act.getTotalLength();
+  act.style.strokeDasharray = L;
+  fn(35.0, 1.0, (p) => { exp.style.opacity = p; });
+  fn(36.3, 1.5, (p) => { act.style.strokeDashoffset = L * (1 - p); const pt = act.getPointAtLength(L * p); const d = $("#d1dot"); d.setAttribute("cx", pt.x); d.setAttribute("cy", pt.y); d.style.opacity = p > 0 ? 1 : 0; }, "io");
+  fn(35.4, .5, (p) => { $("#d1le").style.opacity = p; }); fn(37.7, .4, (p) => { $("#d1la").style.opacity = p; });
+  // demo 2: one chart standard, one accent
+  const NS = "http://www.w3.org/2000/svg", svg = $("#d2svg");
+  const mk2 = (tag, at) => { const n = document.createElementNS(NS, tag); for (const a in at) n.setAttribute(a, at[a]); svg.appendChild(n); return n; };
+  const vals = [11, 12, 9, 10, 13, 14], labs = ["Q2 24", "Q3 24", "Q4 24", "Q1 25", "Q2 25", "Q3 25"];
+  const loud = ["#4472C4", "#ED7D31", "#A5A5A5", "#FFC000", "#5B9BD5", "#70AD47"];
+  const base = 300, bw = 86, gap = 44, unit = 17;
+  const grid = [0, 1, 2, 3, 4, 5].map((i) => mk2("line", { x1: 0, x2: 824, y1: base - (i + 1) * 46, y2: base - (i + 1) * 46, stroke: "#9C9C9C", "stroke-width": 1.5 }));
+  mk2("line", { x1: 0, x2: 824, y1: base, y2: base, stroke: "#D9D2C3", "stroke-width": 1.5 });
+  const bars = vals.map((v, i) => mk2("rect", { x: 20 + i * (bw + gap), y: base - v * unit, width: bw, height: v * unit, fill: loud[i] }));
+  const bl = vals.map((v, i) => { const t = mk2("text", { x: 20 + i * (bw + gap) + bw / 2, y: base - v * unit - 14, "text-anchor": "middle", "font-family": "Inter", "font-size": 21, "font-weight": 600, fill: i === 5 ? "#9A7200" : "#000" }); t.textContent = v + "%"; return t; });
+  labs.forEach((l, i) => { const t = mk2("text", { x: 20 + i * (bw + gap) + bw / 2, y: base + 30, "text-anchor": "middle", "font-family": "Inter", "font-size": 16, "font-weight": 500, fill: "#6B665E" }); t.textContent = l; });
+  const leg = mk2("g", {}); loud.forEach((c, i) => { const r = document.createElementNS(NS, "rect"); r.setAttribute("x", 776); r.setAttribute("y", 4 + i * 26); r.setAttribute("width", 14); r.setAttribute("height", 14); r.setAttribute("fill", c); leg.appendChild(r); const t = document.createElementNS(NS, "text"); t.setAttribute("x", 798); t.setAttribute("y", 17 + i * 26); t.setAttribute("font-family", "Inter"); t.setAttribute("font-size", 15); t.setAttribute("fill", "#555"); t.textContent = labs[i]; leg.appendChild(t); });
+  bars.forEach((b, i) => fn(38.75 + i * .07, .7, (p) => { const h = vals[i] * unit * p; b.setAttribute("height", h); b.setAttribute("y", base - h); }, "out4"));
+  fn(40.5, .9, (p) => { bars.forEach((b, i) => b.setAttribute("fill", mix(loud[i], i === 5 ? "#EAB200" : "#E6DFD0", p))); grid.forEach((g) => { g.style.opacity = 1 - p; }); leg.style.opacity = 1 - p; }, "io");
+  bl.forEach((t, i) => fn(41.1 + i * .06, .4, (p) => { t.style.opacity = p; }));
+  // demo 3: three figures become one
+  const roll = (id, a, b, t0) => fn(t0, .8, (p) => { const v = lerp(a, b, p); $(id).textContent = (Math.abs(v - Math.round(v)) < .05 && p >= 1 ? Math.round(v) : v.toFixed(1)) + "%"; }, "io");
+  ["#q1", "#q2"].forEach((q, i) => {
+    fn(44.5 + i * .15, .4, (p) => { const el = $(q); el.style.opacity = p; el.style.transform = `scale(${lerp(.4, 1, p)})`; }, "back");
+    fn(45.9, .5, (p, t) => { if (t < 45.9) { $(q).style.background = "#000"; $(q).style.color = "#EAB200"; $(q).textContent = "≠"; return; } $(q).style.background = mix("#000000", "#EAB200", p); $(q).style.color = mix("#EAB200", "#000000", p); $(q).textContent = p > .5 ? "=" : "≠"; }, "io");
+  });
+  fn(0, 0, (p, t) => { $("#n2").style.color = t >= 44.5 && t < 46.3 ? "#9A7200" : "#000"; $("#n3").style.color = t >= 44.65 && t < 46.3 ? "#9A7200" : "#000"; });
+  roll("#n2", 13.6, 14, 45.6); roll("#n3", 14.2, 14, 45.6); fn(0, 0, (p, t) => { if (t < 45.6) { $("#n2").textContent = "13.6%"; $("#n3").textContent = "14.2%"; } });
+  ["#k1", "#k2", "#k3"].forEach((kk, i) => { tw(kk, 46.4 + i * .12, .45, { s: [0, 1] }, "back"); tw(kk, 0, 0, { o: [1, 1] }); });
+  tw("#d3rule", 46.5, .8, { sx: [0, 1] }, "io"); tw("#d3cap", 46.9, .5, { o: [0, 1] }, "lin");
+
+  /* ---------- 7. What we build: 48.0 to 60.0 ---------- */
+  scene("#s7", 48.0, 60.0);
+  wipeIn("#s7", 48.0, .7);
+  tw("#s7kick", 48.5, .5, { o: [0, 1] }, "lin"); tw("#s7kick i", 48.5, .7, { sx: [0, 1] }, "out4");
+  const R = [48.9, 52.4, 55.9], RE = [52.4, 55.9, 59.4], RY = [306, 498, 690];
+  ["#w1", "#w2", "#w3"].forEach((w, i) => {
+    const el = $(w), dl = el.querySelector("p");
+    tw(el.querySelector(".n"), 48.6 + i * .12, .4, { o: [0, 1] }, "lin");
+    reveal(el.querySelector("h3"), 48.65 + i * .12, { st: .06, d: .6 });
+    // active window
+    tw(el, 0, 0, { o: [.34, .34] });
+    tw(el, R[i], .45, { o: [.34, 1] }, "lin");
+    if (i < 2) tw(el, RE[i], .45, { o: [1, .34] }, "lin");
+    tw(dl, 0, 0, { o: [0, 0] }); tw(dl, R[i] + .15, .5, { o: [0, 1] }, "lin"); tw(dl, R[i] + .15, .7, { x: [-24, 0] }, "out4");
+    if (i < 2) tw(dl, RE[i], .3, { o: [1, 0] }, "lin");
+  });
+  tw("#s7bar", 48.9, .6, { sy: [0, 1] }, "out4");
+  tw("#s7bar", 0, 0, { y: [RY[0] - 4, RY[0] - 4] });
+  tw("#s7bar", 52.4, .7, { y: [RY[0] - 4, RY[1] - 4] }, "io"); tw("#s7bar", 55.9, .7, { y: [RY[1] - 4, RY[2] - 4] }, "io");
+  const FAN = [{ x: -156, y: 150, r: -8 }, { x: 156, y: -150, r: 8 }, { x: 0, y: 0, r: 0 }];
+  ["#f1", "#f2", "#f3"].forEach((f, i) => {
+    $$(".card", $(f)).forEach((c, j) => {
+      const a = FAN[j], t = R[i] + .05 + j * .12;
+      tw(c, t, 1.0, { x: [a.x * .2, a.x], y: [760, a.y], r: [a.r * -1.5 - 6, a.r] }, "out5"); tw(c, t, .25, { o: [0, 1] }, "lin");
+      tw(c, t + 1.0, RE[i] - t - 1.0, { r: [a.r, a.r * 1.12], x: [a.x, a.x * 1.06] }, "lin");
+      const te = RE[i] - .1 + (2 - j) * .06;
+      tw(c, te, .55, { y: [a.y, -900], r: [a.r * 1.12, a.r * 2] }, "in");
+    });
+  });
+  tw("#s7il", 49.6, .5, { o: [0, 1] }, "lin");
+  ["#s7kick", "#w1", "#w2", "#w3", "#s7bar", "#s7il"].forEach((e) => tw(e, 59.45, .4, { o: [e === "#w3" ? 1 : e.startsWith("#w") ? .34 : 1, 0] }, "lin"));
+
+  /* ---------- 8. The promise, typed: 60.0 to 67.8 ---------- */
+  scene("#s8", 60.0, 67.9);
+  const chars = [];
+  (function walk(n) {
+    for (const c of [...n.childNodes]) {
+      if (c.nodeType === 3) { const frag = document.createDocumentFragment(); for (const ch of c.textContent) { const s = document.createElement("span"); s.className = "ch"; s.textContent = ch; frag.appendChild(s); chars.push(s); } n.replaceChild(frag, c); }
+      else if (c.nodeType === 1) walk(c);
+    }
+  })($("#s8t"));
+  $("#s8").style.display = "block";
+  const st = $("#stage").getBoundingClientRect();
+  const pos = chars.map((c) => { const r = c.getBoundingClientRect(); return { l: r.left - st.left, r: r.right - st.left, t: r.top - st.top, h: r.height }; });
+  const yr = $("#s8y").getBoundingClientRect(), u = $("#s8u");
+  u.style.left = yr.left - st.left + "px"; u.style.top = yr.bottom - st.top - 6 + "px"; u.style.width = yr.width + "px";
+  $("#s8").style.display = "none";
+  const firstB = chars.findIndex((c) => c.closest("#s8b"));
+  const TY0 = 60.5, TY1 = 63.7, PAUSE = .35;      // a short breath at the line break
+  fn(0, 0, (p, t) => {
+    const total = chars.length, span = TY1 - TY0 - PAUSE;
+    let n = 0;
+    if (t >= TY0) { const tA = TY0 + span * (firstB / total); n = t < tA ? Math.floor((t - TY0) / span * total) : t < tA + PAUSE ? firstB : Math.min(total, Math.floor((t - PAUSE - TY0) / span * total)); }
+    chars.forEach((c, i) => { c.style.opacity = i < n ? 1 : 0; });
+    const cur = $("#s8cur"), ref = n === 0 ? pos[0] : pos[n - 1];
+    cur.style.left = (n === 0 ? ref.l : ref.r + 6) + "px"; cur.style.top = ref.t + ref.h * .16 + "px"; cur.style.height = ref.h * .7 + "px";
+    const blink = t < TY0 || t > TY1 ? (Math.floor((t - .1) / .3) % 2 === 0 ? 1 : 0) : 1;
+    cur.style.opacity = t < 60.25 || t > 65.6 ? 0 : blink;
+  });
+  fn(64.2, .7, (p) => { $("#s8y").style.color = mix("#FAF8F4", "#EAB200", p); $("#s8x").style.color = mix("#FAF8F4", "#8F8C86", p); }, "io");
+  tw("#s8u", 64.3, .9, { sx: [0, 1] }, "io");
+  tw("#s8sub", 65.1, .6, { o: [0, 1], y: [22, 0] }, "out");
+  ["#s8t", "#s8sub", "#s8u"].forEach((e) => tw(e, 66.75, .4, { o: [1, 0] }, "lin"));
+
+  /* ---------- 9. Where to start: 67.2 to 72.1 ---------- */
+  scene("#s9", 67.2, 72.1);
+  wipeIn("#s9", 67.2, .7);
+  tw("#s9kick", 67.7, .5, { o: [0, 1] }, "lin"); tw("#s9kick i", 67.7, .7, { sx: [0, 1] }, "out4");
+  reveal("#s9t", 67.8, { st: .1 });
+  tw("#s9url", 68.7, .6, { o: [0, 1], y: [24, 0] }, "out4");
+  tw("#s9priv", 69.1, .6, { o: [0, 1] }, "lin");
+  tw("#s9card", 67.75, 1.0, { y: [620, 0], r: [3, 0] }, "out5"); tw("#s9card", 67.75, .3, { o: [0, 1] }, "lin");
+  ["#h1", "#h2", "#h3"].forEach((h, i) => {
+    const t = 68.5 + i * .5;
+    tw($(h).querySelector(".t"), t, .45, { o: [0, 1], x: [-18, 0] }, "out");
+    tw($(h).querySelector(".pill"), t + .3, .45, { s: [.5, 1] }, "back"); tw($(h).querySelector(".pill"), t + .3, .2, { o: [0, 1] }, "lin");
+  });
+  tw("#s9sum", 70.3, .5, { o: [0, 1], y: [14, 0] }, "out");
+  tw("#s9il", 68.6, .5, { o: [0, 1] }, "lin");
+
+  /* ---------- 10. Close: 72.1 to 82 ---------- */
+  scene("#s10", 72.1, DURATION + 1);
+  const band = $("#band"), BW = 2500;
+  fn(71.65, .95, (p, t) => {
+    if (t < 71.65 || t > 72.6) { band.style.display = "none"; return; }
+    band.style.display = "block";
+    const x = lerp(-(BW + SL + 20), W + 20, p);
+    band.style.clipPath = `polygon(${x + SL}px 0, ${x + SL + BW}px 0, ${x + BW}px 100%, ${x}px 100%)`;
+  }, "io");
+  tw("#s10pan", 72.1, 9.9, { s: [1.1, 1.0] }, "lin");
+  tw("#s10n", 72.6, 1.2, { cl: [50, 0], cr: [50, 0] }, "io"); tw("#s10n", 0, 0, { o: [1, 1] });
+  tw("#s10name", 72.6, 9.4, { s: [1.04, 1] }, "out");
+  tw("#s10r1", 73.4, .7, { sx: [0, 1] }, "out4"); tw("#s10r2", 73.4, .7, { sx: [0, 1] }, "out4");
+  tw("#s10adv", 73.5, .7, { o: [0, 1] }, "lin");
+  $("#s10tag").style.opacity = 1; reveal("#s10tag", 74.3, { st: .09 });
+  tw("#s10url", 75.6, .7, { o: [0, 1], y: [16, 0] }, "out");
+
+  /* Slow drift of the gold light behind every scene, so no frame is completely still. */
+  for (const sc of E.scenes) { const g = sc.el.querySelector(".glow"); if (g && g.id !== "g1") tw(g, sc.t0, Math.min(sc.t1, DURATION) - sc.t0, { x: [-50, 50], s: [1, 1.1] }, "lin"); }
+
+  /* Fine static grain: keeps the dark gradients from banding once the film is compressed. Seeded, so every render is identical. */
+  const cv = document.createElement("canvas"); cv.width = cv.height = 256;
+  const cx = cv.getContext("2d"), im = cx.createImageData(256, 256); let seed = 20261207;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.floor(rnd() * 256); im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  cx.putImageData(im, 0, 0); $("#grain").style.backgroundImage = `url(${cv.toDataURL()})`;
+
+  for (const tr of E.tracks.values()) for (const k in tr) tr[k].sort((a, b) => a.t0 - b.t0 || 0);
+}
+
+window.seek = seek;
+window.DURATION = DURATION;
+const FACES = ['500 20px "Fraunces"', '600 20px "Fraunces"', 'italic 500 20px "Fraunces"', '400 20px "Inter"', '500 20px "Inter"', '600 20px "Inter"', '600 20px "Cormorant Garamond"', '600 20px "Manrope"'];
+window.ready = Promise.all(FACES.map((f) => document.fonts.load(f))).then(() => document.fonts.ready).then(() => Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))).concat([...document.images].map((i) => i.decode().catch(() => null))))).then(() => {
+  build();
+  const q = new URLSearchParams(location.search);
+  if (q.has("play")) { const t0 = performance.now() - (parseFloat(q.get("t")) || 0) * 1000; (function loop() { const t = (performance.now() - t0) / 1000; seek(Math.min(t, DURATION)); if (t < DURATION) requestAnimationFrame(loop); })(); }
+  else seek(parseFloat(q.get("t")) || 0);
+  return true;
+});
+</script>
+</body>
+</html>
