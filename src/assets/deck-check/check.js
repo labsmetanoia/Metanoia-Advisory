@@ -15,9 +15,12 @@ function say(text, error = false) { status.textContent = text; status.classList.
 function state(s) { drop.dataset.state = s; }
 
 // The three to show: the most serious first, and among equals one from each pillar before a second from the same one.
+// Among findings of the same weight, one that points at a single page a reader can open and see (hidden text, a page in the
+// other language, a draft marker, two figures that disagree) goes before a count of a habit (no source lines, title sizes).
+const POINTED = new Set(["mismatch", "hidden-text", "draft-marks", "language"]);
 function firstThree(findings) {
   const left = findings.slice(), out = [], used = {};
-  while (out.length < 3 && left.length) { let best = 0, score = Infinity; left.forEach((f, i) => { const s = RANK[f.severity] * 10 + (used[f.pillar] || 0); if (s < score) { score = s; best = i; } }); const [f] = left.splice(best, 1); used[f.pillar] = (used[f.pillar] || 0) + 1; out.push(f); }
+  while (out.length < 3 && left.length) { let best = 0, score = Infinity; left.forEach((f, i) => { const s = RANK[f.severity] * 10 + (used[f.pillar] || 0) - (POINTED.has(f.code) ? 3 : 0); if (s < score) { score = s; best = i; } }); const [f] = left.splice(best, 1); used[f.pillar] = (used[f.pillar] || 0) + 1; out.push(f); }
   return out;
 }
 

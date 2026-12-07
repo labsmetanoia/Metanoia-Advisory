@@ -3,11 +3,11 @@
 //   design     "Executive-grade design": one typographic system, one grid, nothing left over from drafting
 //   numbers    "Numbers that match": every figure agrees with every other mention of it and with its own arithmetic
 // Each finding names the slides and shapes it concerns so the reader can go straight to them.
-import { detectLanguage, collectFacts, metricGroups, arithmeticChecks, headlineChecks, PERIOD } from "./numbers.js";
+import { detectLanguage, collectFacts, metricGroups, arithmeticChecks, headlineChecks, sameValue, PERIOD } from "./numbers.js";
 
 const VERB_EN = /\b(driven|supported|boosted|offset|sustained|maintained|remained|declined|increased|decreased|expanded|contracted|recorded|posted|achieved|delivered|outgrew|beat|missed|surpassed|widened|narrowed|accelerated|slowed|is|are|was|were|be|been|has|have|had|will|would|can|could|should|must|may|does|do|did|needs?|requires?|shows?|drives?|delivers?|remains?|becomes?|grows?|grew|rose|rises?|fell|falls?|leads?|led|gives?|takes?|makes?|keeps?|puts?|holds?|wins?|won|lost|loses?|cuts?|adds?|pays?|costs?|saves?|doubles?|triples?|halves|exceeds?|outperforms?|lags?|depends?|comes?|came|accounts?|represents?|supplied|supplies|recovered|reached|carry|carries|means?|lets?|allows?|enables?|turns?|moves?|shifts?|held|stood|stands?|stays?|sits?|kept|built|sold|bought|brought|brings?|made|took|gave|went|saw|beat|met|spent|paid|ran|began|begins?|broke|drove|shrank|shrinks?|slid|sank|continues?|improves?|expands?|generates?|creates?|reduces?|raises?|lowers?|reflects?|provides?|outpaces?|outstrips?|offsets?|overtook|overtakes?|outgrew|underperforms?|slows?|accelerates?|stabili[sz]es?|widens?|narrows?)\b|\S\s+\w{3,}ed\b/i;   // "-ed" counts unless it opens the title ("Proposed structure"); "-ing" nouns (pricing, storytelling) do not
 const VERB_ID = /\b(adalah|akan|telah|sudah|dapat|harus|perlu|naik|turun|tumbuh|tetap|menjadi|memiliki|menunjukkan|mendorong|memberikan|menghasilkan|mencapai|menurun|meningkat|butuh|ada|merupakan)\b|\b(me|mem|men|meng|ber|di|ter)[a-z]{4,}\b/i;
-const EXEMPT = /^(executive summary|ringkasan eksekutif|key messages?|pesan utama|next steps?|langkah (selanjutnya|berikutnya)|agenda|contents?|table of contents|appendix|appendices|lampiran|daftar isi|thank you|thanks|terima kasih|q\s?&\s?a|questions\??|disclaimer|important notice|glossary|contact|kontak|backup|back-up)\b/i;
+const EXEMPT = /^(executive summary|ringkasan eksekutif|key messages?|pesan utama|next steps?|langkah (selanjutnya|berikutnya)|agenda|contents?|table of contents?|appendix|appendices|lampiran|daftar isi|thank you|thanks|terima kasih|q\s?&\s?a|questions\??|disclaimer|important notice|glossary|contact|kontak|backup|back-up)\b/i;
 const DRAFT = /\b(lorem ipsum|tbd|tbc|to be (?:confirmed|determined|updated)|placeholder|xx+%?|x\.x+|\?\?+|insert (?:text|chart|image|logo|here)|click to (?:add|edit)|klik untuk|dummy|sample text|update (?:this|number|figure)|check (?:this|number|figure)|\[[^\]]{0,40}\])/i;
 // nouns, adjectives and prepositions that begin like a prefixed verb: "Laba Bersih dan Dividen", "Keuangan Berkelanjutan", "Komitmen terhadap ESG"
 const NOT_VERB_ID = /\b(bersih|berita|berkelanjutan|bersama|berbagai|berdasarkan|berikut(nya)?|direksi|direktur|direktorat|dividen|digital(isasi)?|distribusi|divisi|diversifikasi|dinamika|dimensi|disiplin|diskusi|diskon|terhadap|termasuk|tersebut|terutama|tertentu|terbesar|terbaik|tertinggi|terendah|terbaru|terkini|terima|menteri|mengenai|menurut|menengah|menara|mentah|memang)\b/gi;
@@ -25,7 +25,8 @@ export const SUMMARY_RE = /executive summary|ringkasan eksekutif|key messages?|s
 export const ASK_RE = /\b(recommendation|recommend|next steps?|decision|the ask|approval|rekomendasi|langkah (selanjutnya|berikutnya)|keputusan|persetujuan)\b/i;
 
 export function classifyTitle(text, lang) {
-  const t = text.trim(), n = wordCount(t); if (!t) return { kind: "missing", words: 0 };
+  // "(1/2)", "(2 of 3)", "(cont'd)", "(lanjutan)" number the pages of one topic: not a figure, and not part of the title's point
+  const t = text.trim().replace(/\s*[([]\s*(?:\d+\s*(?:\/|of|dari)\s*\d+|cont(?:inued|['’]d)?\.?|lanjutan)\s*[)\]]\s*$/i, ""), n = wordCount(t); if (!t) return { kind: "missing", words: 0 };
   if (EXEMPT.test(t)) return { kind: "exempt", words: n };
   // a period or a year ("9M 2025", "FY26", "2027") dates a title; it is not a finding, so it does not make a title a conclusion
   // "Strategies to improve operations", "Plan to reduce cost", "How to read this page": the verb after "to" names the topic, it does not state a result
@@ -66,12 +67,14 @@ export function audit(deck, options = {}) {
   // the agenda shown again before each section, with nothing else on the page: a divider, however the PDF reader titled it
   const textKey = (s) => [...new Set((s.text.toLowerCase().match(/\p{L}{3,}/gu) || []))].sort().join(" "), keyCount = new Map(); for (const s of live) { const k = textKey(s); keyCount.set(k, (keyCount.get(k) || 0) + 1); }
   const repeated = (s) => plain(s) && s.words >= 3 && s.words <= 40 && keyCount.get(textKey(s)) >= 3;
-  const isCover = (s) => s.index === 1 || repeated(s) || (!s.shapes.some((x) => x.kind === "chart" || x.kind === "table" || (x.kind === "picture" && x.w * x.h < deck.width * deck.height * 0.9 && x.w * x.h > deck.width * deck.height * 0.04)) && s.words <= 12);   // cover and section dividers
+  // a contents or contact page whose heading the PDF reader did not pick out as a title is still that page
+  const headed = (s) => !s.title && plain(s) && EXEMPT.test(s.text.trim().slice(0, 60));
+  const isCover = (s) => s.index === 1 || (versions && versions.some((v) => v.from === s.index)) || repeated(s) || (!s.shapes.some((x) => x.kind === "chart" || x.kind === "table" || (x.kind === "picture" && x.w * x.h < deck.width * deck.height * 0.9 && x.w * x.h > deck.width * deck.height * 0.04)) && s.words <= 12);   // cover and section dividers
   const langOf = (s) => { const d = detectLanguage(s.text); return d.en + d.id >= 4 && d.share >= 0.7 ? d.lang : s.lang; };
   const content = live.filter((s) => !isCover(s) && !boiler(s) && !(s.title && EXEMPT.test(s.title.text)));
 
   /* ---------- structure ---------- */
-  const titles = live.map((s) => ({ s, ...(boiler(s) || repeated(s) ? { kind: "exempt", words: 0 } : s.title ? classifyTitle(s.title.text, langOf(s)) : { kind: "missing", words: 0 }) }));
+  const titles = live.map((s) => ({ s, ...(boiler(s) || repeated(s) || headed(s) ? { kind: "exempt", words: 0 } : s.title ? classifyTitle(s.title.text, langOf(s)) : { kind: "missing", words: 0 }) }));
   for (const t of titles) { t.cover = isCover(t.s); t.s.titleKind = t.cover && t.kind !== "action" ? (t.kind === "missing" ? "missing" : "cover") : t.kind; }
   // a section divider repeats the agenda with the current section highlighted: it has no title of its own and needs none
   const wordSet = (t) => new Set((t.match(/\p{L}{3,}/gu) || []).map((w) => w.toLowerCase())), agendaSets = live.filter((s) => s.title && EXEMPT.test(s.title.text)).map((s) => wordSet(s.text));
@@ -103,12 +106,18 @@ export function audit(deck, options = {}) {
   // on one page are two series of a chart or two rows of a table; the same metric on pages about different segments
   // ("Corporate loans…" and "SME loans…") is two subjects. Both read as a mismatch to a machine and are not one.
   const STOPS = new Set(["the", "a", "an", "our", "we", "in", "of", "and", "for", "to", "on", "at", "by", "with", "its", "their", "total", "key", "new", "yang", "dan", "di", "ke", "dari", "untuk", "pada", "kami", "total"]);
+  // A run of pages titled "Loan detail: corporate loan", "Loan detail: SME loan" … shows the same breakdown once per book:
+  // the subject of each page is what follows the shared heading, in full.
+  const SERIES = /^(.{3,60}?)(?:\s*:\s+|\s+[–—|-]\s+)(\S.*)$/, seriesKey = (t) => { const m = SERIES.exec(t || ""); return m ? m[1].toLowerCase().replace(/\s+/g, " ") : null; }, seriesCount = new Map();
+  for (const s of live) { const k = seriesKey(s.title && s.title.text); if (k) seriesCount.set(k, (seriesCount.get(k) || 0) + 1); }
   const subject = (i) => { const sl = deck.slides.find((x) => x.index === i), t = sl && sl.title ? sl.title.text : ""; if (!t || EXEMPT.test(t) || SUMMARY_RE.test(t)) return null;
+    if (seriesCount.get(seriesKey(t)) >= 2) return SERIES.exec(t)[2].toLowerCase().replace(/\s+/g, " ").trim();
     const w = (t.toLowerCase().match(/\p{L}{2,}/gu) || []).filter((x) => !STOPS.has(x)); return w[0] || null; };
   // the same digits in both language versions ("67.440" on the Indonesian page and on its English twin) are one figure, however each half punctuates numbers
   const sameRaw = (a, b) => a.raw.replace(/\s+/g, "") === b.raw.replace(/\s+/g, "");
-  const comparable = (g) => { const f = g.facts; for (let i = 0; i < f.length; i++) for (let j = i + 1; j < f.length; j++) { const a = f[i], b = f[j]; if (a.slide === b.slide || a.value === b.value || sameRaw(a, b)) continue; const sa = subject(a.slide), sb = subject(b.slide); if (!sa || !sb || sa === sb) return true; } return false; };
-  for (const g of groups.filter((x) => x.status === "mismatch" && comparable(x))) { const slides = [...new Set(g.facts.map((f) => f.slide))]; add("numbers", { code: "mismatch", severity: "high", title: `"${g.label}"${g.periods.length ? ` (${g.periods.join(", ")})` : ""} is shown as ${[...new Set(g.distinct.map((f) => f.raw.replace(/\s+/g, " ")))].join(" and ")}`, detail: g.facts.map((f) => `Slide ${f.slide}: ${f.raw} — ${f.context}`).join("\n"), slides, refs: g.facts.map((f) => ({ slide: f.slide, shapeId: f.shapeId })), group: g }); }
+  // only the figures that truly disagree are reported: within one subject, or against a summary page
+  const clash = (g) => { const f = g.facts, hit = new Set(); for (let i = 0; i < f.length; i++) for (let j = i + 1; j < f.length; j++) { const a = f[i], b = f[j]; if (a.slide === b.slide || sameValue(a, b) || sameRaw(a, b)) continue; const sa = subject(a.slide), sb = subject(b.slide); if (!sa || !sb || sa === sb) { hit.add(a); hit.add(b); } } return f.filter((x) => hit.has(x)); };
+  for (const g of groups.filter((x) => x.status === "mismatch")) { const fs = clash(g); if (!fs.length) continue; const slides = [...new Set(fs.map((f) => f.slide))]; add("numbers", { code: "mismatch", severity: "high", title: `"${g.label}"${g.periods.length ? ` (${g.periods.join(", ")})` : ""} is shown as ${[...new Set(fs.map((f) => f.raw.replace(/\s+/g, " ")))].join(" and ")}`, detail: fs.map((f) => `Slide ${f.slide}: ${f.raw} — ${f.context}`).join("\n"), slides, refs: fs.map((f) => ({ slide: f.slide, shapeId: f.shapeId })), group: g }); }
   const prec = groups.filter((x) => x.status === "precision"); if (prec.length) add("numbers", { code: "precision", severity: "low", title: `${prec.length} figure${prec.length > 1 ? "s are" : " is"} shown with different rounding in different places`, detail: prec.slice(0, 8).map((g) => `"${g.label}": ${[...new Set(g.facts.map((f) => `${f.raw} (slide ${f.slide})`))].join(", ")}`).join("\n"), slides: [...new Set(prec.flatMap((g) => g.facts.map((f) => f.slide)))], refs: prec.flatMap((g) => g.facts.map((f) => ({ slide: f.slide, shapeId: f.shapeId }))) });
   for (const f of arithmeticChecks(deck, lang)) add("numbers", f);
   for (const f of headlineChecks(deck, facts)) add("numbers", f);
@@ -142,10 +151,11 @@ export function audit(deck, options = {}) {
     const numbered = content.filter((s) => s.shapes.some((x) => x.role === "slidenum" || x.paras.some((p) => p.runs.some((r) => r.field === "slidenum"))));
     if (numbered.length >= content.length * 0.5 && numbered.length < content.length) { const miss = content.filter((s) => !numbered.includes(s)); add("design", { code: "page-number", severity: "low", title: `${miss.length} slide${miss.length > 1 ? "s have" : " has"} no page number`, detail: `Most slides are numbered; slide${miss.length > 1 ? "s" : ""} ${list(miss.map((s) => s.index))} ${miss.length > 1 ? "are" : "is"} not.`, slides: miss.map((s) => s.index) }); }
   }
-  // titles: one size, one position
+  // titles: one size, one position. In a PDF the title is inferred from the page, so where more than a quarter of the
+  // titles differ the deck has no single title style to hold a page against, and no count is given.
   const tshapes = content.filter((s) => s.title).map((s) => ({ s, sh: s.shapes.find((x) => x.id === s.title.shapeId) })).filter((x) => x.sh && x.sh.hasBox);
   if (tshapes.length >= 4) {
-    const sized = tshapes.filter((x) => x.sh.size); if (sized.length >= 4) { const [ms] = mode(sized.map((x) => x.sh.size)); const off = sized.filter((x) => Math.abs(x.sh.size - ms) > Math.max(1, ms * 0.06)); if (off.length && off.length <= sized.length * 0.5) add("design", { code: "title-size", data: { size: ms }, severity: "medium", title: `Title size changes on ${off.length} slide${off.length > 1 ? "s" : ""}`, detail: `Most titles are ${ms} pt. ${off.map((x) => `Slide ${x.s.index}: ${x.sh.size} pt`).join("; ")}.${deck.kind === "pptx" ? " Usually the text was shrunk to fit: shorten the title instead." : ""}`, slides: off.map((x) => x.s.index), refs: off.map((x) => ({ slide: x.s.index, shapeId: x.sh.id })) }); }
+    const sized = tshapes.filter((x) => x.sh.size); if (sized.length >= 4) { const [ms] = mode(sized.map((x) => x.sh.size)); const off = sized.filter((x) => Math.abs(x.sh.size - ms) > Math.max(1, ms * 0.06) && !(x.sh.size > ms && plain(x.s) && x.s.words <= 90)); /* a larger heading on a page with little else is a section opener, set large on purpose */ if (off.length && off.length <= sized.length * (deck.kind === "pdf" ? 0.25 : 0.5)) add("design", { code: "title-size", data: { size: ms }, severity: "medium", title: `Title size changes on ${off.length} slide${off.length > 1 ? "s" : ""}`, detail: `Most titles are ${ms} pt. ${off.map((x) => `Slide ${x.s.index}: ${x.sh.size} pt`).join("; ")}.${deck.kind === "pptx" ? " Usually the text was shrunk to fit: shorten the title instead." : ""}`, slides: off.map((x) => x.s.index), refs: off.map((x) => ({ slide: x.s.index, shapeId: x.sh.id })) }); }
     const q = (v) => Math.round(v / (deck.width * 0.006)); const [mx] = mode(tshapes.map((x) => q(x.sh.x))), [my] = mode(tshapes.map((x) => q(x.sh.y)));
     const jump = tshapes.filter((x) => Math.abs(q(x.sh.x) - mx) > 2 || Math.abs(q(x.sh.y) - my) > 2); if (jump.length && jump.length <= tshapes.length * 0.4) add("design", { code: "title-position", severity: "low", title: `The title jumps position on ${jump.length} slide${jump.length > 1 ? "s" : ""}`, detail: `On most slides the title starts at the same point. On slide${jump.length > 1 ? "s" : ""} ${list(jump.map((x) => x.s.index))} it sits elsewhere, which shows as a flicker when paging through.`, slides: jump.map((x) => x.s.index), refs: jump.map((x) => ({ slide: x.s.index, shapeId: x.sh.id })) });
   }

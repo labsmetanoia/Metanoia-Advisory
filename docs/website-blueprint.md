@@ -1174,3 +1174,15 @@ What the site now does:
 - **Social links.** `site.config.json` has `linkedin` and `instagram`. When filled, each shows in the footer and both go into the organisation's `sameAs` in the structured data (`site.sameAs`).
 
 Still to do by the founder: register the site in Bing Webmaster Tools (import from Google Search Console), confirm the sitemap, request indexing of the main pages, and optionally put the Bing verification code in `searchConsole.bing`.
+
+## 79. AI rule, zero-cost rule, and the deck check goes live (7 December 2026)
+
+Local tools 1.23.0.
+
+| Area | What changed |
+| --- | --- |
+| When AI may be used | One rule, written the same way in the standard terms (`tools/magic-layers/app/js/proposals/terms.js`), the privacy policy and FAQ (`content/pages/legal.json`, `faq.json`), the express service page and the playbook (section 10): never on unpublished results or other inside information; on other client material only with written consent, through a business service under a data-processing agreement; freely on published material. A person reviews everything |
+| Zero-cost rule | Playbook section 11 lists every service and what would make it chargeable. `scripts/check-costs.mjs` runs at the end of every build and warns if uploads, the portal, Plausible or an AI key are switched on |
+| Deck Auditor, from real decks | Run on 17 published decks from four listed companies (two banks, two miners; 826 pages, PDF). False alarms fixed in `app/js/audit/checks.js`, `numbers.js` and `pdfdeck.js`, each with a test in `test/real-deck-lessons.mjs`: two language versions in one file; disclaimer, closing, contents and contact pages; the agenda repeated before each section; topic titles with a verb-like word; "(1/2)" read as a figure; one breakdown shown once per book under a shared heading ("Loan detail: …"); a section opener's larger heading and the second version's cover read as a change of title size; text hidden under a picture read as visible. New finding: `hidden-text` |
+| Free deck check | `tools.deckCheck` is `live`. On the built page all 17 decks were read in under five seconds each with no script errors and no request leaving the browser. The three findings shown now put a finding that points at one page (hidden text, a page in the other language, a draft marker, two figures that disagree) before a count of a habit of the same weight (`src/assets/deck-check/check.js`) |
+| Not covered | No PowerPoint file from a real company has been through the Auditor. "No source line" and "more than 150 words" were counted, not checked page by page. The disclosure calendar stays in preview until each rule is read in the regulation |

@@ -67,3 +67,25 @@ export function repeatedAgendaDeck(finishDeck) {
   ].map((shapes, i) => ({ index: i + 1, hidden: false, background: "#FFFFFF", layoutName: "", shapes }));
   return finishDeck({ name: "agenda.pdf", kind: "pdf", width: W, height: H, theme: { major: null, minor: null, colors: {} }, slides });
 }
+// A bank's appendix: the same breakdown shown once per loan book, under a shared heading ("Loan detail: …"). The shares differ
+// from page to page because the books differ. Two pages about the same book that disagree are still a mismatch.
+// Also a contents page and a contact page whose heading sits mid-page, so the PDF reader finds no title.
+export function loanBookDeck(finishDeck) {
+  let n = 0; const W = 960, H = 540;
+  const text = (t, size, y, x = 60) => ({ id: `b${++n}`, name: "", kind: "text", role: "other", placeholder: false, x, y, w: 800, h: size * 1.3, hasBox: true, paras: [{ text: t, level: 0, bullet: false, runs: [{ text: t, size, font: null, bold: false, italic: false, color: null }] }] });
+  const book = (name, a, b, c) => [text(`2Q26 Loan detail: ${name}`, 28, 20), text(`${a}% were Rupiah loan`, 16, 160), text(`${b}% were loan for Consumption purpose`, 16, 200), text(`${c}% came from Micro & Payroll segment`, 16, 240), text("The rest of the book is spread across the other segments of the bank.", 14, 300)];
+  const untitled = (t) => [{ ...text(t, 14, 250, 80), w: 300 }, { ...text(t.split(" ").slice(0, 3).join(" "), 14, 230, 80), w: 300 }].slice(0, 1);
+  const slides = [
+    [text("Analyst Presentation 2Q 2026", 40, 200)],
+    untitled("Table of Content 01 Management Highlights 05 02 Financial and Operational Performance 20 03 Loan detail by book 30 04 Appendix 40"),
+    [text("Loans grew 11% as corporate demand held through the quarter", 28, 20), text("Corporate and commercial lending led the growth of the quarter while consumer lending was steady.", 16, 200)],
+    book("downgrades to NPL", "97.9", "57.4", "40.0"), book("downgrades to category 2", "98.8", "40.0", "43.6"), book("corporate loan", "81.4", "17.6", "33.4"), book("SME loan", "99.9", "55.2", "51.8"),
+    book("corporate loan", "81.4", "19.2", "33.4"),
+    untitled("Contact Information Investor Relations Tel 021 5550 0100 Corporate Secretary Tel 021 5550 0101 PT Contoh Tbk Menara Contoh Jakarta"),
+    // a section opener: a larger heading, a short paragraph and a photograph
+    [text("3. Loan detail by book", 44, 180), text("The pages that follow show each loan book in turn: its currency, its purpose and the segments it came from, at the end of the quarter.", 16, 260), { id: `b${++n}`, name: "Picture", kind: "picture", role: "other", placeholder: false, x: 560, y: 60, w: 360, h: 420, hasBox: true, paras: [] }],
+    // a title shrunk to fit
+    [text("Deposits grew 9% and the share of current and savings accounts rose again in the quarter", 21, 20), text("Current and savings accounts made up a larger share of deposits than a year earlier while time deposits were flat.", 16, 200)],
+  ].map((shapes, i) => ({ index: i + 1, hidden: false, background: "#FFFFFF", layoutName: "", shapes }));
+  return finishDeck({ name: "loan-books.pdf", kind: "pdf", width: W, height: H, theme: { major: null, minor: null, colors: {} }, slides });
+}

@@ -130,7 +130,11 @@ The sample reports on the site (`src/root/downloads/deck-audit-sample-en.pdf` an
 
 Address: `/en/strategic-storytelling/deck-check/` (Indonesian: `/id/storytelling-strategis/cek-dek/`). A visitor drops a deck and sees the counts and the first three findings; the deck never leaves their browser. It uses the same rules as the Deck Auditor, so a rule fixed in the tool is fixed on the site at the next deploy.
 
-It is published as a preview: the address works, but nothing links to it and search engines are told not to index it. Before making it public, drop five or more real decks on it and read the three findings each time. If they are right, set `tools.deckCheck` to `"live"` in `site.config.json`; the Deck Audit page and the footer then link to it. Set it to `"off"` to remove the page.
+It is live since 7 December 2026: the Deck Audit page and the footer link to it and search engines may index it. Before the switch it was run on 17 published decks from four listed companies (826 pages, PDF), and every kind of false alarm found was fixed and turned into a test. To take it back out of view, set `tools.deckCheck` in `site.config.json` to `"preview"` (the address still works, but nothing links to it and it is not indexed) or `"off"` (the page is removed).
+
+What that run does not cover: no PowerPoint file from a real company has been through it yet, and the four companies are two banks and two miners. When a visitor or a client reports a wrong finding, treat it as the next test case.
+
+Among findings of the same weight, the page shows first the ones that point at a single page a reader can open and see (hidden text, a page in the other language, a draft marker, two figures that disagree), then counts of a habit (no source lines, title sizes).
 
 If a finding is wrong on a real deck, note the slide and the wording and pass it on: the fix goes into `tools/magic-layers/app/js/audit/` and reaches both the tool and the site.
 
