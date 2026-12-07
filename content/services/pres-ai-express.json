@@ -43,8 +43,8 @@
       "id": "Formulir brief terstruktur dan unggahan aman"
     },
     {
-      "en": "AI-assisted storyline, layout and chart drafting inside your template, within the firm's own tenancy",
-      "id": "Penyusunan alur cerita, tata letak, dan grafik berbantuan AI di dalam templat Anda, di lingkungan firma sendiri"
+      "en": "AI-assisted storyline, layout and chart drafting inside your template, with your written consent and through a business AI service under a data-processing agreement",
+      "id": "Penyusunan alur cerita, tata letak, dan grafik berbantuan AI di dalam templat Anda, dengan persetujuan tertulis Anda dan melalui layanan AI bisnis yang terikat perjanjian pemrosesan data"
     },
     {
       "en": "Review of every page by a senior designer; numbers checked against your source",
@@ -64,8 +64,8 @@
     "id": "Hitungan jam, bukan hari: hari kerja yang sama untuk brief yang diterima pagi hari (waktu Jakarta)"
   },
   "how": {
-    "en": "What stays human: the storyline, the numbers and the final review. Client files never enter consumer AI tools; drafting runs inside the firm's own environment. Not used for market disclosure or regulated filings.",
-    "id": "Yang tetap dikerjakan manusia: alur cerita, angka, dan tinjauan akhir. Berkas klien tidak pernah masuk ke alat AI konsumen; penyusunan berjalan di lingkungan firma sendiri. Tidak digunakan untuk keterbukaan pasar atau pelaporan teregulasi."
+    "en": "What stays human: the storyline, the numbers and the final review. AI drafting runs only with your written consent, through a business AI service under a data-processing agreement, never a consumer tool. Not used for unpublished results, market disclosure or regulated filings.",
+    "id": "Yang tetap dikerjakan manusia: alur cerita, angka, dan tinjauan akhir. Penyusunan dengan AI hanya berjalan dengan persetujuan tertulis Anda, melalui layanan AI bisnis yang terikat perjanjian pemrosesan data, tidak pernah melalui alat konsumen. Tidak digunakan untuk kinerja yang belum diumumkan, keterbukaan pasar, atau pelaporan teregulasi."
   },
   "next": {
     "en": "A template system if you do not have one yet, so every express deck starts from your brand; a retainer if the volume is regular.",
@@ -88,8 +88,8 @@
     "id": "Draf berbantuan AI dalam templat Anda, setiap halaman ditinjau desainer senior sebelum sampai kepada Anda."
   },
   "howM": {
-    "en": "The storyline, the numbers and the final review stay human. Client files never enter consumer AI tools. Not used for regulated filings.",
-    "id": "Alur cerita, angka, dan tinjauan akhir tetap dikerjakan manusia. Berkas klien tidak pernah masuk ke alat AI konsumen. Tidak digunakan untuk pelaporan teregulasi."
+    "en": "The storyline, the numbers and the final review stay human. AI only with your written consent, never in consumer tools. Not used for unpublished results or regulated filings.",
+    "id": "Alur cerita, angka, dan tinjauan akhir tetap dikerjakan manusia. AI hanya dengan persetujuan tertulis Anda, tidak pernah di alat konsumen. Tidak digunakan untuk kinerja yang belum diumumkan atau pelaporan teregulasi."
   },
   "nextM": {
     "en": "A template system if you need one; a retainer if the volume is regular.",

@@ -9,6 +9,11 @@ const VERB_EN = /\b(driven|supported|boosted|offset|sustained|maintained|remaine
 const VERB_ID = /\b(adalah|akan|telah|sudah|dapat|harus|perlu|naik|turun|tumbuh|tetap|menjadi|memiliki|menunjukkan|mendorong|memberikan|menghasilkan|mencapai|menurun|meningkat|butuh|ada|merupakan)\b|\b(me|mem|men|meng|ber|di|ter)[a-z]{4,}\b/i;
 const EXEMPT = /^(executive summary|ringkasan eksekutif|key messages?|pesan utama|next steps?|langkah (selanjutnya|berikutnya)|agenda|contents?|table of contents|appendix|appendices|lampiran|daftar isi|thank you|thanks|terima kasih|q\s?&\s?a|questions\??|disclaimer|important notice|glossary|contact|kontak|backup|back-up)\b/i;
 const DRAFT = /\b(lorem ipsum|tbd|tbc|to be (?:confirmed|determined|updated)|placeholder|xx+%?|x\.x+|\?\?+|insert (?:text|chart|image|logo|here)|click to (?:add|edit)|klik untuk|dummy|sample text|update (?:this|number|figure)|check (?:this|number|figure)|\[[^\]]{0,40}\])/i;
+// nouns, adjectives and prepositions that begin like a prefixed verb: "Laba Bersih dan Dividen", "Keuangan Berkelanjutan", "Komitmen terhadap ESG"
+const NOT_VERB_ID = /\b(bersih|berita|berkelanjutan|bersama|berbagai|berdasarkan|berikut(nya)?|direksi|direktur|direktorat|dividen|digital(isasi)?|distribusi|divisi|diversifikasi|dinamika|dimensi|disiplin|diskusi|diskon|terhadap|termasuk|tersebut|terutama|tertentu|terbesar|terbaik|tertinggi|terendah|terbaru|terkini|terima|menteri|mengenai|menurut|menengah|menara|mentah|memang)\b/gi;
+const PLAN_NOUN = /^(strateg(y|ies)|plans?|steps?|ways?|initiatives?|efforts?|measures?|actions?|roadmap|program(me)?s?|priorit(y|ies)|how|what|where|when)\b/i;
+// pages every investor deck carries and nobody reads for a message: the disclaimer and the closing page
+const BOILER = /\bdisclaimer\b|\bpenafian\b|forward[- ]looking statements?|pernyataan berwawasan ke depan/i, CLOSING = /\b(thank you|terima kasih)\b/i;
 const SOURCE = /^\s*(sources?|sumber|note|notes|catatan|keterangan)\s*[:.]/im;
 const mode = (arr) => { const m = new Map(); for (const v of arr) m.set(v, (m.get(v) || 0) + 1); return [...m.entries()].sort((a, b) => b[1] - a[1])[0]; };
 const pct = (n, d) => (d ? Math.round((n / d) * 100) : 0);
@@ -23,11 +28,27 @@ export function classifyTitle(text, lang) {
   const t = text.trim(), n = wordCount(t); if (!t) return { kind: "missing", words: 0 };
   if (EXEMPT.test(t)) return { kind: "exempt", words: n };
   // a period or a year ("9M 2025", "FY26", "2027") dates a title; it is not a finding, so it does not make a title a conclusion
-  const verb = (lang === "id" ? VERB_ID : VERB_EN).test(t), figure = /\d/.test(t.replace(/\b\d{1,2}\s+\p{L}{3,9}\.?\s+(?:19|20)\d{2}\b/gu, " ").replace(new RegExp(PERIOD.source, "gi"), " ").replace(/\b(?:19|20)\d{2}\b/g, " "));
+  // "Strategies to improve operations", "Plan to reduce cost", "How to read this page": the verb after "to" names the topic, it does not state a result
+  const tv = lang !== "id" && PLAN_NOUN.test(t) ? t.replace(/\bto\s+\w+/gi, " ") : t;
+  const verb = lang === "id" ? VERB_ID.test(tv.replace(NOT_VERB_ID, " ")) : VERB_EN.test(tv), figure = /\d/.test(t.replace(/\b\d{1,2}\s+\p{L}{3,9}\.?\s+(?:19|20)\d{2}\b/gu, " ").replace(new RegExp(PERIOD.source, "gi"), " ").replace(/\b(?:19|20)\d{2}\b/g, " "));
   if (n >= 6 && (verb || figure)) return { kind: "action", words: n };
   if (n >= 5 && figure) return { kind: "action", words: n };   // "SME loans: 5.7% YoY growth" states its finding
   if (n >= 4 && verb) return { kind: "action", words: n };
   return { kind: n <= 5 ? "label" : "topic", words: n };
+}
+
+// Two language versions in one file: a point where the pages before it read as one language and the pages after it as the other,
+// with both parts a real share of the deck. Pages too short to tell (covers, dividers, charts) do not count either way.
+export function languageVersions(slides) {
+  const sure = slides.map((s) => { const d = detectLanguage(s.text); return d.en + d.id >= 6 && d.share >= 0.7 ? d.lang : null; }), n = slides.length;
+  if (sure.filter(Boolean).length < 8) return null;
+  let best = null;
+  for (let k = Math.ceil(n * 0.35); k <= Math.floor(n * 0.65); k++) for (const a of ["id", "en"]) {
+    let first = 0, second = 0, wrong = 0; sure.forEach((l, i) => { if (!l) return; if (i < k) { if (l === a) first++; else wrong++; } else if (l !== a) second++; else wrong++; });
+    if (first < 3 || second < 3 || wrong > (first + second) * 0.15) continue;
+    const c = { k, a, wrong, off: Math.abs(k - n / 2) }; if (!best || c.wrong < best.wrong || (c.wrong === best.wrong && c.off < best.off)) best = c;
+  }
+  return best ? [{ lang: best.a, from: slides[0].index, to: slides[best.k - 1].index }, { lang: best.a === "id" ? "en" : "id", from: slides[best.k].index, to: slides[n - 1].index }] : null;
 }
 
 export function audit(deck, options = {}) {
@@ -36,12 +57,21 @@ export function audit(deck, options = {}) {
   const document = deck.height > deck.width * 1.05;   // portrait pages are a report, not slides: density and type-size rules for slides do not apply
   const lang = detectLanguage(deck.slides.map((s) => s.text).join("\n")).lang; deck.lang = lang;
   const live = deck.slides.filter((s) => !s.hidden), n = live.length;
-  const isCover = (s) => s.index === 1 || (!s.shapes.some((x) => x.kind === "chart" || x.kind === "table" || (x.kind === "picture" && x.w * x.h < deck.width * deck.height * 0.9 && x.w * x.h > deck.width * deck.height * 0.04)) && s.words <= 12);   // cover and section dividers
-  const langOf = (s) => { const d = detectLanguage(s.text); return d.en + d.id >= 4 && d.share >= 0.7 ? d.lang : lang; };
-  const content = live.filter((s) => !isCover(s) && !(s.title && EXEMPT.test(s.title.text)));
+  // Two language versions in one file (the Indonesian pages, then the same pages in English, or the reverse): common in listed companies' decks.
+  // Each half is then read in its own language: titles, number formats, repeated titles and "a page in the other language".
+  const versions = languageVersions(deck.slides); deck.versions = versions;
+  for (const s of deck.slides) { const v = versions && versions.find((x) => s.index >= x.from && s.index <= x.to); s.lang = v ? v.lang : lang; s.version = v ? versions.indexOf(v) : 0; }
+  const plain = (s) => !s.shapes.some((x) => x.kind === "chart" || x.kind === "table");
+  const boiler = (s) => plain(s) && (BOILER.test(s.text.slice(0, 500)) || (s.words <= 80 && CLOSING.test(s.text.slice(0, 200))));
+  // the agenda shown again before each section, with nothing else on the page: a divider, however the PDF reader titled it
+  const textKey = (s) => [...new Set((s.text.toLowerCase().match(/\p{L}{3,}/gu) || []))].sort().join(" "), keyCount = new Map(); for (const s of live) { const k = textKey(s); keyCount.set(k, (keyCount.get(k) || 0) + 1); }
+  const repeated = (s) => plain(s) && s.words >= 3 && s.words <= 40 && keyCount.get(textKey(s)) >= 3;
+  const isCover = (s) => s.index === 1 || repeated(s) || (!s.shapes.some((x) => x.kind === "chart" || x.kind === "table" || (x.kind === "picture" && x.w * x.h < deck.width * deck.height * 0.9 && x.w * x.h > deck.width * deck.height * 0.04)) && s.words <= 12);   // cover and section dividers
+  const langOf = (s) => { const d = detectLanguage(s.text); return d.en + d.id >= 4 && d.share >= 0.7 ? d.lang : s.lang; };
+  const content = live.filter((s) => !isCover(s) && !boiler(s) && !(s.title && EXEMPT.test(s.title.text)));
 
   /* ---------- structure ---------- */
-  const titles = live.map((s) => ({ s, ...(s.title ? classifyTitle(s.title.text, langOf(s)) : { kind: "missing", words: 0 }) }));
+  const titles = live.map((s) => ({ s, ...(boiler(s) || repeated(s) ? { kind: "exempt", words: 0 } : s.title ? classifyTitle(s.title.text, langOf(s)) : { kind: "missing", words: 0 }) }));
   for (const t of titles) { t.cover = isCover(t.s); t.s.titleKind = t.cover && t.kind !== "action" ? (t.kind === "missing" ? "missing" : "cover") : t.kind; }
   // a section divider repeats the agenda with the current section highlighted: it has no title of its own and needs none
   const wordSet = (t) => new Set((t.match(/\p{L}{3,}/gu) || []).map((w) => w.toLowerCase())), agendaSets = live.filter((s) => s.title && EXEMPT.test(s.title.text)).map((s) => wordSet(s.text));
@@ -51,10 +81,10 @@ export function audit(deck, options = {}) {
   if (labels.length) add("structure", { code: "label-titles", severity: labels.length > content.length * 0.4 ? "high" : "medium", title: `${labels.length} slide${labels.length > 1 ? "s have" : " has"} a label where a conclusion should be`, detail: `An action title is a full sentence that states what the page proves. These titles name a topic instead: ${labels.slice(0, 6).map((t) => `"${t.s.title.text.slice(0, 60)}" (${t.s.index})`).join("; ")}${labels.length > 6 ? "; …" : ""}.`, slides: labels.map((t) => t.s.index), refs: labels.map((t) => ({ slide: t.s.index, shapeId: t.s.title.shapeId })) });
   if (missing.length) add("structure", { code: "no-title", severity: "high", title: `${missing.length} slide${missing.length > 1 ? "s have" : " has"} no title`, detail: `A reader skimming the deck by its titles loses the thread on slide${missing.length > 1 ? "s" : ""} ${list(missing.map((t) => t.s.index))}.`, slides: missing.map((t) => t.s.index) });
   const long = titles.filter((t) => t.words > 24); if (long.length) add("structure", { code: "long-title", severity: "low", title: `${long.length} title${long.length > 1 ? "s run" : " runs"} past two lines`, detail: `Titles over about 24 words stop being read as one thought: slide${long.length > 1 ? "s" : ""} ${list(long.map((t) => t.s.index))}.`, slides: long.map((t) => t.s.index), refs: long.map((t) => ({ slide: t.s.index, shapeId: t.s.title.shapeId })) });
-  const seen = new Map(); for (const t of titles) if (t.s.title && !t.cover && t.kind !== "exempt") { const k = t.s.title.text.toLowerCase().replace(/\s+/g, " ").replace(/\s*\(?(cont(inued|'d|\.)?|lanjutan|\d+\/\d+)\)?$/i, ""); if (!seen.has(k)) seen.set(k, []); seen.get(k).push(t.s.index); }
+  const seen = new Map(); for (const t of titles) if (t.s.title && !t.cover && t.kind !== "exempt") { const k = t.s.title.text.toLowerCase().replace(/\s+/g, " ").replace(/\s*\(?(cont(inued|'d|\.)?|lanjutan|\d+\/\d+)\)?$/i, ""); const kv = `${t.s.version}|${k}`; if (!seen.has(kv)) seen.set(kv, []); seen.get(kv).push(t.s.index); }
   const CONT = /\s*\(?(cont(inued|'d|\.)?|lanjutan|\d+\/\d+)\)?$/i, contAt = new Set(titles.filter((t) => t.s.title && CONT.test(t.s.title.text.trim())).map((t) => t.s.index));
   // "(1/2)", "(cont.)", "(lanjutan)": the deck says the pages continue one point, which is not a repeated title
-  for (const [k, where] of seen) if (where.length > 1 && where.filter((i) => contAt.has(i)).length < where.length - 1) add("structure", { code: "duplicate-title", severity: "medium", title: `The same title is used on ${where.length} slides`, detail: `"${k.slice(0, 90)}" appears on slides ${list(where)}. Each page should make its own point; if it is one argument over several pages, say what each adds.`, slides: where });
+  for (const [kv, where] of seen) { const k = kv.slice(kv.indexOf("|") + 1); if (where.length > 1 && where.filter((i) => contAt.has(i)).length < where.length - 1) add("structure", { code: "duplicate-title", severity: "medium", title: `The same title is used on ${where.length} slides`, detail: `"${k.slice(0, 90)}" appears on slides ${list(where)}. Each page should make its own point; if it is one argument over several pages, say what each adds.`, slides: where }); }
   if (n >= 8) {
     const front = live.slice(0, 4).some((s) => SUMMARY_RE.test((s.title && s.title.text) || s.text.slice(0, 80)));
     if (!front) add("structure", { code: "no-summary", severity: "medium", title: "No executive summary in the first pages", detail: "A senior reader should be able to stop after page two or three with the answer. No page near the front is titled as a summary or key messages.", slides: [] });
@@ -62,8 +92,10 @@ export function audit(deck, options = {}) {
     if (!ask) add("structure", { code: "no-ask", severity: "low", title: "No page states the decision or next steps", detail: "None of the titles names a recommendation, a decision or next steps. If the deck asks for something, give the request its own page.", slides: [] });
   }
   const prose = (s) => s.textWords ?? s.words, dense = document ? [] : content.filter((s) => prose(s) > 150); if (dense.length) add("structure", { code: "dense", severity: "low", title: `${dense.length} slide${dense.length > 1 ? "s carry" : " carries"} more than 150 words`, detail: `Slide${dense.length > 1 ? "s" : ""} ${dense.map((s) => `${s.index} (${prose(s)})`).join(", ")}. Past that, a page is read as a document, not presented. Split it or move detail to an appendix.`, slides: dense.map((s) => s.index) });
-  const foreign = content.map((s) => ({ s, d: detectLanguage(s.text) })).filter((x) => x.d.en + x.d.id >= 6 && x.d.lang !== lang && x.d.share >= 0.7);
-  if (foreign.length) add("structure", { code: "language", severity: "medium", title: `${foreign.length} slide${foreign.length > 1 ? "s are" : " is"} in ${lang === "en" ? "Indonesian" : "English"} in ${lang === "en" ? "an English" : "an Indonesian"} deck`, detail: `Slide${foreign.length > 1 ? "s" : ""} ${list(foreign.map((x) => x.s.index))}. Check that this is intended and not a page left over from the other language version.`, slides: foreign.map((x) => x.s.index) });
+  const foreign = content.map((s) => ({ s, d: detectLanguage(s.text) })).filter((x) => x.d.en + x.d.id >= 6 && x.d.lang !== x.s.lang && x.d.share >= 0.7);
+  const other = (l) => (l === "en" ? "Indonesian" : "English");
+  if (foreign.length && !versions) add("structure", { code: "language", severity: "medium", title: `${foreign.length} slide${foreign.length > 1 ? "s are" : " is"} in ${other(lang)} in ${lang === "en" ? "an English" : "an Indonesian"} deck`, detail: `Slide${foreign.length > 1 ? "s" : ""} ${list(foreign.map((x) => x.s.index))}. Check that this is intended and not a page left over from the other language version.`, slides: foreign.map((x) => x.s.index) });
+  if (foreign.length && versions) add("structure", { code: "language", severity: "medium", title: `${foreign.length} slide${foreign.length > 1 ? "s are" : " is"} in the other language of ${foreign.length > 1 ? "their" : "its"} half of the deck`, detail: `The file holds two versions: ${versions.map((v) => `slides ${v.from} to ${v.to} in ${v.lang === "id" ? "Indonesian" : "English"}`).join(", ")}. Slide${foreign.length > 1 ? "s" : ""} ${list(foreign.map((x) => x.s.index))} ${foreign.length > 1 ? "read" : "reads"} as the other language: a page copied across and not translated.`, slides: foreign.map((x) => x.s.index) });
 
   /* ---------- numbers ---------- */
   const facts = collectFacts(deck, lang), groups = metricGroups(facts);
@@ -73,8 +105,10 @@ export function audit(deck, options = {}) {
   const STOPS = new Set(["the", "a", "an", "our", "we", "in", "of", "and", "for", "to", "on", "at", "by", "with", "its", "their", "total", "key", "new", "yang", "dan", "di", "ke", "dari", "untuk", "pada", "kami", "total"]);
   const subject = (i) => { const sl = deck.slides.find((x) => x.index === i), t = sl && sl.title ? sl.title.text : ""; if (!t || EXEMPT.test(t) || SUMMARY_RE.test(t)) return null;
     const w = (t.toLowerCase().match(/\p{L}{2,}/gu) || []).filter((x) => !STOPS.has(x)); return w[0] || null; };
-  const comparable = (g) => { const f = g.facts; for (let i = 0; i < f.length; i++) for (let j = i + 1; j < f.length; j++) { const a = f[i], b = f[j]; if (a.slide === b.slide || a.value === b.value) continue; const sa = subject(a.slide), sb = subject(b.slide); if (!sa || !sb || sa === sb) return true; } return false; };
-  for (const g of groups.filter((x) => x.status === "mismatch" && comparable(x))) { const slides = [...new Set(g.facts.map((f) => f.slide))]; add("numbers", { code: "mismatch", severity: "high", title: `"${g.label}"${g.periods.length ? ` (${g.periods.join(", ")})` : ""} is shown as ${g.distinct.map((f) => f.raw).join(" and ")}`, detail: g.facts.map((f) => `Slide ${f.slide}: ${f.raw} — ${f.context}`).join("\n"), slides, refs: g.facts.map((f) => ({ slide: f.slide, shapeId: f.shapeId })), group: g }); }
+  // the same digits in both language versions ("67.440" on the Indonesian page and on its English twin) are one figure, however each half punctuates numbers
+  const sameRaw = (a, b) => a.raw.replace(/\s+/g, "") === b.raw.replace(/\s+/g, "");
+  const comparable = (g) => { const f = g.facts; for (let i = 0; i < f.length; i++) for (let j = i + 1; j < f.length; j++) { const a = f[i], b = f[j]; if (a.slide === b.slide || a.value === b.value || sameRaw(a, b)) continue; const sa = subject(a.slide), sb = subject(b.slide); if (!sa || !sb || sa === sb) return true; } return false; };
+  for (const g of groups.filter((x) => x.status === "mismatch" && comparable(x))) { const slides = [...new Set(g.facts.map((f) => f.slide))]; add("numbers", { code: "mismatch", severity: "high", title: `"${g.label}"${g.periods.length ? ` (${g.periods.join(", ")})` : ""} is shown as ${[...new Set(g.distinct.map((f) => f.raw.replace(/\s+/g, " ")))].join(" and ")}`, detail: g.facts.map((f) => `Slide ${f.slide}: ${f.raw} — ${f.context}`).join("\n"), slides, refs: g.facts.map((f) => ({ slide: f.slide, shapeId: f.shapeId })), group: g }); }
   const prec = groups.filter((x) => x.status === "precision"); if (prec.length) add("numbers", { code: "precision", severity: "low", title: `${prec.length} figure${prec.length > 1 ? "s are" : " is"} shown with different rounding in different places`, detail: prec.slice(0, 8).map((g) => `"${g.label}": ${[...new Set(g.facts.map((f) => `${f.raw} (slide ${f.slide})`))].join(", ")}`).join("\n"), slides: [...new Set(prec.flatMap((g) => g.facts.map((f) => f.slide)))], refs: prec.flatMap((g) => g.facts.map((f) => ({ slide: f.slide, shapeId: f.shapeId }))) });
   for (const f of arithmeticChecks(deck, lang)) add("numbers", f);
   for (const f of headlineChecks(deck, facts)) add("numbers", f);
@@ -83,6 +117,9 @@ export function audit(deck, options = {}) {
 
   /* ---------- design ---------- */
   const drafts = []; for (const s of live) for (const sh of s.shapes) { const m = DRAFT.exec(sh.text || ""); if (m) drafts.push({ slide: s.index, shapeId: sh.id, hit: m[0] }); }
+  // text a picture was drawn over (the PDF reader sets it aside): invisible on the page, still found by search or by copying the page
+  const buried = live.filter((s) => s.hiddenText && wordCount(s.hiddenText) >= 4);
+  if (buried.length) add("design", { code: "hidden-text", severity: "medium", title: `Text is hidden under a picture on ${buried.length} slide${buried.length > 1 ? "s" : ""}`, detail: `It cannot be seen on the page, but it is still in the file: anyone can find it by searching or by copying the page. It is usually an earlier version of the slide. ${buried.slice(0, 4).map((s) => `Slide ${s.index}: "${s.hiddenText.slice(0, 140)}${s.hiddenText.length > 140 ? "…" : ""}"`).join(" ")}`, slides: buried.map((s) => s.index) });
   if (drafts.length) add("design", { code: "draft-marks", severity: "high", title: `${drafts.length} draft marker${drafts.length > 1 ? "s are" : " is"} still in the deck`, detail: drafts.slice(0, 10).map((d) => `Slide ${d.slide}: "${d.hit}"`).join("\n"), slides: drafts.map((d) => d.slide), refs: drafts });
   if (deck.kind === "pptx") {
     const empties = live.flatMap((s) => s.shapes.filter((x) => x.emptyPlaceholder && !["slidenum", "date", "footer"].includes(x.role)).map((x) => ({ slide: s.index, shapeId: x.id })));
@@ -122,5 +159,5 @@ export function audit(deck, options = {}) {
 
   const order = { high: 0, medium: 1, low: 2 }; findings.sort((a, b) => order[a.severity] - order[b.severity] || (a.slides[0] || 0) - (b.slides[0] || 0));
   const count = (p) => ({ high: findings.filter((f) => f.pillar === p && f.severity === "high").length, medium: findings.filter((f) => f.pillar === p && f.severity === "medium").length, low: findings.filter((f) => f.pillar === p && f.severity === "low").length });
-  return { findings, facts, groups, lang, document, stats: { slides: n, words: live.reduce((a, s) => a + s.words, 0), figures: facts.length, actionShare, titles: titles.length }, pillars: { structure: count("structure"), design: count("design"), numbers: count("numbers") } };
+  return { findings, facts, groups, lang, versions, document, stats: { slides: n, words: live.reduce((a, s) => a + s.words, 0), figures: facts.length, actionShare, titles: titles.length }, pillars: { structure: count("structure"), design: count("design"), numbers: count("numbers") } };
 }

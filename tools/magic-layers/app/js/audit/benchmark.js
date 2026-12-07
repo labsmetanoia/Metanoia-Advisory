@@ -20,6 +20,7 @@ export const MEASURES = [
   { key: "no-title", pillar: "structure", codes: ["no-title", "long-title"], label: B("A page with no title, or a title past two lines", "Halaman tanpa judul, atau judul lebih dari dua baris") },
   { key: "language", pillar: "structure", codes: ["language"], label: B("Pages left in the other language", "Halaman yang tertinggal dalam bahasa lain") },
   { key: "draft-marks", pillar: "design", codes: ["draft-marks"], label: B("Draft markers left in", "Penanda draf yang tertinggal") },
+  { key: "hidden-text", pillar: "design", codes: ["hidden-text"], label: B("Text hidden under a picture (PDF files)", "Teks tersembunyi di bawah gambar (berkas PDF)") },
   { key: "small-type", pillar: "design", codes: ["small-type"], label: B("Body text too small to read on a shared screen", "Teks isi terlalu kecil untuk dibaca di layar bersama") },
   { key: "title-drift", pillar: "design", codes: ["title-size", "title-position"], label: B("Titles that change size or position", "Judul yang berubah ukuran atau posisi") },
   { key: "off-slide", pillar: "design", codes: ["off-slide", "margin"], label: B("Content past the page edge or the margin", "Konten melewati tepi halaman atau margin") },

@@ -26,7 +26,7 @@ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E3DE
 ins{background:#DDF1DF;text-decoration:none}del{background:#FBE1DC;color:#8a2d20}.fig{font-weight:600}ul{margin:8px 0 0;padding-left:18px}li{margin:3px 0}footer{margin-top:40px;color:#6B6862;font-size:12px;border-top:1px solid #E3DED3;padding-top:12px}
 @media print{body{background:#fff;padding:0}}</style></head><body>
 <div class="k">Deck audit · Metanoia Advisory</div><h1>${esc(deck.name.replace(/\.(pptx|pdf)$/i, ""))}</h1>
-<p class="meta">${today} · ${result.stats.slides} slides · ${result.stats.words.toLocaleString("en")} words · ${result.stats.figures} figures read · ${result.lang === "id" ? "Indonesian" : "English"}${deck.kind === "pdf" ? " · audited from PDF (table, chart-data and typeface checks need the PowerPoint file)" : ""}</p>
+<p class="meta">${today} · ${result.stats.slides} slides · ${result.stats.words.toLocaleString("en")} words · ${result.stats.figures} figures read · ${result.versions ? `two versions in one file (${result.versions.map((v) => `${v.lang === "id" ? "Indonesian" : "English"} ${v.from}–${v.to}`).join(", ")})` : result.lang === "id" ? "Indonesian" : "English"}${deck.kind === "pdf" ? " · audited from PDF (table, chart-data and typeface checks need the PowerPoint file)" : ""}</p>
 <div class="p">${["numbers", "structure", "design"].map((p) => { const fs = open.filter((f) => f.pillar === p), c = (s) => fs.filter((f) => f.severity === s).length; return `<div><b>${PILLAR[p]}</b><strong>${fs.length}</strong><small>${c("high")} to fix · ${c("medium")} to check · ${c("low")} to polish</small></div>`; }).join("")}</div>
 ${sec("numbers")}${sec("structure")}${sec("design")}${aiSec}
 <section><h2>The storyline, read from the titles alone <span>${result.stats.actionShare}% action titles</span></h2><table><tr><th>#</th><th>Title</th><th>Reads as</th></tr>${storyline}</table></section>
@@ -60,6 +60,7 @@ export const ACTIONS = {
   dense: "Split the page, or move detail to an appendix. Keep what the reader needs to decide.",
   language: "Translate the page, or remove it if it was left over from the other language version.",
   "draft-marks": "Replace or remove every draft marker before the deck leaves the building.",
+  "hidden-text": "Delete the text under the picture in the source file and export the PDF again, so that no earlier wording or figure travels with the deck.",
   "empty-placeholder": "Delete the empty placeholders.",
   fonts: "Set all text in the deck's own typefaces.",
   stretched: "Reset each picture's proportions and crop it to fit instead of dragging a side.",

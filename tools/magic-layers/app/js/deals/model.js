@@ -210,7 +210,8 @@ ${body}<footer>${esc(firm)} · Rahasia / Confidential</footer></body></html>`;
 
 // Rules for AI and data in transaction work (the assessment, section 8.3), shown on the screen and in the README.
 export const AI_RULES = [
-  "Client files go only into the firm's enterprise AI tools under a data-processing agreement, never into consumer tools.",
+  "Unpublished results and other inside information go into no AI service; they are checked by software on the firm's own computers.",
+  "Other client files go into an AI service only with the client's written consent, through a business service under a data-processing agreement, never into consumer tools.",
   "A person reconciles every figure an AI tool produces to its source before it enters a document; no AI-generated number goes out unchecked.",
   "Every drafted section and translation passes the Deck Auditor and a second reader against the figure register.",
   "An analyst reviews every name on an AI-assisted longlist, and every party approached passes the integrity checks.",

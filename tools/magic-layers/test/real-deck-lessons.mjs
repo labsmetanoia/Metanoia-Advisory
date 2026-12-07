@@ -25,3 +25,45 @@ export function lessonsDeck(finishDeck) {
   ].map((shapes, i) => ({ index: i + 1, hidden: false, background: "#FFFFFF", layoutName: "", shapes }));
   return finishDeck({ name: "lessons.pdf", kind: "pdf", width: W, height: H, theme: { major: null, minor: null, colors: {} }, slides });
 }
+
+// Lessons from a second set of real decks (eight results and public-expose presentations of one listed company, read as PDFs).
+// Seven of the eight hold two language versions in one file: the Indonesian pages, then the same pages in English.
+export function twoLanguageDeck(finishDeck) {
+  let n = 0; const W = 960, H = 540;
+  const text = (t, size, y, x = 60) => ({ id: `t${++n}`, name: "", kind: "text", role: "other", placeholder: false, x, y, w: 800, h: size * 1.3, hasBox: true, paras: [{ text: t, level: 0, bullet: false, runs: [{ text: t, size, font: null, bold: false, italic: false, color: null }] }] });
+  const office = "PT Contoh (Persero) Tbk Head Office Jl. Jenderal Sudirman No. 51 Pangkalpinang 33121 Representative Office Jl. Medan Merdeka Timur No. 15 Jakarta 10110 e-mail: investor@contoh.co.id";
+  const slides = [
+    [text("Kinerja Perseroan 9M 2026", 40, 200)],
+    [text("Disclaimer", 20, 40), text("Pemaparan ini memuat pernyataan berwawasan ke depan yang dapat berbeda dengan hasil yang sebenarnya, dan tidak untuk dijadikan dasar keputusan dari pihak mana pun pada waktu ini.", 14, 120)],
+    [text("Environmental", 28, 20), text("Emisi dari kegiatan operasi adalah 67.440 ton CO2 pada 9M 2026 dan akan turun dengan program efisiensi yang dijalankan untuk tambang di darat dan di laut.", 16, 200)],
+    [text("Laba Bersih dan Dividen Perseroan", 28, 20), text("Laba yang dibagikan dari tahun buku ini adalah untuk pemegang saham dan akan dibayarkan pada kuartal ke dua dengan kurs yang berlaku di hari itu.", 16, 200)],
+    [text("Strategi Peningkatan Operasi dan Produksi", 28, 20), text("Kapal yang baru akan dipakai untuk tambang di laut dan dari darat, dengan izin yang ada pada wilayah ini.", 16, 200)],
+    [text("Dewan Komisaris", 28, 20), text("Dewan yang diangkat dari rapat umum pada tahun ini adalah lima orang dan akan menjabat untuk lima tahun ke depan dengan tugas yang sama.", 16, 200)],
+    [text("Terima Kasih", 40, 120), text(office, 12, 300)],
+    [text("Company Performance 9M 2026", 40, 200)],
+    [text("Disclaimer", 20, 40), text("This presentation contains forward-looking statements. The actual results of the Company may differ from those in the statements, and that is for the reader to weigh in any decision.", 14, 120)],
+    [text("Environmental", 28, 20), text("Emissions from the operations of the Company is 67.440 tons CO2 in 9M 2026 and is to fall with the efficiency programme for the mines in the sea and on land.", 16, 200)],
+    [text("Net Profit and Dividend", 28, 20), text("The profit that is paid from the year is for the shareholders of the Company and is to be paid in the second quarter by the rate of that day.", 16, 200)],
+    [text("Strategies to Improve Operations and Production", 28, 20), text("The new vessels is for the mines in the sea and for the land, with the permits that the Company holds in the area of the operations.", 16, 200)],
+    // a page copied across from the Indonesian half and not translated
+    [text("Dewan Komisaris", 28, 20), text("Dewan yang diangkat dari rapat umum pada tahun ini adalah lima orang dan akan menjabat untuk lima tahun ke depan dengan tugas yang sama.", 16, 200)],
+    [text("Thank You", 40, 120), text(office, 12, 300)],
+  ].map((shapes, i) => ({ index: i + 1, hidden: false, background: "#FFFFFF", layoutName: "", shapes }));
+  return finishDeck({ name: "two-languages.pdf", kind: "pdf", width: W, height: H, theme: { major: null, minor: null, colors: {} }, slides });
+}
+// The agenda shown again before every section, with nothing else on the page. The PDF reader takes the agenda text as the title.
+export function repeatedAgendaDeck(finishDeck) {
+  let n = 0; const W = 960, H = 540;
+  const text = (t, size, y, x = 60) => ({ id: `a${++n}`, name: "", kind: "text", role: "other", placeholder: false, x, y, w: 800, h: size * 1.3, hasBox: true, paras: [{ text: t, level: 0, bullet: false, runs: [{ text: t, size, font: null, bold: false, italic: false, color: null }] }] });
+  const agenda = () => [text("1 Company Overview 2 Operational and Financial Performance 3 Commitment to ESG", 24, 200), text("www.contoh.co.id", 10, 516)];
+  const page = (title, body) => [text(title, 28, 20), text(body, 16, 200), text("www.contoh.co.id", 10, 516)];
+  const slides = [
+    [text("Corporate Performance 9M 2026", 40, 200)], agenda(),
+    page("Tin output rose 12% as two new vessels started work", "Output from the sea rose in the nine months and the land mines held the level of the year before."),
+    page("Sales volume fell 4% on weaker demand from solder makers", "Demand from the makers of solder was weaker in the third quarter of the year."), agenda(),
+    page("Net profit doubled as the tin price recovered", "The price of tin recovered from the low of the year before and costs were held."),
+    page("Net debt fell by a third in nine months", "Cash from operations was used to repay the loans that fell due in the period."), agenda(),
+    page("Emissions per tonne fell 6% with the new smelter", "The new smelter uses less fuel for each tonne of metal than the furnaces it replaces."),
+  ].map((shapes, i) => ({ index: i + 1, hidden: false, background: "#FFFFFF", layoutName: "", shapes }));
+  return finishDeck({ name: "agenda.pdf", kind: "pdf", width: W, height: H, theme: { major: null, minor: null, colors: {} }, slides });
+}

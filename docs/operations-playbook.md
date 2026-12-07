@@ -122,7 +122,7 @@ The offer page is at `/en/strategic-storytelling/deck-audit/` (Indonesian: `/id/
 3. Go through every finding. Set aside the ones that are not issues. Open a finding and write a note where your judgement adds something.
 4. **Report → Client report…**: the report language (English or Bahasa Indonesia), who it is for, your overall view, the page you would rebuild first and why. Write your notes in the same language. Save, open the file, print to PDF (A4).
 5. For a quarterly client, open last quarter's released deck with **Compare → Last quarter's deck** before writing the report: figures for earlier periods that changed without a note become findings, and the report gets a "Since last quarter" section. Fill in the results period in the report form.
-6. Send the PDF and hold the readout. Keep the tool's AI assist off for client files, because the page tells clients their deck is not uploaded to an outside AI service.
+6. Send the PDF and hold the readout. Keep the tool's AI assist off for client files, because the page tells clients their deck is not uploaded to an outside AI service (the full rule is in section 10).
 
 The sample reports on the site (`src/root/downloads/deck-audit-sample-en.pdf` and `-id.pdf`) come from the tool's own sample deck. To refresh it after the report design changes, open the sample deck, add the sample model as the source, write the notes, and save the client report with the client named as an invented company.
 
@@ -182,4 +182,47 @@ Publishing a draft: open it under Insights, read both languages, edit what needs
 Writing a new one: open a similar insight → the ⋮ menu at the top → **Duplicate**. Change the file name, **both** web addresses (English and Indonesian), both titles, the date and the text, then Save. Two articles may not share a web address: if they do, the site's build stops at the clash and the live site keeps its previous version until it is fixed. The editor holds search descriptions to 155 characters and summaries to 400, as the build does.
 
 What not to publish: statistics, client results or quotations without a source and permission. Illustrative examples are marked as illustrative.
+
+## 10. When AI may be used on a document
+
+The rule, adopted 7 December 2026. It is the same sentence in the engagement terms (`tools/magic-layers/app/js/proposals/terms.js`), the privacy policy, the FAQ and the express-service page; change them together.
+
+| The document is | Examples | AI |
+| --- | --- | --- |
+| Published | A deck on the IDX website, last year's annual report, the firm's own material, the decks in a benchmark | May be used |
+| A client's confidential material that is not price-sensitive | A board paper on an internal project, a template, a workshop deck | Only with the client's written consent in the engagement terms, through a business AI service under a data-processing agreement. Never a consumer chat tool |
+| Unpublished results or other inside information | This quarter's deck before release, a draft annual report, anything on an insider list | Never. The software checks run on the firm's computer or in the client's browser, and that is the service |
+
+Three rules hold in every class:
+
+1. AI may point, pair, draft and explain. It does not produce a figure, change a figure or give a view on a security.
+2. A person reads everything an AI tool drafts before it leaves the firm, and reconciles every figure to its source.
+3. If a client needs its data to stay in Indonesia, the answer is the service without AI. The December 2026 research found no AI provider the firm could use that guarantees processing inside the country.
+
+In practice: the Deck Audit, the quarterly audit and the results retainer run without AI. The express service is the only offer that uses it, and its page says so; do not sell it for results decks. The tool's AI buttons stay hidden until a key is added to its `.env` file, so the default is the rule.
+
+## 11. The zero-cost rule
+
+The site and the tools are built to run at no cost, and nothing should change that without a decision. `npm run build` ends with a cost check (`scripts/check-costs.mjs`) that prints a warning in the build log when a setting that can lead to a charge is switched on.
+
+| Service | What it does here | Free allowance | At the limit | What keeps it free |
+| --- | --- | --- | --- | --- |
+| Cloudflare Pages | Hosts the site | 500 builds a month; pages served without limit | Builds wait for the next month | Nothing to do |
+| Pages Functions | The upload and portal endpoints | 100,000 requests a day on the free plan | Requests fail until the next day; no charge | Stay on the Workers **Free** plan. Do not subscribe to Workers Paid |
+| Cloudflare R2 | Stores uploaded decks and portal files | 10 GB stored a month, with free downloads | **Charged** beyond the allowance | Off today (`uploads.enabled` and `portal.enabled` are false). If switched on: keep the 30-day deletion rule, and add a billing notification for R2 (Notifications → usage-based billing) at the lowest amount |
+| Cloudflare Access | Client sign-in for the portal | Free up to 50 users | A paid plan is needed beyond that | Keep to named client contacts |
+| Cloudflare Web Analytics, Turnstile | Visitor counts; bot check on uploads | Free | Not applicable | Nothing to do |
+| Web3Forms | Delivers the forms by email | The free plan's monthly submission limit | Submissions stop being delivered; no charge | Check the inbox count once a quarter |
+| GitHub | The repository and the build check | Free for a public repository | Not applicable | Keep client material out of the repository, as now |
+| Sveltia CMS, the desktop tools | Editing insights; all deck work | Free; they run from the site and on your computer | Not applicable | Nothing to do |
+| Anthropic API | The optional AI buttons in the desktop tool | None: charged per use | Not applicable | No key, no cost. If a key is ever added: prepaid credit with automatic top-up off |
+| Plausible | An alternative analytics service | None: a paid subscription | Not applicable | Leave `analytics.plausibleDomain` empty |
+| Netlify | The fallback host | Monthly build credits | Deploys are skipped | Do not add credits; the site does not depend on it |
+
+What this rule cannot make free: the yearly renewal of the domain name, and counsel's time. Everything else on the roadmap is designed to stay inside the allowances above:
+
+- **A client workspace** uses the portal that is already built: Pages Functions, R2 and Access, all inside their allowances at the firm's size.
+- **Unpublished results never need a server.** The figure register for a client is a file the firm and the client hold, read by the desktop tool or in the browser. That avoids both a storage bill and a security test.
+- **A benchmark** runs on the desktop tool without AI.
+- **Before adding any service**, read its price page for the word "overage" or "usage-based". A free plan that stops at its limit is safe; one that bills past it needs a notification first.
 

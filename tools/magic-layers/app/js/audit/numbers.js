@@ -64,9 +64,10 @@ export function factsInText(text, lang, base, opts = {}) {
 }
 
 // Every figure in the deck: text, table cells (labelled by their row and column heads) and chart data.
-export function collectFacts(deck, lang) {
+// A slide carries its own language when the deck holds two language versions (checks.js sets it), so "1.250" is read by the half it is in.
+export function collectFacts(deck, deckLang) {
   const facts = [];
-  for (const s of deck.slides) for (const sh of s.shapes) {
+  for (const s of deck.slides) { const lang = s.lang || deckLang; for (const sh of s.shapes) {
     const base = { slide: s.index, shapeId: sh.id };
     if (sh.kind === "table" && sh.rows) {
       const head = sh.rows[0] || [];
@@ -78,7 +79,7 @@ export function collectFacts(deck, lang) {
     } else if (sh.kind === "text" && sh.role !== "slidenum" && sh.role !== "date") {
       for (const p of sh.paras) if (p.text.trim() && !p.runs.some((r) => r.field)) facts.push(...factsInText(p.text, lang, { ...base, where: sh.isTitle ? "title" : sh.role === "footer" ? "footer" : "body" }));
     }
-  }
+  } }
   return facts;
 }
 
@@ -108,9 +109,9 @@ const TOTAL = /^(grand\s+)?(sub\s?-?total|total|jumlah|sum)\b/i;
 const cellNumber = (cell, lang) => { if (!cell || /[\p{L}]{4,}/u.test(cell.replace(/(?:Rp|IDR|USD|bn|tn|mn|juta|miliar|triliun)/gi, ""))) return null; const neg = /^\s*\(.*\)\s*$/.test(cell); const f = factsInText(cell.replace(/[()]/g, ""), lang, {}, { all: true })[0]; return f ? { ...f, value: neg ? -Math.abs(f.value) : f.value } : null; };
 
 // Totals in tables and charts, shares that should make 100%, and growth rates stated next to their own figures.
-export function arithmeticChecks(deck, lang) {
+export function arithmeticChecks(deck, deckLang) {
   const out = [];
-  for (const s of deck.slides) for (const sh of s.shapes) {
+  for (const s of deck.slides) { const lang = s.lang || deckLang; for (const sh of s.shapes) {
     if (sh.kind === "table" && sh.rows && sh.rows.length > 2) {
       const grid = sh.rows.map((r) => r.map((c) => cellNumber(c, lang))), cols = Math.max(...sh.rows.map((r) => r.length));
       // total rows: the rows since the previous total must add up
@@ -138,7 +139,7 @@ export function arithmeticChecks(deck, lang) {
         const a = parseNumber(m[1].replace(/[^\d.,]/g, "").replace(/[.,]$/, ""), lang), b = parseNumber(m[2].replace(/[^\d.,]/g, "").replace(/[.,]$/, ""), lang), pc = factsInText(t, lang, {}).find((f) => f.unit === "%"); if (!pc || !a.value || !Number.isFinite(b.value)) continue;
         const real = (b.value - a.value) / Math.abs(a.value) * 100, stated = Math.abs(pc.value); if (Math.abs(Math.abs(real) - stated) > Math.max(1, stated * 0.06) + 0.5 * 10 ** -pc.decimals) out.push({ code: "growth", slide: s.index, shapeId: sh.id, title: `The stated ${pc.raw} does not follow from the figures next to it`, detail: `From ${m[1].trim()} to ${m[2].trim()} is a change of ${round(real, 1)}%. Text: "${t.trim().slice(0, 140)}"`, severity: "high" }); }
     }
-  }
+  } }
   return out;
 }
 function shareCheck(cells, s, sh, where, out, severity = "medium") { const sum = cells.reduce((a, f) => a + f.value, 0), tol = 0.5 * 10 ** -Math.min(...cells.map((f) => f.decimals)) * Math.sqrt(cells.length) + 0.11; if (sum > 95 && sum < 105 && Math.abs(sum - 100) > tol) out.push({ code: "shares", slide: s.index, shapeId: sh.id, title: `Shares add up to ${round(sum, 1)}%, not 100%`, detail: `The percentages in ${where} are ${cells.map((f) => f.raw).join(", ")}. If this is rounding, say so in a note; otherwise one figure is off.`, severity }); }

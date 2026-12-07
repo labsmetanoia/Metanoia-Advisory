@@ -145,6 +145,9 @@ What to keep in mind:
 - The checks find patterns, not meaning. Figures are matched by the words around them, so now and then two different metrics are paired, or the same metric worded differently on two slides is missed. A finding is a prompt to look; a clean report does not replace a read-through.
 - A chart pasted as a picture has no data to read. Run such slides through Magic Layers first, or audit the source file.
 - The slide preview is a layout sketch built from the file (text, tables, pictures, chart data). It is for locating a finding, not for judging the design. PDFs are shown exactly.
+- **Two languages in one file.** Many listed companies publish one PDF with the Indonesian pages followed by the same pages in English (or the reverse). The Auditor recognises this when both parts are a real share of the deck, says so at the top of the report, and reads each part in its own language: titles, number formats ("1.250" is a thousand in the Indonesian part and a decimal in the English part) and repeated titles are judged within a part, and a page left in the other language of its part is a finding. It does not yet compare the two parts with each other.
+- **Text hidden under a picture (PDF).** A PDF can still carry text that a picture was placed over: usually an earlier version of the slide, sometimes with an earlier figure. It cannot be seen, but anyone can find it by searching or copying the page. The Auditor leaves such text out of the checks (so an old figure under a photo is not reported as a mismatch with the visible one) and reports it as its own finding. It decides by the picture's transparency, so a title that shows through the clear part of an overlay is read normally.
+- Disclaimer pages, closing pages ("Thank you", "Terima kasih") and an agenda repeated before each section are not judged as content pages.
 - A PDF has no placeholders, tables or chart data, so totals, chart figures and typefaces are checked only in the PowerPoint file. Portrait PDFs are read as reports and the slide rules for density and type size are skipped.
 - Old `.ppt` files must be saved as `.pptx` first.
 
@@ -273,7 +276,7 @@ The **Deals** tab is the transaction workflow from the December 2026 M&A assessm
 - **Price range**: the normalised EBITDA, revenue or net profit, net debt and other adjustments, and the comparables with their multiples and sources. The range is the lower quartile, median and upper quartile of the multiples; it warns on fewer than three comparables, an unsourced multiple or a wide spread, and carries the label "indicative, not a valuation report" in both languages.
 - **Data request**: the first request to the company in 26 items across corporate, financial, tax, commercial, people, licences and assets, each tracked as requested, received or not applicable; it prints in both languages side by side.
 
-The left panel lists the deals, what is overdue or due this week, and the rules for AI and data in transaction work: client files only in enterprise AI tools under a data-processing agreement; every AI-produced figure reconciled to source by a person; every drafted section checked with the Deck Auditor and a second reader; every name on an AI-assisted longlist reviewed and every party approached checked; sources on every comparable.
+The left panel lists the deals, what is overdue or due this week, and the rules for AI and data in transaction work: unpublished results and other inside information in no AI service; other client files in an AI service only with the client's written consent, through a business service under a data-processing agreement; every AI-produced figure reconciled to source by a person; every drafted section checked with the Deck Auditor and a second reader; every name on an AI-assisted longlist reviewed and every party approached checked; sources on every comparable.
 
 **Export** saves a backup of every deal, the register as a spreadsheet (CSV), the data request list to print, and the request tracker (CSV). Everything stays in this browser; a backup holds confidential deal information, so keep it in the firm's restricted folder, never in this repository.
 
@@ -331,7 +334,17 @@ Everything above works offline with no account. If you add an Anthropic API key,
 2. Copy `.env.example` to `.env` and paste the key after `ANTHROPIC_API_KEY=`.
 3. Restart the app.
 
-With AI assist, the image of the slide you run it on is sent to the Anthropic API. The same key switches on "Review the storyline with AI" in the Deck Auditor, which sends the deck's titles and slide text (not pictures) for a partner-style comment on the argument. Nothing is sent when you do not use these buttons. For confidential client material, leave them alone.
+With AI assist, the image of the slide you run it on is sent to the Anthropic API. The same key switches on "Review the storyline with AI" in the Deck Auditor, which sends the deck's titles and slide text (not pictures) for a partner-style comment on the argument. Nothing is sent when you do not use these buttons.
+
+**When AI may be used (the firm's rule).** The tool is complete without a key, and without a key it costs nothing to run.
+
+| The file is | AI assist and the storyline review |
+| --- | --- |
+| Published (a deck on the IDX website, last year's annual report, the firm's own material) | May be used |
+| A client's confidential material that is not price-sensitive | Only with the client's written consent in the engagement terms |
+| Unpublished results or other inside information | Never. The checks without AI are the service |
+
+A key is charged per use by Anthropic. If you add one, buy prepaid credit with automatic top-up switched off, so the spend can never pass what you loaded.
 
 ## How it compares with Canva's Magic Layers
 
@@ -345,7 +358,7 @@ Canva announced Magic Layers in March 2026 as a cloud feature that turns a singl
 | Output | A Canva design | Editable PowerPoint, layered PSD, SVG, PNG, project file |
 | Languages | Not stated | English and Indonesian OCR built in |
 | Brand | Canva brand kit | One-click house typefaces, house colours |
-| Cost | Canva plan and AI allowance | None (AI assist optional, pay per use) |
+| Cost | Canva plan and AI allowance | None (AI assist is off unless you add a key; then pay per use) |
 
 Where Canva is stronger: it uses large generative models, so it can rebuild complex artwork behind objects and separate overlapping photographic elements. This tool repairs backgrounds by filling from the surroundings, which is clean on flat, gradient and lightly textured backgrounds and visibly soft on busy photographs.
 
