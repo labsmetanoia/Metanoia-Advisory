@@ -1186,3 +1186,20 @@ Local tools 1.23.0.
 | Deck Auditor, from real decks | Run on 17 published decks from four listed companies (two banks, two miners; 826 pages, PDF). False alarms fixed in `app/js/audit/checks.js`, `numbers.js` and `pdfdeck.js`, each with a test in `test/real-deck-lessons.mjs`: two language versions in one file; disclaimer, closing, contents and contact pages; the agenda repeated before each section; topic titles with a verb-like word; "(1/2)" read as a figure; one breakdown shown once per book under a shared heading ("Loan detail: …"); a section opener's larger heading and the second version's cover read as a change of title size; text hidden under a picture read as visible. New finding: `hidden-text` |
 | Free deck check | `tools.deckCheck` is `live`. On the built page all 17 decks were read in under five seconds each with no script errors and no request leaving the browser. The three findings shown now put a finding that points at one page (hidden text, a page in the other language, a draft marker, two figures that disagree) before a count of a habit of the same weight (`src/assets/deck-check/check.js`) |
 | Not covered | No PowerPoint file from a real company has been through the Auditor. "No source line" and "more than 150 words" were counted, not checked page by page. The disclosure calendar stays in preview until each rule is read in the regulation |
+
+## 80. Deck Audit page redesigned (7 December 2026)
+
+The sections after the hero were rebuilt; the copy and the offer are unchanged. Template `src/pages/deck-audit.njk`, content `content/pages/deckAudit.json`, styles under "Deck Audit offer page (da-)" in `main.css`.
+
+| Section | Design |
+| --- | --- |
+| What we check | Three white cards (number, icon, title, ticked list). Each closes on one finding of the kind the report lists, labelled "Illustrative finding" (`checks.items[].example`) |
+| How it runs | An ink band: the three steps on one gold line, the turnaround as a large figure (`process.stat`), and the four terms on a white card that straddles the band's lower edge. The fee cell still shows `offers.deckAudit.price` when it is set |
+| Every results season | The four decks of a year on a rail (`quarterly.rail`: 3M, 6M, 9M, FY) above the list, fee and button |
+| What a Deck Audit is not | Four cards, each with a short title (`limits.items[].title`) above the existing statement, then four tiles for the lighter ways to start (`limits.next`): the free review, the deck check and title check when they are live, and the services list |
+| Questions | The shared FAQ component with `faqClass = "faq-section--split"`: heading beside the list on wide screens |
+| Request | "What happens next" in three steps (`form.next`) beside the form, which sits on its own card. Field names and ids are unchanged |
+
+Removed: the "See the report before you ask for one" section and its four preview images (`src/assets/img/deck-audit-sample-*.webp`). The sample report PDFs stay in `src/root/downloads/` and are still linked from the hero's second button and from the deck check result.
+
+Checked at 1440, 820 and 390 px in both languages: no horizontal overflow, no script errors, and no accessibility findings from the automated check on the page.

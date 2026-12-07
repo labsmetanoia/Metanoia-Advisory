@@ -1,6 +1,6 @@
-{# FAQ accordion with FAQPage structured data. expects `faqKey` (general | storytelling), `lang` #}
+{# FAQ accordion with FAQPage structured data. expects `faqKey` (general | storytelling), `lang`; optional `faqClass` (e.g. faq-section--split: heading beside the list) #}
 {% set fq = pages.faq[faqKey] %}
-<section class="section faq-section fade-up" aria-labelledby="faq-{{ faqKey }}-title">
+<section class="section faq-section{% if faqClass %} {{ faqClass }}{% endif %} fade-up" aria-labelledby="faq-{{ faqKey }}-title">
   <div class="wrap faq">
     <div class="faq__head"><span class="kicker kicker--rule">{{ pages.faq.kicker | L(lang) }}</span><h2 id="faq-{{ faqKey }}-title">{{ fq.title | L(lang) }}</h2></div>
     <div class="faq__list">
