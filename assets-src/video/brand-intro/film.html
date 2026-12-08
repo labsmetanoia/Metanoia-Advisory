@@ -24,7 +24,7 @@ html, body { background: #000; }
 .scene { position: absolute; inset: 0; overflow: hidden; display: none; }
 .ink { background: #000; color: var(--paper); }
 .paper { background: var(--paper); color: #000; }
-.goldbg { background: var(--gold); color: #000; }
+.goldbg { background: radial-gradient(120% 95% at 50% 38%, #F1BF14 0%, #EAB200 52%, #DBA400 100%); color: #000; }
 .glow { position: absolute; inset: -20%; background:
   radial-gradient(38% 42% at 80% 22%, rgba(234,178,0,.22), transparent 70%),
   radial-gradient(34% 38% at 12% 92%, rgba(234,178,0,.10), transparent 70%); }
@@ -67,11 +67,11 @@ em { font-style: italic; color: var(--gold); }
 /* Scene 2 */
 .s2txt { left: 150px; top: 372px; width: 860px; }
 .s2txt h2 { font-size: 90px; line-height: 1.08; margin-top: 44px; }
-.c16 { left: 1010px; top: 318px; width: 780px; height: 439px; transform-origin: 50% 0; }
+.c16 { left: 970px; top: 300px; width: 850px; height: 478px; transform-origin: 50% 0; }
 #s2prog { left: 150px; top: 900px; display: flex; align-items: center; gap: 22px; font: 600 20px/1 "Inter", sans-serif; letter-spacing: .14em; color: rgba(250,248,244,.7); }
 #s2prog b { display: block; position: relative; width: 320px; height: 2px; background: rgba(250,248,244,.2); }
 #s2prog b i { position: absolute; inset: 0; background: var(--gold); transform-origin: 0 50%; }
-#s2il { left: 1010px; top: 792px; }
+#s2il { left: 970px; top: 818px; }
 
 /* Scene 3 */
 #s3txt { left: 150px; top: 356px; width: 800px; font-size: 74px; line-height: 1.12; }
@@ -182,6 +182,31 @@ em { font-style: italic; color: var(--gold); }
 #s10url { left: 0; right: 0; top: 668px; text-align: center; font: 600 24px/1 "Inter", sans-serif; letter-spacing: .2em; text-transform: uppercase; }
 #s10url span { color: var(--gold-t); padding: 0 .9em; }
 
+/* Finish: light panes, proof marks, folio, card sheen, construction lines */
+#stage { font-kerning: normal; font-optical-sizing: auto; }
+.pane { position: absolute; top: -10%; height: 120%; pointer-events: none; clip-path: polygon(34% 0, 100% 0, 66% 100%, 0 100%); }
+.pane--a { left: 960px; width: 1150px; }
+.pane--b { left: -460px; width: 950px; }
+.ink .pane--a { background: linear-gradient(180deg, rgba(234,178,0,.085), rgba(234,178,0,0) 88%); }
+.ink .pane--b { background: linear-gradient(0deg, rgba(234,178,0,.055), rgba(234,178,0,0) 82%); }
+.paper .pane--a { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,0) 92%); }
+.paper .pane--b { background: linear-gradient(0deg, rgba(238,231,218,.8), rgba(238,231,218,0) 86%); }
+.crop { position: absolute; width: 20px; height: 20px; opacity: .3; color: inherit; }
+.crop--tl { left: 44px; top: 44px; border-left: 1.5px solid; border-top: 1.5px solid; }
+.crop--tr { right: 44px; top: 44px; border-right: 1.5px solid; border-top: 1.5px solid; }
+.crop--bl { left: 44px; bottom: 44px; border-left: 1.5px solid; border-bottom: 1.5px solid; }
+.crop--br { right: 44px; bottom: 44px; border-right: 1.5px solid; border-bottom: 1.5px solid; }
+.folio { position: absolute; right: 120px; bottom: 62px; font: 600 13px/1 "Inter", sans-serif; letter-spacing: .26em; opacity: .5; }
+.folio b { font-weight: 600; color: var(--gold); }
+.paper .folio b { color: var(--gold-t); }
+.sheen { position: absolute; top: -20%; left: 0; width: 46%; height: 140%; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.4) 50%, rgba(255,255,255,0) 100%); opacity: 0; pointer-events: none; }
+.guide { position: absolute; background: currentColor; opacity: .2; }
+.gh { left: 0; width: 1920px; height: 1px; transform-origin: 0 50%; }
+.gv { top: 0; height: 1080px; width: 1px; transform-origin: 50% 0; }
+.ink #s1bar, .ink #s7bar { box-shadow: 0 0 26px rgba(234,178,0,.45); }
+#lockname, #s10n { background-image: linear-gradient(105deg, #000 0%, #000 43%, #D2A000 50%, #000 57%, #000 100%); background-size: 340% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+#edgeA, #edgeB { position: absolute; inset: 0; display: none; pointer-events: none; }
+
 /* Wipes */
 #band { position: absolute; inset: 0; background: var(--gold); display: none; }
 #grain { position: absolute; inset: 0; pointer-events: none; opacity: .055; mix-blend-mode: overlay; }
@@ -193,6 +218,7 @@ em { font-style: italic; color: var(--gold); }
 <!-- 1. Cold open -->
 <section class="scene ink" id="s1">
   <div class="glow" id="g1"></div>
+  <i class="guide gv" id="g1v" style="left:172px"></i><i class="guide gh" id="g1h" style="top:352px"></i>
   <div class="abs" id="s1bar"></div>
   <h1 class="abs serif" id="s1t">
     <span class="ln" id="s1a">When a document</span>
@@ -382,6 +408,7 @@ em { font-style: italic; color: var(--gold); }
 </section>
 
 <div id="band"></div>
+<div id="edgeA"></div><div id="edgeB"></div>
 <div id="grain"></div>
 </div>
 
@@ -423,10 +450,11 @@ function seek(t) {
   for (const [el, tr] of E.tracks) {
     const g = (k, d) => (tr[k] ? val(tr[k], t) : d);
     if (tr.o) el.style.opacity = g("o", 1);
-    if (tr.x || tr.y || tr.xp || tr.yp || tr.s || tr.sx || tr.sy || tr.r) {
-      const s = g("s", 1);
-      el.style.transform = `translate(${g("x", 0)}px,${g("y", 0)}px) translate(${g("xp", 0)}%,${g("yp", 0)}%) rotate(${g("r", 0)}deg) scale(${s * g("sx", 1)},${s * g("sy", 1)})`;
+    if (tr.x || tr.y || tr.xp || tr.yp || tr.s || tr.sx || tr.sy || tr.r || tr.rx || tr.ry) {
+      const s = g("s", 1), d3 = tr.rx || tr.ry;      // rx, ry: the element turns in depth, seen through a long lens
+      el.style.transform = `${d3 ? "perspective(1700px) " : ""}translate(${g("x", 0)}px,${g("y", 0)}px) translate(${g("xp", 0)}%,${g("yp", 0)}%) ${d3 ? `rotateX(${g("rx", 0)}deg) rotateY(${g("ry", 0)}deg) ` : ""}rotate(${g("r", 0)}deg) scale(${s * g("sx", 1)},${s * g("sy", 1)})`;
     }
+    if (tr.ls) el.style.letterSpacing = g("ls", 0) + "em";
     if (tr.ct || tr.cr || tr.cb || tr.cl) el.style.clipPath = `inset(${g("ct", 0)}% ${g("cr", 0)}% ${g("cb", 0)}% ${g("cl", 0)}%)`;
     if (tr.bl) { const b = g("bl", 0); el.style.filter = b > .05 ? `blur(${b}px)` : "none"; }
   }
@@ -454,11 +482,18 @@ function split(el) {
   })(el);
   return out;
 }
+const WORDS = new Map();
 function reveal(el, t0, { st = .09, d = .75, e = "out4" } = {}) {
-  const ws = split(el);
+  const ws = split(el); WORDS.set($(el), ws);
   ws.forEach((w, i) => { tw(w, t0 + i * st, d, { yp: [112, 0] }, e); tw(w, t0 + i * st, d * .45, { o: [0, 1] }, "lin"); });
   return t0 + ws.length * st;
 }
+/* conceal: the words leave the way they came, upward behind their own line. */
+function conceal(el, t0, { st = .03, d = .42 } = {}) { (WORDS.get($(el)) || []).forEach((w, i) => tw(w, t0 + i * st, d, { yp: [0, -114] }, "in")); }
+/* sheen: one pass of light across a card as it settles. */
+function sheen(card, t, d = 1.25) { const sh = $(card).querySelector(".sheen"); tw(sh, t, d, { xp: [-110, 330] }, "io"); tw(sh, t, .2, { o: [0, 1] }, "lin"); tw(sh, t + d - .25, .25, { o: [1, 0] }, "lin"); }
+/* kick: a small-caps label arrives with its rule drawing and its tracking settling. */
+function kick(el, t) { el = $(el); tw(el, t, .5, { o: [0, 1] }, "lin"); tw(el, t, 1.2, { ls: [.5, .22] }, "out5"); tw(el.querySelector("i"), t, .8, { sx: [0, 1] }, "out4"); }
 const fadeIn = (el, t, d = .6, y = 26) => { tw(el, t, d, { o: [0, 1] }, "lin"); if (y) tw(el, t, d + .2, { y: [y, 0] }, "out4"); };
 const fadeOut = (el, t, d = .45, y = -22) => { tw(el, t, d, { o: [1, 0] }, "lin"); if (y) tw(el, t, d, { y: [0, y] }, "in"); };
 const lerp = (a, b, p) => a + (b - a) * p;
@@ -466,16 +501,33 @@ const mix = (c1, c2, p) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.sl
 
 /* Diagonal wipe: the scene is uncovered from the left behind a leaning edge, as on the site's cut panels. */
 const SL = 320;
-function wipeIn(el, t0, dur) {
-  el = $(el);
-  fn(t0, dur, (p) => { const x = lerp(-SL - 40, W + 40, p); el.style.clipPath = p >= 1 ? "none" : `polygon(0 0, ${x + SL}px 0, ${x}px 100%, 0 100%)`; }, "io");
+/* Two thin strips travel with every wipe edge, so the cut has a leading light and not just a hard line. */
+function strips(x, col, dir) {
+  const a = $("#edgeA"), b = $("#edgeB"), poly = (x0, w) => `polygon(${x0 + SL}px 0, ${x0 + SL + w}px 0, ${x0 + w}px 100%, ${x0}px 100%)`;
+  a.style.display = b.style.display = "block"; a.style.background = b.style.background = col;
+  a.style.clipPath = dir > 0 ? poly(x - 1, 36) : poly(x - 35, 36);
+  b.style.clipPath = dir > 0 ? poly(x + 84, 9) : poly(x - 93, 9);
 }
-function wipeOut(el, t0, dur) {
+function wipeIn(el, t0, dur, col) {
   el = $(el);
-  fn(t0, dur, (p, t) => { if (t < t0) return; const x = lerp(-SL - 40, W + 40, p); el.style.clipPath = `polygon(${x + SL}px 0, ${W + 10}px 0, ${W + 10}px 100%, ${x}px 100%)`; }, "io");
+  fn(t0, dur, (p) => { const x = lerp(-SL - 140, W + 40, p); el.style.clipPath = p >= 1 ? "none" : `polygon(0 0, ${x + SL}px 0, ${x}px 100%, 0 100%)`; if (col && p > 0 && p < 1) strips(x, col, 1); }, "io");
+}
+function wipeOut(el, t0, dur, col) {
+  el = $(el);
+  fn(t0, dur, (p, t) => { if (t < t0) return; const x = lerp(-SL - 40, W + 140, p); el.style.clipPath = `polygon(${x + SL}px 0, ${W + 10}px 0, ${W + 10}px 100%, ${x}px 100%)`; if (col && p > 0 && p < 1) strips(x, col, -1); }, "io");
 }
 
 function build() {
+  fn(0, 0, () => { $("#edgeA").style.display = $("#edgeB").style.display = "none"; });
+  /* Every page of the film is dressed the same way: two drifting panes of light, proof marks in the corners, a folio. */
+  const FOLIO = { s1: "01", s2: "02", s3: "03", s5: "04", s6: "05", s7: "06", s8: "07", s9: "08" };
+  for (const id in FOLIO) {
+    const sc = $("#" + id);
+    sc.querySelector(".glow").insertAdjacentHTML("afterend", '<div class="pane pane--a"></div><div class="pane pane--b"></div>');
+    sc.insertAdjacentHTML("beforeend", `<i class="crop crop--tl"></i><i class="crop crop--tr"></i><i class="crop crop--bl"></i><i class="crop crop--br"></i><div class="folio"><b>${FOLIO[id]}</b> / 08</div>`);
+  }
+  $$(".card").forEach((c) => c.insertAdjacentHTML("beforeend", '<i class="sheen"></i>'));
+
   /* ---------- 1. Cold open: 0 to 6.0 ---------- */
   scene("#s1", 0, 6.0);
   tw("#g1", 0, 6, { s: [1, 1.12] }, "lin");
@@ -485,7 +537,11 @@ function build() {
   reveal("#s1b", 2.4, { st: .13 });
   reveal("#s1c", 3.6, { st: .15 });
   tw("#s1u", 4.35, .7, { sx: [0, 1] }, "out4");
-  tw("#s1t", 5.4, .55, { o: [1, 0], y: [0, -40] }, "in");
+  tw("#g1v", .12, .85, { sy: [0, 1] }, "io"); tw("#g1h", .3, 1.0, { sx: [0, 1] }, "io");
+  ["#g1v", "#g1h"].forEach((g) => { tw(g, 2.4, 1.4, { o: [.24, .1] }, "lin"); tw(g, 5.35, .5, { o: [.1, 0] }, "lin"); });
+  $$("#s1 .crop").forEach((c) => tw(c, .2, .9, { o: [0, .3] }, "lin")); tw("#s1 .folio", .4, .9, { o: [0, .5] }, "lin");
+  conceal("#s1a", 5.3); conceal("#s1b", 5.37); conceal("#s1c", 5.44);
+  tw("#s1u", 5.3, .3, { o: [1, 0] }, "lin");
   tw("#s1bar", 5.4, .5, { sy: [1, 0] }, "in");
 
   /* ---------- 2. Three moments: 6.0 to 15.6 ---------- */
@@ -493,22 +549,22 @@ function build() {
   const M = [6.0, 9.0, 12.0];
   ["#m1", "#m2", "#m3"].forEach((m, i) => {
     const t = M[i] + .15, k = $(m).querySelector(".kick"), h = $(m).querySelector("h2");
-    tw(k, t, .5, { o: [0, 1] }, "lin"); tw(k.querySelector("i"), t, .7, { sx: [0, 1] }, "out4");
+    kick(k, t);
     reveal(h, t + .15, { st: .1 });
-    tw(m, M[i] + 2.72, .28, { o: [1, 0], y: [0, -30] }, "in");
-    tw(m, 0, 0, { o: [1, 1] });
+    conceal(h, M[i] + 2.56, { st: .03, d: .4 });
+    tw(k, M[i] + 2.6, .3, { o: [1, 0] }, "lin");
   });
   const C = ["#c1", "#c2", "#c3"];
   C.forEach((c, i) => {
     const t = M[i] + .1;
-    tw(c, t, 1.0, { y: [760, 0], r: [5, 0] }, "out5");
+    tw(c, t, 1.2, { y: [780, 0], r: [4, 0], rx: [28, 3], ry: [-32, -9] }, "out5"); sheen(c, t + .45);
     tw(c, t, .3, { o: [0, 1] }, "lin");
     for (let j = i + 1; j < 3; j++) {            // step back as later cards arrive
       const d = j - i, tj = M[j] + .1;
       tw(c, tj, .9, { y: [-(d - 1) * 58, -d * 58], s: [1 - (d - 1) * .09, 1 - d * .09] }, "out4");
       tw($(c).querySelector(".dim"), tj, .9, { o: [(d - 1) * .34, d * .34] }, "out");
     }
-    tw(c, 15.0 + (2 - i) * .07, .5, { y: [-(2 - i) * 58, 900], r: [0, -6] }, "in");
+    tw(c, 15.0 + (2 - i) * .07, .5, { y: [-(2 - i) * 58, 900], r: [0, -6], rx: [3, 24] }, "in");
     tw($(c).querySelector("img"), M[i], 9.6 - i * 3, { s: [1.1, 1] }, "lin");
   });
   tw("#s2prog", 6.2, .5, { o: [0, 1] }, "lin"); tw("#s2prog", 15.0, .4, { o: [1, 0] }, "lin");
@@ -519,19 +575,20 @@ function build() {
   /* ---------- 3. What goes wrong: 15.6 to 24.3 ---------- */
   scene("#s3", 15.6, 24.4);
   reveal("#s3a", 15.75, { st: .1 });
-  tw("#s3c1", 15.7, 1.0, { y: [700, 0], r: [4, -2] }, "out5"); tw("#s3c1", 15.7, .3, { o: [0, 1] }, "lin");
-  tw("#s3pill", 16.7, .5, { s: [.6, 1] }, "back"); tw("#s3pill", 16.7, .25, { o: [0, 1] }, "lin");
+  tw("#s3c1", 15.7, 1.2, { y: [720, 0], r: [4, -2], rx: [26, 2], ry: [-30, -7] }, "out5"); sheen("#s3c1", 16.15); tw("#s3c1", 15.7, .3, { o: [0, 1] }, "lin");
+  tw("#s3pill", 16.7, .7, { s: [.82, 1], y: [14, 0] }, "out5"); tw("#s3pill", 16.7, .25, { o: [0, 1] }, "lin");
   tw("#s3il", 16.3, .5, { o: [0, 1] }, "lin");
   // second half of the sentence
   tw("#s3a", 18.0, .5, { o: [1, .4] }, "lin");
   reveal("#s3b", 18.15, { st: .1 });
   tw("#s3pill", 17.95, .25, { o: [1, 0] }, "lin");
   tw("#s3c1", 18.0, .9, { y: [0, -46], s: [1, .9], r: [-2, -5] }, "out4"); tw("#s3c1", 18.0, .6, { o: [1, .0] }, "lin");
-  tw("#s3c2", 18.05, 1.0, { y: [700, 0], r: [-4, 1.5] }, "out5"); tw("#s3c2", 18.05, .3, { o: [0, 1] }, "lin");
+  tw("#s3c2", 18.05, 1.2, { y: [720, 0], r: [-4, 1.5], rx: [26, 2], ry: [-30, -6] }, "out5"); sheen("#s3c2", 18.5); tw("#s3c2", 18.05, .3, { o: [0, 1] }, "lin");
   ["#r1", "#r2"].forEach((r, i) => { tw(r, 19.0 + i * .18, .5, { s: [1.5, 1] }, "out4"); tw(r, 19.0 + i * .18, .25, { o: [0, 1] }, "lin"); });
-  tw("#s3ne", 19.45, .5, { s: [0, 1] }, "back"); tw("#s3ne", 19.45, .2, { o: [0, 1] }, "lin");
+  tw("#s3ne", 19.45, .7, { s: [.4, 1] }, "out5"); tw("#s3ne", 19.45, .2, { o: [0, 1] }, "lin");
   // the consequence
-  tw("#s3txt", 20.25, .4, { o: [1, 0], y: [0, -30] }, "in");
+  conceal("#s3a", 20.15); conceal("#s3b", 20.2);
+  tw("#s3txt", 20.6, .15, { o: [1, 0] }, "lin");
   tw("#s3il", 20.25, .3, { o: [1, 0] }, "lin");
   tw("#s3c2", 20.25, 1.4, { x: [0, -430], y: [0, 70], s: [1, 1.5], r: [1.5, -4] }, "io"); tw("#s3c2", 20.25, 1.0, { o: [1, .09], bl: [0, 10] }, "lin");
   reveal("#s3d", 20.65, { st: .11 });
@@ -541,16 +598,26 @@ function build() {
 
   /* ---------- 4. Gold field: 23.7 to 29.4 ---------- */
   scene("#s4", 23.7, 29.45);
-  wipeIn("#s4", 23.7, .75);
+  wipeIn("#s4", 23.7, .75, "#FAF8F4");
   reveal("#s4a", 24.3, { st: .14 });
   reveal("#s4b", 24.9, { st: .14 });
-  tw("#s4t", 26.15, .4, { o: [1, 0], y: [0, -50] }, "in");
-  wipeOut("#s4", 28.8, .65);
+  conceal("#s4a", 26.05); conceal("#s4b", 26.12);
+  tw("#s4t", 26.6, .1, { o: [1, 0] }, "lin");
+  wipeOut("#s4", 28.8, .65, "#C09200");
 
   /* The name: appears on gold, stays in place while the field leaves, then becomes the lockup. */
   const lock = $("#lock"); lock.style.display = "inline-flex";
   const LW = lock.offsetWidth, LH = lock.offsetHeight, NW = $("#lockname").offsetWidth;
   const xa = W / 2 - NW / 2, ya = 500 - LH / 2, xb = W / 2 - LW / 2, yb = 430 - LH / 2;
+  /* Construction lines for the lockup: baseline, cap height and the bar's axis, drawn as it settles and then let go. */
+  const probe = document.createElement("span"); probe.style.cssText = "display:inline-block;width:0;height:0"; $("#lockname").appendChild(probe);
+  const lbase = probe.getBoundingClientRect().top - lock.getBoundingClientRect().top; probe.remove();
+  const mctx = document.createElement("canvas").getContext("2d"); mctx.font = '600 216px "Cormorant Garamond"';
+  const cap = mctx.measureText("M").actualBoundingBoxAscent, barX = xb + $("#lockbar").offsetLeft + $("#lockbar").offsetWidth / 2;
+  $("#s5").insertAdjacentHTML("beforeend", `<i class="guide gh" id="g5a" style="top:${Math.round(yb + lbase)}px"></i><i class="guide gh" id="g5b" style="top:${Math.round(yb + lbase - cap)}px"></i><i class="guide gv" id="g5c" style="left:${Math.round(barX)}px"></i>`);
+  tw("#g5a", 29.2, 1.0, { sx: [0, 1] }, "io"); tw("#g5b", 29.32, 1.0, { sx: [0, 1] }, "io"); tw("#g5c", 29.25, .9, { sy: [0, 1] }, "io");
+  ["#g5a", "#g5b", "#g5c"].forEach((g) => tw(g, 30.9, .8, { o: [.2, 0] }, "lin"));
+  fn(31.5, 1.5, (p) => { $("#lockname").style.backgroundPositionX = lerp(100, 0, p) + "%"; }, "io");
   const mk = $("#s6mark"); $("#s6").style.display = "block";
   const mr = mk.getBoundingClientRect(), sr = $("#stage").getBoundingClientRect(), k = mr.width / LW;
   $("#s6").style.display = "none";
@@ -573,34 +640,35 @@ function build() {
   $("#s5line").style.opacity = 1;
   reveal("#s5line", 30.3, { st: .08 });
   $$("#s5pills span").forEach((p, i) => fadeIn(p, 31.3 + i * .14, .5, 22));
+  conceal("#s5line", 32.6, { st: .02, d: .4 });
   ["#s5rule", "#s5line", "#s5pills"].forEach((e) => tw(e, 32.8, .35, { o: [1, 0] }, "lin"));
 
   /* ---------- 6. How every page is made: 33.6 to 48.6 ---------- */
   scene("#s6", 33.6, 48.7);
-  tw("#s6kick", 34.0, .5, { o: [0, 1] }, "lin"); tw("#s6kick i", 34.0, .7, { sx: [0, 1] }, "out4");
+  kick("#s6kick", 34.0);
   const P = [34.1, 38.4, 43.2], PE = [38.4, 43.2, 48.0];
   ["#p1", "#p2", "#p3"].forEach((p, i) => {
     const el = $(p), t = P[i] + (i ? .25 : 0);
     tw(el.querySelector(".num"), t, .5, { o: [0, 1] }, "lin");
     reveal(el.querySelector("h2"), t + .08, { st: .09 });
     fadeIn(el.querySelector("p"), t + .5, .6, 20);
-    if (i < 2) tw(el, PE[i] - .2, .3, { o: [1, 0], y: [0, -24] }, "in");
+    if (i < 2) { conceal(el.querySelector("h2"), PE[i] - .42, { st: .03, d: .36 }); tw(el, PE[i] - .2, .3, { o: [1, 0] }, "lin"); }
     tw(["#sg1", "#sg2", "#sg3"][i], P[i], PE[i] - P[i], { sx: [0, 1] }, "lin");
   });
   tw("#s6seg", 34.1, .5, { o: [0, 1] }, "lin");
   ["#d1", "#d2", "#d3"].forEach((d, i) => {
     const t = P[i] + (i ? .1 : .15);
-    tw(d, t, 1.0, { y: [640, 0], r: [3, 0] }, "out5"); tw(d, t, .3, { o: [0, 1] }, "lin");
+    tw(d, t, 1.15, { y: [660, 0], r: [3, 0], rx: [24, 0], ry: [-20, 0] }, "out5"); tw(d, t, .3, { o: [0, 1] }, "lin"); sheen(d, t + .45);
     tw(d, t + 1.0, PE[i] - t - 1.15, { y: [0, -12] }, "lin");
     if (i < 2) { tw(d, PE[i] - .15, .7, { y: [-12, -52], s: [1, .94] }, "out4"); tw(d, PE[i] - .15, .45, { o: [1, 0] }, "lin"); }
   });
   tw("#s6il", 34.9, .5, { o: [0, 1] }, "lin");
   // demo 1: a topic becomes a conclusion
-  tw("#d1t1", 35.1, .4, { s: [.6, 1] }, "back"); tw("#d1t1", 35.1, .2, { o: [0, 1] }, "lin");
+  tw("#d1t1", 35.1, .6, { s: [.84, 1] }, "out5"); tw("#d1t1", 35.1, .2, { o: [0, 1] }, "lin");
   tw("#d1strike", 35.75, .45, { sx: [0, 1] }, "io");
   tw("#d1old", 36.2, .35, { o: [1, 0], y: [0, -26] }, "in"); tw("#d1t1", 36.2, .25, { o: [1, 0] }, "lin");
   $("#d1new").style.opacity = 1; reveal("#d1new", 36.4, { st: .07, d: .6 });
-  tw("#d1t2", 37.0, .45, { s: [.5, 1] }, "back"); tw("#d1t2", 37.0, .2, { o: [0, 1] }, "lin");
+  tw("#d1t2", 37.0, .6, { s: [.84, 1] }, "out5"); tw("#d1t2", 37.0, .2, { o: [0, 1] }, "lin");
   const act = $("#d1act"), exp = $("#d1exp"), L = act.getTotalLength();
   act.style.strokeDasharray = L;
   fn(35.0, 1.0, (p) => { exp.style.opacity = p; });
@@ -624,23 +692,24 @@ function build() {
   // demo 3: three figures become one
   const roll = (id, a, b, t0) => fn(t0, .8, (p) => { const v = lerp(a, b, p); $(id).textContent = (Math.abs(v - Math.round(v)) < .05 && p >= 1 ? Math.round(v) : v.toFixed(1)) + "%"; }, "io");
   ["#q1", "#q2"].forEach((q, i) => {
-    fn(44.5 + i * .15, .4, (p) => { const el = $(q); el.style.opacity = p; el.style.transform = `scale(${lerp(.4, 1, p)})`; }, "back");
+    fn(44.5 + i * .15, .4, (p) => { const el = $(q); el.style.opacity = p; el.style.transform = `scale(${lerp(.6, 1, p)})`; }, "out5");
     fn(45.9, .5, (p, t) => { if (t < 45.9) { $(q).style.background = "#000"; $(q).style.color = "#EAB200"; $(q).textContent = "≠"; return; } $(q).style.background = mix("#000000", "#EAB200", p); $(q).style.color = mix("#EAB200", "#000000", p); $(q).textContent = p > .5 ? "=" : "≠"; }, "io");
   });
   fn(0, 0, (p, t) => { $("#n2").style.color = t >= 44.5 && t < 46.3 ? "#9A7200" : "#000"; $("#n3").style.color = t >= 44.65 && t < 46.3 ? "#9A7200" : "#000"; });
   roll("#n2", 13.6, 14, 45.6); roll("#n3", 14.2, 14, 45.6); fn(0, 0, (p, t) => { if (t < 45.6) { $("#n2").textContent = "13.6%"; $("#n3").textContent = "14.2%"; } });
-  ["#k1", "#k2", "#k3"].forEach((kk, i) => { tw(kk, 46.4 + i * .12, .45, { s: [0, 1] }, "back"); tw(kk, 0, 0, { o: [1, 1] }); });
+  ["#k1", "#k2", "#k3"].forEach((kk, i) => { tw(kk, 46.4 + i * .12, .6, { s: [0, 1] }, "out5"); tw(kk, 0, 0, { o: [1, 1] }); });
   tw("#d3rule", 46.5, .8, { sx: [0, 1] }, "io"); tw("#d3cap", 46.9, .5, { o: [0, 1] }, "lin");
 
   /* ---------- 7. What we build: 48.0 to 60.0 ---------- */
   scene("#s7", 48.0, 60.0);
-  wipeIn("#s7", 48.0, .7);
-  tw("#s7kick", 48.5, .5, { o: [0, 1] }, "lin"); tw("#s7kick i", 48.5, .7, { sx: [0, 1] }, "out4");
+  wipeIn("#s7", 48.0, .7, "#EAB200");
+  kick("#s7kick", 48.5);
   const R = [48.9, 52.4, 55.9], RE = [52.4, 55.9, 59.4], RY = [306, 498, 690];
   ["#w1", "#w2", "#w3"].forEach((w, i) => {
     const el = $(w), dl = el.querySelector("p");
     tw(el.querySelector(".n"), 48.6 + i * .12, .4, { o: [0, 1] }, "lin");
     reveal(el.querySelector("h3"), 48.65 + i * .12, { st: .06, d: .6 });
+    conceal(el.querySelector("h3"), 59.36 + i * .04, { st: .02, d: .4 });
     // active window
     tw(el, 0, 0, { o: [.34, .34] });
     tw(el, R[i], .45, { o: [.34, 1] }, "lin");
@@ -655,7 +724,7 @@ function build() {
   ["#f1", "#f2", "#f3"].forEach((f, i) => {
     $$(".card", $(f)).forEach((c, j) => {
       const a = FAN[j], t = R[i] + .05 + j * .12;
-      tw(c, t, 1.0, { x: [a.x * .2, a.x], y: [760, a.y], r: [a.r * -1.5 - 6, a.r] }, "out5"); tw(c, t, .25, { o: [0, 1] }, "lin");
+      tw(c, t, 1.15, { x: [a.x * .2, a.x], y: [780, a.y], r: [a.r * -1.5 - 6, a.r], rx: [26, 4], ry: [-34, -12] }, "out5"); tw(c, t, .25, { o: [0, 1] }, "lin"); sheen(c, t + .5);
       tw(c, t + 1.0, RE[i] - t - 1.0, { r: [a.r, a.r * 1.12], x: [a.x, a.x * 1.06] }, "lin");
       const te = RE[i] - .1 + (2 - j) * .06;
       tw(c, te, .55, { y: [a.y, -900], r: [a.r * 1.12, a.r * 2] }, "in");
@@ -693,21 +762,21 @@ function build() {
   });
   fn(64.2, .7, (p) => { $("#s8y").style.color = mix("#FAF8F4", "#EAB200", p); $("#s8x").style.color = mix("#FAF8F4", "#8F8C86", p); }, "io");
   tw("#s8u", 64.3, .9, { sx: [0, 1] }, "io");
-  tw("#s8sub", 65.1, .6, { o: [0, 1], y: [22, 0] }, "out");
+  tw("#s8sub", 65.1, .6, { o: [0, 1], y: [22, 0] }, "out"); tw("#s8sub", 65.1, 1.3, { ls: [.5, .22] }, "out5");
   ["#s8t", "#s8sub", "#s8u"].forEach((e) => tw(e, 66.75, .4, { o: [1, 0] }, "lin"));
 
   /* ---------- 9. Where to start: 67.2 to 72.1 ---------- */
   scene("#s9", 67.2, 72.1);
-  wipeIn("#s9", 67.2, .7);
-  tw("#s9kick", 67.7, .5, { o: [0, 1] }, "lin"); tw("#s9kick i", 67.7, .7, { sx: [0, 1] }, "out4");
+  wipeIn("#s9", 67.2, .7, "#EAB200");
+  kick("#s9kick", 67.7);
   reveal("#s9t", 67.8, { st: .1 });
   tw("#s9url", 68.7, .6, { o: [0, 1], y: [24, 0] }, "out4");
   tw("#s9priv", 69.1, .6, { o: [0, 1] }, "lin");
-  tw("#s9card", 67.75, 1.0, { y: [620, 0], r: [3, 0] }, "out5"); tw("#s9card", 67.75, .3, { o: [0, 1] }, "lin");
+  tw("#s9card", 67.75, 1.15, { y: [640, 0], r: [3, 0], rx: [24, 2], ry: [-22, -5] }, "out5"); tw("#s9card", 67.75, .3, { o: [0, 1] }, "lin"); sheen("#s9card", 68.2);
   ["#h1", "#h2", "#h3"].forEach((h, i) => {
     const t = 68.5 + i * .5;
     tw($(h).querySelector(".t"), t, .45, { o: [0, 1], x: [-18, 0] }, "out");
-    tw($(h).querySelector(".pill"), t + .3, .45, { s: [.5, 1] }, "back"); tw($(h).querySelector(".pill"), t + .3, .2, { o: [0, 1] }, "lin");
+    tw($(h).querySelector(".pill"), t + .3, .6, { s: [.84, 1] }, "out5"); tw($(h).querySelector(".pill"), t + .3, .2, { o: [0, 1] }, "lin");
   });
   tw("#s9sum", 70.3, .5, { o: [0, 1], y: [14, 0] }, "out");
   tw("#s9il", 68.6, .5, { o: [0, 1] }, "lin");
@@ -720,17 +789,29 @@ function build() {
     band.style.display = "block";
     const x = lerp(-(BW + SL + 20), W + 20, p);
     band.style.clipPath = `polygon(${x + SL}px 0, ${x + SL + BW}px 0, ${x + BW}px 100%, ${x}px 100%)`;
+    if (p > 0 && p < 1) { if (p < .5) strips(x + BW, "#C09200", 1); else strips(x, "#C09200", -1); }
   }, "io");
   tw("#s10pan", 72.1, 9.9, { s: [1.1, 1.0] }, "lin");
   tw("#s10n", 72.6, 1.2, { cl: [50, 0], cr: [50, 0] }, "io"); tw("#s10n", 0, 0, { o: [1, 1] });
   tw("#s10name", 72.6, 9.4, { s: [1.04, 1] }, "out");
+  $("#s10").style.display = "block";
+  const pr = document.createElement("span"); pr.style.cssText = "display:inline-block;width:0;height:0"; $("#s10n").appendChild(pr);
+  const b10 = pr.getBoundingClientRect().top - $("#stage").getBoundingClientRect().top; pr.remove(); $("#s10").style.display = "none";
+  $("#s10fade").insertAdjacentHTML("afterend", `<i class="guide gh" id="g10a" style="top:${Math.round(b10)}px"></i><i class="guide gh" id="g10b" style="top:${Math.round(b10 - cap * 236 / 216)}px"></i>`);
+  tw("#g10a", 72.5, 1.1, { sx: [0, 1] }, "io"); tw("#g10b", 72.62, 1.1, { sx: [0, 1] }, "io");
+  ["#g10a", "#g10b"].forEach((g) => tw(g, 74.2, .9, { o: [.2, 0] }, "lin"));
+  fn(76.6, 1.6, (p) => { $("#s10n").style.backgroundPositionX = lerp(100, 0, p) + "%"; }, "io");
   tw("#s10r1", 73.4, .7, { sx: [0, 1] }, "out4"); tw("#s10r2", 73.4, .7, { sx: [0, 1] }, "out4");
   tw("#s10adv", 73.5, .7, { o: [0, 1] }, "lin");
   $("#s10tag").style.opacity = 1; reveal("#s10tag", 74.3, { st: .09 });
-  tw("#s10url", 75.6, .7, { o: [0, 1], y: [16, 0] }, "out");
+  tw("#s10url", 75.6, .7, { o: [0, 1], y: [16, 0] }, "out"); tw("#s10url", 75.6, 1.4, { ls: [.46, .2] }, "out5");
 
   /* Slow drift of the gold light behind every scene, so no frame is completely still. */
-  for (const sc of E.scenes) { const g = sc.el.querySelector(".glow"); if (g && g.id !== "g1") tw(g, sc.t0, Math.min(sc.t1, DURATION) - sc.t0, { x: [-50, 50], s: [1, 1.1] }, "lin"); }
+  for (const sc of E.scenes) {
+    const len = Math.min(sc.t1, DURATION) - sc.t0, g = sc.el.querySelector(".glow"), pa = sc.el.querySelector(".pane--a"), pb = sc.el.querySelector(".pane--b");
+    if (g && g.id !== "g1") tw(g, sc.t0, len, { x: [-50, 50], s: [1, 1.1] }, "lin");
+    if (pa) { tw(pa, sc.t0, len, { x: [90, -90] }, "lin"); tw(pb, sc.t0, len, { x: [-60, 60] }, "lin"); }
+  }
 
   /* Fine static grain: keeps the dark gradients from banding once the film is compressed. Seeded, so every render is identical. */
   const cv = document.createElement("canvas"); cv.width = cv.height = 256;
