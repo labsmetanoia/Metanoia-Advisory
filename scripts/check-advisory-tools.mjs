@@ -105,6 +105,11 @@ for (const set of sets) {
     ok(html.includes('id="at-data"') && html.includes("/assets/advisory-tools/page.js"), `${set.name} ${lang}: data block and script`);
     ok(/<div class="at[^"]*"[^>]* hidden>/.test(html), `${set.name} ${lang}: block stays hidden until the script runs`);
     ok(html.includes(shared.privacy[lang]), `${set.name} ${lang}: privacy line present`);
+    // the diagnostics show one statement at a time: every statement, and the opening choice where there is one, is a step
+    const steps = content.tools.filter((t) => t.kind === "quiz").reduce((n, t) => n + t.questions.length + (t.select ? 1 : 0), 0);
+    ok((html.match(/<fieldset class="at-q[ "]/g) || []).length === steps, `${set.name} ${lang}: ${steps} steps in the diagnostics`);
+    ok((html.match(/data-at-sheet/g) || []).length === set.count && content.tools.every((t) => html.includes(t.caveat[lang])), `${set.name} ${lang}: each tool has a result sheet that carries its caveat`);
+    ok(!/<select[^>]*name="(unit|raise_type|entry_mode)"/.test(html), `${set.name} ${lang}: currency and opening choices are not drop-downs`);
   }
 }
 ok(/80%.*50%.*20%/.test(shared.tools.find((t) => t.key === "plan").strings.weights.en), "plan tool states its weights");

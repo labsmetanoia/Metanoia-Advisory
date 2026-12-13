@@ -1248,3 +1248,22 @@ What changed in the shared code: `components/advisory-tools.njk` now takes a `to
 Switch: `site.config.json` → `tools.marketEntryTools` (`live` or `off`; `MARKET_ENTRY_TOOLS` overrides).
 
 Checks: `scripts/check-advisory-tools.mjs` now covers both content files and both pairs of pages. Checked in a browser at 1440 and 390 px in both languages: card links, scoring, the service pointer, the entry-mode notes, the send form's payload, "Start again", no horizontal overflow, no script errors, no accessibility findings; and the Advisory page's four tools rechecked after the shared code changed.
+
+## 83. Decision tools redesigned to the brand standard (13 December 2026)
+
+The founder reviewed the tools the day they went live and found the first design too generic: browser-style tabs, a grey form box with default inputs, a long list of ten to twelve questions, and a result that read as an embedded widget. The functions, the arithmetic, the content and the checks of sections 81 and 82 are unchanged; the layout, the controls and the result were rebuilt in the visual language the site already uses on the Deck Audit page ("How it runs").
+
+What the design is now:
+
+- **An ink band.** The tools no longer sit in a white box inside the content column. They close the four-services section as a full-width black band with the warm gold glow, a gold kicker, the title in the display face with its second line in gold, and one large gold figure (3 minutes) with the privacy line under it.
+- **A rail, not tabs.** The four checks are numbered gold nodes on a gold hairline; the chosen one is filled. It is still a tab list for assistive technology and the arrow keys. A page with one check (Market Entry) has no rail.
+- **What goes in: a dark card.** Figures are set as a ledger: a small-caps label, the number in the display face, a hairline that turns gold in use, the unit in gold. Currency is a two-way switch instead of a drop-down.
+- **Diagnostics: one statement at a time.** The statement is set large, with three answers (each marked filled, half or ring), a counter, a strip of ticks to move between statements, Back and Next. A click or tap answers and moves on. With the keyboard the arrow keys choose and Enter or Next moves on, so changing an answer never skips a statement. What is being raised, or how the company expects to enter, is the opening step instead of a drop-down, and is stamped on the result.
+- **What comes back: a white sheet.** The result is laid out as a page from one of our documents: a gold rule, "Result" and the tool's name, a stamp ("Illustrative figures" until the visitor types their own; then "Your figures"), a headline that states the finding, large figures, section headings with a hairline, the caveat as a footnote, and the firm's name. While a diagnostic is in progress the sheet shows a scorecard that fills in as statements are answered (one mark per statement, by area); on completion the count becomes the score and the weakest area is highlighted.
+- **Next step: a white card across the band's lower edge**, as on the Deck Audit page, with the two buttons. The optional send form opens as a white card on the paper below it.
+
+Nothing was added that makes a claim: no new figures, benchmarks or statements. New words are interface labels only (Back, Next, See the result, Before you start, Not answered yet, the "3 minutes" caption), in both languages in `content/pages/advisoryTools.json`.
+
+Files: `src/_includes/components/advisory-tools.njk` (rewritten; now included from `src/pages/hub.njk` after the content column, still inside the four-services section), `src/assets/advisory-tools/page.js` (stepper, scorecard, sheet; `calc.js` untouched), and the `at-*` block at the end of `main.css` (replaced).
+
+Checks: `npm test` and `scripts/check-a11y.mjs` on the four pages; in a browser at 1440 and 390 px, in both languages, by clicking, tapping and keyboard: every tool start to result, the rail, card links and deep links, the currency switch, "Start again", the stepper (auto-advance, arrow keys, Enter, ticks, Back), the service pointer on the entry check, the send form's payload for both form names, no element wider than the screen, no script errors, and no accessibility findings on any panel in any state.

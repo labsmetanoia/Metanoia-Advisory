@@ -28,8 +28,10 @@ pageKey: hub
     {% else %}<div class="svc4-head"><h2 id="services-title" class="gold-em">{{ hub.servicesTitle | L(lang) | mdInline | safe }}</h2><p>{{ hub.servicesText | L(lang) | mc(hub.servicesTextM | L(lang)) | safe }}</p></div>
     {% set toolset = pages.advisoryTools if (pr.key == "advisory" and site.tools.advisoryTools == "live") else (pages.marketEntryTools if (pr.key == "marketEntry" and site.tools.marketEntryTools == "live") else false) %}{% set toolFor = toolset.tools | toolLinks if toolset else false %}
     <div class="svc4-grid stagger">{% for s in list %}{% set num = loop.index %}{% include "components/service-card.njk" %}{% endfor %}</div>
-    {% if toolset %}{% include "components/advisory-tools.njk" %}{% endif %}{% endif %}
+    {% endif %}
   </div>
+  {# the decision tools close the section as a full-width ink band, outside the content column #}
+  {% if not pr.flagship and toolset %}{% include "components/advisory-tools.njk" %}{% endif %}
 </section>
 
 {% if pr.flagship %}{% include "components/finder.njk" %}{% set ai = pages.home.ai %}{% set aiService = services | find("key", "pres-ai-express") %}{% include "components/ai-band.njk" %}{% endif %}

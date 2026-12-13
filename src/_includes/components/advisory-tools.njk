@@ -1,79 +1,102 @@
-{# Advisory decision tools: one short check per advisory service, inside the four-services section of a practice page. Everything is
-   computed in the browser by /assets/advisory-tools/page.js from what the visitor types; nothing is sent unless they
-   use the form at the foot. The block stays hidden until the script runs, so a visitor without JavaScript sees the
-   four services and nothing that does not work. expects `toolset` (kicker, title, text, tools: advisoryTools.json or marketEntryTools.json), `list` (the practice's
-   services), `lang`. Shared strings (answers, send form, privacy line) always come from advisoryTools.json. A set with one tool
-   has no tabs. #}
+{# Advisory decision tools: one short check per advisory service, as an ink band that closes the four-services section of a
+   practice page. Everything is computed in the browser by /assets/advisory-tools/page.js from what the visitor types; nothing
+   is sent unless they use the form at the foot. The band stays hidden until the script runs, so a visitor without JavaScript
+   sees the four services and nothing that does not work. expects `toolset` (kicker, title, text, tools: advisoryTools.json or
+   marketEntryTools.json), `list` (the practice's services), `lang`. Shared strings (answers, stepper, send form, privacy line)
+   always come from advisoryTools.json. A set with one tool has no rail.
+   Layout per tool: a dark card with the inputs (figures, or one statement at a time) beside a white "sheet" with the result;
+   a white card with the next step straddles the band's lower edge. #}
 {% set at = pages.advisoryTools %}{% set ts = toolset or pages.advisoryTools %}{% set solo = ts.tools | length == 1 %}{% set leadKey = ts.formKey or "advisoryTool" %}{% set hasForm = site.forms.provider != "none" %}
 <div class="at{% if solo %} at--solo{% endif %}" id="tools" data-at hidden>
-  <div class="at-head">
-    <span class="kicker kicker--rule">{{ ts.kicker | L(lang) }}</span>
-    <h3 class="gold-em" id="at-title">{{ ts.title | L(lang) | mdInline | safe }}</h3>
-    <p>{{ ts.text | L(lang) }}</p>
-  </div>
-
-  {% if not solo %}
-  <div class="at-tabs" role="tablist" aria-label="{{ ts.tabsLabel | L(lang) }}">
-    {% for tool in ts.tools %}<button class="at-tab" type="button" role="tab" id="at-tab-{{ tool.key }}" aria-controls="tool-{{ tool.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-event="tool_open" data-location="advisory-tools" data-asset="{{ tool.key }}"><span class="at-tab__num" aria-hidden="true">{{ loop.index | pad2 }}</span><span class="at-tab__name">{{ tool.tab | L(lang) }}</span></button>{% endfor %}
-  </div>
-  {% endif %}
-
-  {% for tool in ts.tools %}{% set svc = list | where("key", tool.service) | first %}
-  <div class="at-panel" {% if solo %}role="region" aria-label="{{ tool.tab | L(lang) }}"{% else %}role="tabpanel" aria-labelledby="at-tab-{{ tool.key }}"{% endif %} id="tool-{{ tool.key }}" data-tool="{{ tool.key }}" data-kind="{{ tool.kind }}" data-service="{{ tool.service }}" tabindex="-1"{% if not loop.first %} hidden{% endif %}>
-    <div class="at-panel__head">
-      {% if not tool.areaServices %}<p class="at-panel__svc"><span>{{ loop.index | pad2 }}</span>{% if svc %}<a href="{{ svc | serviceUrl(lang) }}">{{ svc.title | L(lang) }}</a>{% endif %}</p>{% endif %}
-      <h4>{{ tool.title | L(lang) }}</h4>
-      <p>{{ tool.lede | L(lang) }}</p>
-    </div>
-    <div class="at-grid">
-      <div class="at-form" data-at-form role="group" aria-label="{{ tool.tab | L(lang) }}">
-        {% if tool.kind == "calc" %}
-        <div class="at-form__top">
-          <p class="at-flag" data-at-flag data-yours="{{ at.yours | L(lang) }}">{{ at.illustrative | L(lang) }}</p>
-          <div class="at-unit"><label for="at-{{ tool.key }}-unit">{{ at.common.unit | L(lang) }}</label><select id="at-{{ tool.key }}-unit" name="unit">{% for u in at.units %}<option value="{{ u.value }}" data-short="{{ u.short | L(lang) }}">{{ u.label | L(lang) }}</option>{% endfor %}</select></div>
-        </div>
-        <div class="at-fields">
-          {% for f in tool.fields %}<div class="at-field{% if f.hint %} at-field--hint{% endif %}"><label for="at-{{ tool.key }}-{{ f.name }}">{{ f.label | L(lang) }}</label><div class="at-field__box"><input id="at-{{ tool.key }}-{{ f.name }}" name="{{ f.name }}" type="number" inputmode="decimal" autocomplete="off" value="{{ f.value }}" step="{{ f.step }}"{% if f.min is defined %} min="{{ f.min }}"{% endif %}{% if f.max is defined %} max="{{ f.max }}"{% endif %}{% if f.hint %} aria-describedby="at-{{ tool.key }}-{{ f.name }}-hint"{% endif %}><span class="at-field__suffix"{% if f.suffix == "unit" %} data-at-unit{% endif %} aria-hidden="true">{% if f.suffix == "%" %}%{% elif f.suffix == "years" %}{{ tool.strings.yearsSuffix | L(lang) }}{% else %}{{ at.units[0].label | L(lang) }}{% endif %}</span></div>{% if f.hint %}<p class="at-field__hint" id="at-{{ tool.key }}-{{ f.name }}-hint">{{ f.hint | L(lang) }}</p>{% endif %}</div>{% endfor %}
-        </div>
-        {% if tool.initiatives %}
-        <fieldset class="at-inits">
-          <legend>{{ tool.initiatives.title | L(lang) }}</legend>
-          <div class="at-init at-init--head" aria-hidden="true"><span>{{ tool.initiatives.nameCol | L(lang) }}</span><span>{{ tool.initiatives.value | L(lang) }}</span><span>{{ tool.initiatives.confidence | L(lang) }}</span></div>
-          {% for r in tool.initiatives.rows %}{% set n = loop.index %}<div class="at-init" data-at-init>
-            <div><label class="visually-hidden" for="at-init-name-{{ n }}">{{ tool.initiatives.name | L(lang) | replace("{n}", "" ~ n) }}</label><input id="at-init-name-{{ n }}" name="init_name_{{ n }}" type="text" value="{{ r.name | L(lang) }}" placeholder="{{ tool.initiatives.name | L(lang) | replace('{n}', '' ~ n) }}" maxlength="60"></div>
-            <div><label class="visually-hidden" for="at-init-value-{{ n }}">{{ tool.initiatives.value | L(lang) }} {{ n }}</label><input id="at-init-value-{{ n }}" name="init_value_{{ n }}" type="number" inputmode="decimal" autocomplete="off" min="0" step="1" value="{{ r.value }}" placeholder="0"></div>
-            <div><label class="visually-hidden" for="at-init-conf-{{ n }}">{{ tool.initiatives.confidence | L(lang) }} {{ n }}</label><select id="at-init-conf-{{ n }}" name="init_conf_{{ n }}">{% for key, lv in tool.initiatives.levels %}<option value="{{ key }}"{% if key == r.confidence %} selected{% endif %}>{{ lv | L(lang) }}</option>{% endfor %}</select></div>
-          </div>{% endfor %}
-          <p class="at-field__hint">{{ tool.strings.weights | L(lang) }}</p>
-        </fieldset>
-        {% endif %}
-        {% else %}
-        {% if tool.select %}<div class="at-unit at-unit--wide"><label for="at-{{ tool.key }}-type">{{ tool.select.label | L(lang) }}</label><select id="at-{{ tool.key }}-type" name="{{ tool.select.name }}">{% for key, o in tool.select.options %}<option value="{{ key }}">{{ o | L(lang) }}</option>{% endfor %}</select></div>{% endif %}
-        {% for q in tool.questions %}{% if loop.first or tool.questions[loop.index0 - 1].area != q.area %}<p class="at-area">{{ tool.areas[q.area] | L(lang) }}</p>{% endif %}
-        <fieldset class="at-q">
-          <legend><span class="at-q__n" aria-hidden="true">{{ loop.index }}</span><span>{{ q.text | L(lang) }}</span></legend>
-          <div class="at-seg">{% for val, key in [[2, "yes"], [1, "partly"], [0, "no"]] %}<label><input type="radio" name="{{ q.id }}" value="{{ val }}"><span>{{ at.answers[key] | L(lang) }}</span></label>{% endfor %}</div>
-        </fieldset>{% endfor %}
-        {% endif %}
-        <p class="at-form__foot"><button class="dc-link" type="button" data-at-reset>{{ at.reset | L(lang) }}</button></p>
+  <div class="wrap at-wrap">
+    <div class="at-head">
+      <div class="at-head__copy">
+        <span class="kicker kicker--rule at-kicker">{{ ts.kicker | L(lang) }}</span>
+        <h3 id="at-title">{{ ts.title | L(lang) | mdInline | safe }}</h3>
+        <p>{{ ts.text | L(lang) }}</p>
       </div>
-
-      <div class="at-out" data-at-out role="region" aria-label="{{ at.resultLabel | L(lang) }}: {{ tool.tab | L(lang) }}"></div>
-      <p class="visually-hidden" aria-live="polite" data-at-live></p>
-    </div>
-
-    <div class="dc-cta at-cta">
-      <div><h4>{{ tool.cta.title | L(lang) }}</h4><p>{{ tool.cta.text | L(lang) }}</p></div>
-      <div class="dc-cta__actions">
-        <a class="btn btn--primary" href="{{ 'contact' | pageUrl(lang) }}?topic={{ tool.service }}#book" data-at-talk data-event="cta_click" data-location="advisory-tool-{{ tool.key }}"><span>{{ at.common.talk | L(lang) }}</span><span class="btn__arrow" aria-hidden="true">→</span></a>
-        {% if hasForm %}<button class="btn btn--secondary" type="button" data-at-send data-event="tool_send_open" data-location="advisory-tools" data-asset="{{ tool.key }}" disabled><span>{{ at.common.send | L(lang) }}</span></button>{% endif %}
+      <div class="at-head__side">
+        <p class="at-stat"><strong>{{ at.stat.value }}</strong><span><b>{{ at.stat.unit | L(lang) }}</b>{{ at.stat.text | L(lang) }}</span></p>
+        <p class="at-privacy">{% set icon = "shield" %}{% include "components/icon.njk" %}<span>{{ at.privacy | L(lang) }}</span></p>
       </div>
     </div>
-    <p class="dc-caveat">{{ tool.caveat | L(lang) }}</p>
-  </div>
-  {% endfor %}
 
-  {% if hasForm %}
+    {% if not solo %}
+    <div class="at-rail" role="tablist" aria-label="{{ ts.tabsLabel | L(lang) }}">
+      {% for tool in ts.tools %}<button class="at-tab" type="button" role="tab" id="at-tab-{{ tool.key }}" aria-controls="tool-{{ tool.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-event="tool_open" data-location="advisory-tools" data-asset="{{ tool.key }}"><span class="at-tab__node" aria-hidden="true">{{ loop.index | pad2 }}</span><span class="at-tab__name">{{ tool.tab | L(lang) }}</span></button>{% endfor %}
+    </div>
+    {% endif %}
+
+    {% for tool in ts.tools %}{% set svc = list | where("key", tool.service) | first %}
+    <div class="at-panel" {% if solo %}role="region" aria-label="{{ tool.tab | L(lang) }}"{% else %}role="tabpanel" aria-labelledby="at-tab-{{ tool.key }}"{% endif %} id="tool-{{ tool.key }}" data-tool="{{ tool.key }}" data-kind="{{ tool.kind }}" data-service="{{ tool.service }}" tabindex="-1"{% if not loop.first %} hidden{% endif %}>
+      <div class="at-panel__head">
+        <div>
+          {% if not tool.areaServices and svc %}<p class="at-panel__svc"><span aria-hidden="true">{{ loop.index | pad2 }}</span><a href="{{ svc | serviceUrl(lang) }}">{{ svc.title | L(lang) }}</a></p>{% endif %}
+          <h4>{{ tool.title | L(lang) }}</h4>
+        </div>
+        <p>{{ tool.lede | L(lang) }}</p>
+      </div>
+
+      <div class="at-stage">
+        <div class="at-brief" data-at-form role="group" aria-label="{{ tool.tab | L(lang) }}">
+          {% if tool.kind == "calc" %}
+          <div class="at-brief__top">
+            <p class="at-brief__label" id="at-{{ tool.key }}-unit-label">{{ at.common.unit | L(lang) }}</p>
+            <div class="at-unit" role="radiogroup" aria-labelledby="at-{{ tool.key }}-unit-label">{% for u in at.units %}<label><input type="radio" name="{{ tool.key }}_unit" value="{{ u.value }}" data-at-unitpick data-short="{{ u.short | L(lang) }}" data-label="{{ u.label | L(lang) }}"{% if loop.first %} checked{% endif %}><span>{{ u.label | L(lang) }}</span></label>{% endfor %}</div>
+          </div>
+          <div class="at-fields">
+            {% for f in tool.fields %}<div class="at-field"><label for="at-{{ tool.key }}-{{ f.name }}">{{ f.label | L(lang) }}</label><div class="at-field__box"><input id="at-{{ tool.key }}-{{ f.name }}" name="{{ f.name }}" type="number" inputmode="decimal" autocomplete="off" value="{{ f.value }}" step="{{ f.step }}"{% if f.min is defined %} min="{{ f.min }}"{% endif %}{% if f.max is defined %} max="{{ f.max }}"{% endif %}{% if f.hint %} aria-describedby="at-{{ tool.key }}-{{ f.name }}-hint"{% endif %}><span class="at-field__suffix"{% if f.suffix == "unit" %} data-at-unit{% endif %} aria-hidden="true">{% if f.suffix == "%" %}%{% elif f.suffix == "years" %}{{ tool.strings.yearsSuffix | L(lang) }}{% else %}{{ at.units[0].label | L(lang) }}{% endif %}</span></div>{% if f.hint %}<p class="at-field__hint" id="at-{{ tool.key }}-{{ f.name }}-hint">{{ f.hint | L(lang) }}</p>{% endif %}</div>{% endfor %}
+          </div>
+          {% if tool.initiatives %}
+          <div class="at-inits" role="group" aria-labelledby="at-inits-title">
+            <p class="at-inits__title" id="at-inits-title">{{ tool.initiatives.title | L(lang) }}</p>
+            <div class="at-init at-init--head" aria-hidden="true"><span>{{ tool.initiatives.nameCol | L(lang) }}</span><span>{{ tool.initiatives.value | L(lang) }}</span><span>{{ tool.initiatives.confidence | L(lang) }}</span></div>
+            {% for r in tool.initiatives.rows %}{% set n = loop.index %}<div class="at-init" data-at-init>
+              <div><label class="visually-hidden" for="at-init-name-{{ n }}">{{ tool.initiatives.name | L(lang) | replace("{n}", "" ~ n) }}</label><input id="at-init-name-{{ n }}" name="init_name_{{ n }}" type="text" value="{{ r.name | L(lang) }}" placeholder="{{ tool.initiatives.name | L(lang) | replace('{n}', '' ~ n) }}" maxlength="60"></div>
+              <div><label class="visually-hidden" for="at-init-value-{{ n }}">{{ tool.initiatives.value | L(lang) }} {{ n }}</label><input id="at-init-value-{{ n }}" name="init_value_{{ n }}" type="number" inputmode="decimal" autocomplete="off" min="0" step="1" value="{{ r.value }}" placeholder="0"></div>
+              <div><label class="visually-hidden" for="at-init-conf-{{ n }}">{{ tool.initiatives.confidence | L(lang) }} {{ n }}</label><select id="at-init-conf-{{ n }}" name="init_conf_{{ n }}">{% for key, lv in tool.initiatives.levels %}<option value="{{ key }}"{% if key == r.confidence %} selected{% endif %}>{{ lv | L(lang) }}</option>{% endfor %}</select></div>
+            </div>{% endfor %}
+            <p class="at-field__hint">{{ tool.strings.weights | L(lang) }}</p>
+          </div>
+          {% endif %}
+          {% else %}
+          {# One statement at a time. The fieldsets all stay in the page; the script shows the current one. #}
+          <div class="at-step" data-at-step>
+            <div class="at-step__top"><p class="at-step__area" data-at-area></p><p class="at-step__count" data-at-count aria-hidden="true"></p></div>
+            {% if tool.select %}<fieldset class="at-q at-q--pick" data-at-q data-at-pick><legend>{{ tool.select.label | L(lang) }}</legend><div class="at-pick">{% for key, o in tool.select.options %}<label><input type="radio" name="{{ tool.select.name }}" value="{{ key }}"{% if loop.first %} checked{% endif %}><span>{{ o | L(lang) }}</span></label>{% endfor %}</div></fieldset>{% endif %}
+            {% for q in tool.questions %}<fieldset class="at-q" data-at-q><legend><span class="visually-hidden">{{ at.common.statement | L(lang) | replace("{n}", "" ~ loop.index) }}. </span>{{ q.text | L(lang) }}</legend><div class="at-seg">{% for val, key in [[2, "yes"], [1, "partly"], [0, "no"]] %}<label><input type="radio" name="{{ q.id }}" value="{{ val }}"><span>{{ at.answers[key] | L(lang) }}</span></label>{% endfor %}</div></fieldset>{% endfor %}
+            <div class="at-ticks" data-at-ticks></div>
+            <div class="at-step__nav"><button class="at-step__back" type="button" data-at-back><span aria-hidden="true">←</span> {{ at.common.back | L(lang) }}</button><button class="at-step__next" type="button" data-at-next><span data-at-next-label>{{ at.common.next | L(lang) }}</span> <span aria-hidden="true">→</span></button></div>
+          </div>
+          {% endif %}
+          <p class="at-brief__foot"><button class="at-reset" type="button" data-at-reset>{{ at.reset | L(lang) }}</button></p>
+        </div>
+
+        <div class="at-sheet" data-at-sheet>
+          <div class="at-sheet__head">
+            <p class="at-sheet__label"><span>{{ at.resultLabel | L(lang) }}</span>{{ tool.tab | L(lang) }}</p>
+            {% if tool.kind == "calc" %}<p class="at-flag" data-at-flag data-yours="{{ at.yours | L(lang) }}">{{ at.illustrative | L(lang) }}</p>{% elif tool.select %}<p class="at-flag is-yours" data-at-context></p>{% endif %}
+          </div>
+          <div class="at-out" data-at-out role="region" aria-label="{{ at.resultLabel | L(lang) }}: {{ tool.tab | L(lang) }}"></div>
+          <div class="at-sheet__foot"><p>{{ tool.caveat | L(lang) }}</p><p class="at-sheet__mark" aria-hidden="true">Metanoia <span>Advisory</span></p></div>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-at-live></p>
+      </div>
+
+      <div class="at-cta">
+        <div class="at-cta__copy"><h4>{{ tool.cta.title | L(lang) }}</h4><p>{{ tool.cta.text | L(lang) }}</p></div>
+        <div class="at-cta__actions">
+          <a class="btn btn--primary" href="{{ 'contact' | pageUrl(lang) }}?topic={{ tool.service }}#book" data-at-talk data-event="cta_click" data-location="advisory-tool-{{ tool.key }}"><span>{{ at.common.talk | L(lang) }}</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+          {% if hasForm %}<button class="btn btn--secondary" type="button" data-at-send data-event="tool_send_open" data-location="advisory-tools" data-asset="{{ tool.key }}" disabled><span>{{ at.common.send | L(lang) }}</span></button>{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% if hasForm %}
+<div class="wrap at-after">
   <div class="at-lead" id="tool-send" data-at-lead hidden>
     <div class="at-lead__copy">
       <h4 id="at-lead-title" tabindex="-1">{{ at.lead.title | L(lang) }}</h4>
@@ -101,9 +124,7 @@
       <div class="form__success" data-success hidden><p>{{ at.lead.success | L(lang) }}</p></div>
     </div>
   </div>
-  {% endif %}
-
-  <p class="dc-drop__privacy at-privacy"><span aria-hidden="true">{% set icon = "shield" %}{% include "components/icon.njk" %}</span>{{ at.privacy | L(lang) }}</p>
 </div>
+{% endif %}
 <script type="application/json" id="at-data">{{ { common: at.common, answers: at.answers, tools: ts.tools, links: ts.tools | areaLinks(services, lang) } | jsonFor(lang) | safe }}</script>
 <script type="module" src="/assets/advisory-tools/page.js?v={{ assetVersion }}"></script>

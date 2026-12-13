@@ -11,6 +11,7 @@
   },
   "tabsLabel": { "en": "Choose a check", "id": "Pilih cek" },
   "cardLink": { "en": "3-minute check", "id": "Cek 3 menit" },
+  "stat": { "value": "3", "unit": { "en": "minutes", "id": "menit" }, "text": { "en": "from start to result.", "id": "dari awal sampai hasil." } },
   "illustrative": { "en": "Illustrative figures. Replace them with yours.", "id": "Angka ilustratif. Ganti dengan angka Anda." },
   "yours": { "en": "Your figures", "id": "Angka Anda" },
   "reset": { "en": "Start again", "id": "Mulai lagi" },
@@ -39,7 +40,13 @@
     "targetBelow": { "en": "Enter a target above revenue today.", "id": "Isi target di atas pendapatan saat ini." },
     "invalid": { "en": "Enter figures above zero to see the result.", "id": "Isi angka di atas nol untuk melihat hasilnya." },
     "talk": { "en": "Talk it through with us", "id": "Bahas bersama kami" },
-    "send": { "en": "Send this result to us", "id": "Kirim hasil ini kepada kami" }
+    "send": { "en": "Send this result to us", "id": "Kirim hasil ini kepada kami" },
+    "before": { "en": "Before you start", "id": "Sebelum mulai" },
+    "back": { "en": "Back", "id": "Kembali" },
+    "next": { "en": "Next", "id": "Lanjut" },
+    "seeResult": { "en": "See the result", "id": "Lihat hasil" },
+    "unanswered": { "en": "Not answered yet", "id": "Belum dijawab" },
+    "statement": { "en": "Statement {n}", "id": "Pernyataan {n}" }
   },
   "lead": {
     "title": { "en": "Send this result to us", "id": "Kirim hasil ini kepada kami" },
