@@ -1203,3 +1203,29 @@ The sections after the hero were rebuilt; the copy and the offer are unchanged. 
 Removed: the "See the report before you ask for one" section and its four preview images (`src/assets/img/deck-audit-sample-*.webp`). The sample report PDFs stay in `src/root/downloads/` and are still linked from the hero's second button and from the deck check result.
 
 Checked at 1440, 820 and 390 px in both languages: no horizontal overflow, no script errors, and no accessibility findings from the automated check on the page.
+
+## 81. Decision tools on the Advisory page (13 December 2026)
+
+Built at the founder's request of 13 December: four short tools, one for each advisory service, inside the "Four services for one decision cycle" section of `/en/advisory/` and `/id/strategi-investasi/`. They sit directly under the four service cards; each card carries a "3-minute check" link to its own tool.
+
+| # | Service | Tool | What the visitor gets |
+| --- | --- | --- | --- |
+| 01 | Feasibility studies and financial modelling | Project viability | Net present value, internal rate of return, payback, how far each driver can move before the case fails, a sensitivity chart and cumulative value by year |
+| 02 | Business cases and investment analysis | Business case | Ten statements answered yes, partly or no; a score by area and the questions a committee would ask about each open item |
+| 03 | Strategic planning and strategy refresh | Plan and target | Growth needed a year, how much of it the plan covers on paper and after weighting each initiative for confidence, and a bridge from today to the target |
+| 04 | Investment-grade documentation and capital-raise readiness | Raise readiness | Twelve statements across story, numbers, documents and process; a score by area, what a first look will find, and an order of work |
+
+Rules the tools follow:
+
+- **Nothing leaves the browser.** All arithmetic and scoring run in `src/assets/advisory-tools/calc.js` on what the visitor types. The only way anything is sent is the optional "Send this result to us" form, which is the site's ordinary form (`formKey` `advisoryTool`) with two extra hidden fields, `tool` and `tool_result`. No new service, key or cost.
+- **No market data, benchmark or view.** The tools hold no figures of their own. The calculators open on figures labelled "Illustrative"; the label changes to "Your figures" on the first edit, and a result can only be sent once the figures are the visitor's own. The scoring bands (80 and 50 per cent) and the confidence weights (80, 50, 20 per cent) are stated on the page as the firm's own working values.
+- **No advice and no valuation.** Each tool ends with a line saying what it is and is not. There is no valuation estimator: the firm gives no valuation opinion, and the section's own text sends that to an OJK-registered appraiser.
+- **Each tool leads to its service.** The panel names the service and links to it; the main button goes to the contact page with `?topic=<service key>`, as the service pages do.
+
+Files: content and every string in both languages in `content/pages/advisoryTools.json`; markup in `src/_includes/components/advisory-tools.njk`, included from `src/pages/hub.njk`; the card link in `components/service-card.njk`; page code in `src/assets/advisory-tools/page.js`; styles at the end of `main.css` (classes `at-*`, `svc4__tool`). The block is hidden until the script runs, so a visitor without JavaScript sees the four service cards and nothing that does not work.
+
+Switch: `site.config.json` → `tools.advisoryTools` (`live` or `off`; `ADVISORY_TOOLS` in the build environment overrides it). `off` returns the page to four service cards.
+
+Checks: `scripts/check-advisory-tools.mjs` (part of `npm test`) tests the arithmetic against hand-worked cases, confirms that every break-even really brings the value to zero, that every string exists in both languages, that each tool is tied to an existing service, and that the built pages carry the block inside the four-services section. Checked in a browser at 1440 and 390 px in both languages: tabs by mouse, keyboard and link; editing, units and "Start again"; the send form's payload; no horizontal overflow, no script errors, and no findings from the automated accessibility check on any of the four panels.
+
+Measurement: Cloudflare Web Analytics counts page views only. The tabs, card links and buttons carry `data-event` attributes (`tool_open`, `tool_send_open`, `cta_click`), which are recorded only if GA4 or Plausible is switched on. Until then, the count of tool use is the number of "advisoryTool" messages received.

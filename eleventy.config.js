@@ -87,6 +87,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("where", (arr, key, val) => (arr || []).filter((x) => x[key] === val));
   eleventyConfig.addFilter("whereIncludes", (arr, key, val) => (arr || []).filter((x) => Array.isArray(x[key]) && x[key].includes(val)));
   eleventyConfig.addFilter("find", (arr, key, val) => (arr || []).find((x) => x[key] === val));
+  eleventyConfig.addFilter("keyBy", (arr, key) => Object.fromEntries((arr || []).map((x) => [x[key], x])));
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("initials", (name) => String(name || "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join(""));
   eleventyConfig.addFilter("readFile", (p) => readFileSync(p, "utf8"));

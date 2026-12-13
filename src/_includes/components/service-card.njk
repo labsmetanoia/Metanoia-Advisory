@@ -1,4 +1,4 @@
-{# Four-services card: numbered photograph, icon and title, four labelled rows, outline link. expects `s`, `num`, `lang` #}
+{# Four-services card: numbered photograph, icon and title, four labelled rows, outline link. expects `s`, `num`, `lang`; optional `toolFor` (service key → decision tool) adds the link to that service's tool #}
 <article class="svc4">
   <div class="svc4__photo">{% if s.photo %}<img src="{{ s.photo }}" alt="" width="1200" height="530" loading="lazy" decoding="async">{% endif %}<span class="svc4__num" aria-hidden="true">{{ num | pad2 }}</span></div>
   <div class="svc4__body">
@@ -9,6 +9,7 @@
       <li><span class="svc4__ri">{% set icon = "clock" %}{% include "components/icon.njk" %}</span><div><span class="svc4__label">{{ ui | t(lang, "labels.duration") }}</span><span class="svc4__text">{{ s.duration | L(lang) | mc(s.durationM | L(lang)) | safe }}</span></div></li>
       <li><span class="svc4__ri">{% set icon = "arrow" %}{% include "components/icon.njk" %}</span><div><span class="svc4__label">{{ ui | t(lang, "labels.next") }}</span><span class="svc4__text">{{ s.next | L(lang) | mc(s.nextM | L(lang)) | safe }}</span></div></li>
     </ul>
+    {% if toolFor and toolFor[s.key] %}<a class="svc4__tool" href="#tool-{{ toolFor[s.key].key }}" data-at-link data-event="tool_open" data-location="service-card" data-asset="{{ toolFor[s.key].key }}" hidden><span class="svc4__tool-k">{{ pages.advisoryTools.cardLink | L(lang) }}</span><span>{{ toolFor[s.key].tab | L(lang) }}</span><span class="svc4__arrow" aria-hidden="true">↓</span></a>{% endif %}
     <a class="svc4__btn" href="{{ s | serviceUrl(lang) }}"><span>{{ s.title | L(lang) }}</span><span class="svc4__arrow" aria-hidden="true">→</span></a>
   </div>
 </article>

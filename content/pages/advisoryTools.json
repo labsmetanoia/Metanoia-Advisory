@@ -1,0 +1,313 @@
+{
+  "kicker": { "en": "Decision tools", "id": "Alat bantu keputusan" },
+  "title": { "en": "Test the decision *before the first call*", "id": "Uji keputusannya *sebelum percakapan pertama*" },
+  "text": {
+    "en": "One short check for each service. Each takes about three minutes, shows its working, and tells you what a board or an investor would ask next.",
+    "id": "Satu cek singkat untuk setiap layanan. Masing-masing memakan sekitar tiga menit, menunjukkan cara hitungnya, dan memberi tahu apa yang akan ditanyakan dewan atau investor berikutnya."
+  },
+  "privacy": {
+    "en": "Runs in your browser. Nothing you enter leaves this page unless you choose to send it to us.",
+    "id": "Berjalan di peramban Anda. Apa pun yang Anda isi tidak keluar dari halaman ini kecuali Anda memilih mengirimkannya kepada kami."
+  },
+  "tabsLabel": { "en": "Choose a check", "id": "Pilih cek" },
+  "cardLink": { "en": "3-minute check", "id": "Cek 3 menit" },
+  "illustrative": { "en": "Illustrative figures. Replace them with yours.", "id": "Angka ilustratif. Ganti dengan angka Anda." },
+  "yours": { "en": "Your figures", "id": "Angka Anda" },
+  "reset": { "en": "Start again", "id": "Mulai lagi" },
+  "resultLabel": { "en": "Result", "id": "Hasil" },
+  "answers": {
+    "yes": { "en": "Yes", "id": "Ya" },
+    "partly": { "en": "Partly", "id": "Sebagian" },
+    "no": { "en": "No", "id": "Belum" }
+  },
+  "units": [
+    { "value": "idr_bn", "label": { "en": "Rp billion", "id": "Rp miliar" }, "short": { "en": "Rp {n} bn", "id": "Rp {n} miliar" } },
+    { "value": "usd_m", "label": { "en": "USD million", "id": "USD juta" }, "short": { "en": "USD {n} m", "id": "USD {n} juta" } }
+  ],
+  "common": {
+    "unit": { "en": "Figures in", "id": "Angka dalam" },
+    "years": { "en": "{n} years", "id": "{n} tahun" },
+    "year": { "en": "{n} year", "id": "{n} tahun" },
+    "notReached": { "en": "Not reached", "id": "Tidak tercapai" },
+    "notAvailable": { "en": "n/a", "id": "t/a" },
+    "progress": { "en": "{n} of {total} answered", "id": "{n} dari {total} terjawab" },
+    "pending": { "en": "Answer every statement to see the result.", "id": "Jawab semua pernyataan untuk melihat hasilnya." },
+    "scoreNote": { "en": "{yes} of {total} answered yes. The bands are our own scoring, not a market benchmark.", "id": "{yes} dari {total} dijawab ya. Rentang nilai ini adalah penilaian kami sendiri, bukan tolok ukur pasar." },
+    "yearN": { "en": "Year {n}", "id": "Tahun {n}" },
+    "yearCol": { "en": "Year", "id": "Tahun" },
+    "table": { "en": "Show the figures", "id": "Lihat angkanya" },
+    "targetBelow": { "en": "Enter a target above revenue today.", "id": "Isi target di atas pendapatan saat ini." },
+    "invalid": { "en": "Enter figures above zero to see the result.", "id": "Isi angka di atas nol untuk melihat hasilnya." },
+    "talk": { "en": "Talk it through with us", "id": "Bahas bersama kami" },
+    "send": { "en": "Send this result to us", "id": "Kirim hasil ini kepada kami" }
+  },
+  "lead": {
+    "title": { "en": "Send this result to us", "id": "Kirim hasil ini kepada kami" },
+    "text": {
+      "en": "We reply within two working days. Your inputs and the result are included in the message. Nothing is sent until you press Send.",
+      "id": "Kami membalas dalam dua hari kerja. Isian dan hasil Anda disertakan dalam pesan. Tidak ada yang terkirim sebelum Anda menekan Kirim."
+    },
+    "timing": { "en": "When is the decision?", "id": "Kapan keputusannya?" },
+    "timingOptions": {
+      "within3": { "en": "Within three months", "id": "Dalam tiga bulan" },
+      "within12": { "en": "In three to twelve months", "id": "Dalam tiga sampai dua belas bulan" },
+      "exploring": { "en": "Exploring, no date yet", "id": "Masih menjajaki, belum ada tanggal" }
+    },
+    "note": { "en": "Anything we should know (optional)", "id": "Hal yang perlu kami ketahui (opsional)" },
+    "included": { "en": "What will be sent", "id": "Yang akan dikirim" },
+    "submit": { "en": "Send my result", "id": "Kirim hasil saya" },
+    "close": { "en": "Close", "id": "Tutup" },
+    "success": {
+      "en": "Thank you. Your result has reached us and we will reply within two working days.",
+      "id": "Terima kasih. Hasil Anda sudah kami terima dan kami akan membalas dalam dua hari kerja."
+    }
+  },
+  "tools": [
+    {
+      "key": "viability",
+      "service": "adv-feasibility",
+      "kind": "calc",
+      "tab": { "en": "Project viability", "id": "Kelayakan proyek" },
+      "title": { "en": "Does the project clear your hurdle rate, and what would break it?", "id": "Apakah proyek melampaui tingkat imbal hasil minimum Anda, dan apa yang dapat menggagalkannya?" },
+      "lede": {
+        "en": "Enter seven figures. The check returns the value, the return and the payback, then shows how far each driver can move before the case stops working.",
+        "id": "Isi tujuh angka. Cek ini menampilkan nilai, imbal hasil, dan masa pengembalian, lalu menunjukkan seberapa jauh setiap pendorong boleh bergeser sebelum kajiannya tidak lagi layak."
+      },
+      "fields": [
+        { "name": "investment", "label": { "en": "Investment at the start", "id": "Investasi di awal" }, "value": 100, "min": 0, "step": 1, "suffix": "unit" },
+        { "name": "revenue", "label": { "en": "First-year revenue", "id": "Pendapatan tahun pertama" }, "value": 60, "min": 0, "step": 1, "suffix": "unit" },
+        { "name": "growth", "label": { "en": "Revenue growth a year", "id": "Pertumbuhan per tahun" }, "value": 5, "min": -50, "max": 100, "step": 0.5, "suffix": "%" },
+        { "name": "margin", "label": { "en": "Operating cash margin", "id": "Margin kas operasi" }, "value": 30, "min": -100, "max": 100, "step": 0.5, "suffix": "%", "hint": { "en": "Cash left from each unit of revenue after operating costs.", "id": "Kas yang tersisa dari setiap unit pendapatan setelah biaya operasi." } },
+        { "name": "life", "label": { "en": "Operating years", "id": "Tahun operasi" }, "value": 10, "min": 1, "max": 40, "step": 1, "suffix": "years" },
+        { "name": "build", "label": { "en": "Years before revenue", "id": "Tahun sebelum pendapatan" }, "value": 1, "min": 0, "max": 10, "step": 1, "suffix": "years" },
+        { "name": "rate", "label": { "en": "Hurdle rate", "id": "Tingkat imbal hasil minimum" }, "value": 12, "min": 0, "max": 60, "step": 0.5, "suffix": "%", "hint": { "en": "The return your board or lender requires.", "id": "Imbal hasil yang disyaratkan dewan atau pemberi pinjaman Anda." } }
+      ],
+      "strings": {
+        "yearsSuffix": { "en": "years", "id": "tahun" },
+        "headPass": { "en": "On these inputs the project clears your hurdle rate.", "id": "Dengan isian ini, proyek melampaui tingkat imbal hasil minimum Anda." },
+        "headFail": { "en": "On these inputs the project does not clear your hurdle rate.", "id": "Dengan isian ini, proyek tidak melampaui tingkat imbal hasil minimum Anda." },
+        "kNpv": { "en": "Net present value", "id": "Nilai kini bersih" },
+        "kIrr": { "en": "Internal rate of return", "id": "Tingkat imbal hasil internal" },
+        "kIrrNote": { "en": "against a hurdle of {rate}%", "id": "terhadap minimum {rate}%" },
+        "kPayback": { "en": "Payback", "id": "Masa pengembalian" },
+        "kPaybackNote": { "en": "discounted: {n}", "id": "terdiskonto: {n}" },
+        "trueTitle": { "en": "What has to be true", "id": "Yang harus terpenuhi" },
+        "cashPass": { "en": "Operating cash flow can fall **{n}%** short of plan before the value reaches zero.", "id": "Arus kas operasi boleh meleset **{n}%** dari rencana sebelum nilainya menjadi nol." },
+        "cashFail": { "en": "Operating cash flow would have to be **{n}%** above plan for the project to break even.", "id": "Arus kas operasi harus **{n}%** di atas rencana agar proyek impas." },
+        "overPass": { "en": "The investment can run **{n}%** over budget.", "id": "Investasi boleh melampaui anggaran hingga **{n}%**." },
+        "overFail": { "en": "The investment would have to come in **{n}%** under budget.", "id": "Investasi harus **{n}%** di bawah anggaran." },
+        "delayNone": { "en": "It does **not** survive a one-year delay to first revenue.", "id": "Proyek **tidak** bertahan jika pendapatan pertama mundur satu tahun." },
+        "delaySome": { "en": "It survives a delay of **{n}** to first revenue.", "id": "Proyek bertahan jika pendapatan pertama mundur **{n}**." },
+        "delayMany": { "en": "It survives a delay of **ten years or more** to first revenue.", "id": "Proyek bertahan jika pendapatan pertama mundur **sepuluh tahun atau lebih**." },
+        "ratePass": { "en": "It works up to a discount rate of **{n}%**.", "id": "Proyek layak hingga tingkat diskonto **{n}%**." },
+        "sensTitle": { "en": "What moves the answer most", "id": "Yang paling menggeser hasil" },
+        "sensNote": { "en": "Change in net present value when one driver moves and the rest stay as entered.", "id": "Perubahan nilai kini bersih ketika satu pendorong bergeser dan yang lain tetap." },
+        "sens": {
+          "cash": { "en": "Revenue or margin −20% / +20%", "id": "Pendapatan atau margin −20% / +20%" },
+          "investment": { "en": "Investment +20% / −20%", "id": "Investasi +20% / −20%" },
+          "rate": { "en": "Hurdle rate +2 / −2 points", "id": "Imbal hasil minimum +2 / −2 poin" },
+          "growth": { "en": "Growth −2 / +2 points", "id": "Pertumbuhan −2 / +2 poin" },
+          "delay": { "en": "First revenue one year later", "id": "Pendapatan pertama mundur satu tahun" }
+        },
+        "chartTitle": { "en": "Cumulative value by year", "id": "Nilai kumulatif per tahun" },
+        "chartAlt": { "en": "Cumulative discounted cash flow by year, starting at minus the investment.", "id": "Arus kas terdiskonto kumulatif per tahun, dimulai dari minus nilai investasi." },
+        "reading": { "en": "The top bar is the driver that can break the case. A feasibility study spends most of its time on the evidence behind that one.", "id": "Batang teratas adalah pendorong yang dapat menggagalkan kajian. Studi kelayakan menghabiskan sebagian besar waktunya pada bukti di balik pendorong itu." },
+        "summary": { "en": "Project viability check: investment {investment}, first-year revenue {revenue}, growth {growth}%, cash margin {margin}%, {life} operating years, {build} years before first revenue, hurdle rate {rate}%. Result: net present value {npv}, internal rate of return {irr}, payback {payback}.", "id": "Cek kelayakan proyek: investasi {investment}, pendapatan tahun pertama {revenue}, pertumbuhan {growth}%, margin kas {margin}%, {life} tahun operasi, {build} tahun sebelum pendapatan pertama, imbal hasil minimum {rate}%. Hasil: nilai kini bersih {npv}, tingkat imbal hasil internal {irr}, masa pengembalian {payback}." }
+      },
+      "caveat": {
+        "en": "Arithmetic on your own inputs: one investment at the start, a level margin, and no tax, financing or residual value. It is not a feasibility study, a valuation or investment advice.",
+        "id": "Hitungan atas isian Anda sendiri: satu investasi di awal, margin tetap, tanpa pajak, pendanaan, atau nilai sisa. Ini bukan studi kelayakan, penilaian, atau nasihat investasi."
+      },
+      "cta": {
+        "title": { "en": "A feasibility study tests the inputs, not only the arithmetic.", "id": "Studi kelayakan menguji isiannya, bukan hanya hitungannya." },
+        "text": { "en": "Market, operations and regulation behind each driver, in a model a lender or investor can interrogate.", "id": "Pasar, operasi, dan regulasi di balik setiap pendorong, dalam model yang dapat diuji pemberi pinjaman atau investor." }
+      }
+    },
+    {
+      "key": "case",
+      "service": "adv-business-case",
+      "kind": "quiz",
+      "tab": { "en": "Business case", "id": "Kajian bisnis" },
+      "title": { "en": "Would your business case survive an investment committee's first ten questions?", "id": "Apakah kajian bisnis Anda bertahan menghadapi sepuluh pertanyaan pertama komite investasi?" },
+      "lede": {
+        "en": "Ten statements about the case as it stands today. Answer yes only if you could show the page.",
+        "id": "Sepuluh pernyataan tentang kajian Anda saat ini. Jawab ya hanya jika Anda dapat menunjukkan halamannya."
+      },
+      "areas": {
+        "ask": { "en": "The ask", "id": "Permintaan dana" },
+        "evidence": { "en": "The evidence", "id": "Bukti" },
+        "model": { "en": "The model", "id": "Model" },
+        "risk": { "en": "Risk and delivery", "id": "Risiko dan pelaksanaan" }
+      },
+      "questions": [
+        { "id": "c1", "area": "ask", "text": { "en": "The amount, what it pays for and when it is needed are stated on one page.", "id": "Jumlah dana, peruntukannya, dan kapan dibutuhkan dinyatakan dalam satu halaman." }, "ask": { "en": "How much do you need, for what, and when?", "id": "Berapa yang Anda butuhkan, untuk apa, dan kapan?" } },
+        { "id": "c2", "area": "ask", "text": { "en": "The case shows how the funder gets their money back, and by when.", "id": "Kajian menunjukkan bagaimana penyandang dana memperoleh kembali dananya, dan kapan." }, "ask": { "en": "How, and when, do we get our money back?", "id": "Bagaimana, dan kapan, dana kami kembali?" } },
+        { "id": "c3", "area": "evidence", "text": { "en": "Market size and growth come from a named, dated source.", "id": "Ukuran dan pertumbuhan pasar berasal dari sumber yang disebutkan dan bertanggal." }, "ask": { "en": "Where does the market number come from?", "id": "Dari mana angka pasar itu berasal?" } },
+        { "id": "c4", "area": "evidence", "text": { "en": "Demand is evidenced by customers, contracts, orders or pilots.", "id": "Permintaan dibuktikan oleh pelanggan, kontrak, pesanan, atau uji coba." }, "ask": { "en": "Who has already agreed to buy?", "id": "Siapa yang sudah bersedia membeli?" } },
+        { "id": "c5", "area": "evidence", "text": { "en": "Unit economics are shown: the price, the cost to serve and the margin on one unit of what you sell.", "id": "Ekonomi per unit ditunjukkan: harga, biaya layanan, dan margin untuk satu unit yang Anda jual." }, "ask": { "en": "What do you earn on one unit?", "id": "Berapa yang Anda peroleh dari satu unit?" } },
+        { "id": "c6", "area": "model", "text": { "en": "The model links the income statement, the balance sheet and the cash flow, and it balances.", "id": "Model menghubungkan laporan laba rugi, neraca, dan arus kas, serta seimbang." }, "ask": { "en": "Can we have the model, and does it balance?", "id": "Bolehkah kami melihat modelnya, dan apakah seimbang?" } },
+        { "id": "c7", "area": "model", "text": { "en": "There is a downside scenario, and the case says what happens to cash in it.", "id": "Ada skenario buruk, dan kajian menyatakan apa yang terjadi pada kas dalam skenario itu." }, "ask": { "en": "What happens to cash if sales come in a third lower?", "id": "Apa yang terjadi pada kas jika penjualan sepertiga lebih rendah?" } },
+        { "id": "c8", "area": "model", "text": { "en": "Every figure in the presentation can be traced to a cell in the model.", "id": "Setiap angka dalam presentasi dapat ditelusuri ke satu sel di model." }, "ask": { "en": "Why does this page disagree with the model?", "id": "Mengapa halaman ini berbeda dengan model?" } },
+        { "id": "c9", "area": "risk", "text": { "en": "The three largest risks are named, each with what you will do about it.", "id": "Tiga risiko terbesar disebutkan, masing-masing dengan langkah penanganannya." }, "ask": { "en": "What could go wrong, and what is your plan for it?", "id": "Apa yang bisa salah, dan apa rencana Anda?" } },
+        { "id": "c10", "area": "risk", "text": { "en": "It is clear who will deliver the plan and what they have delivered before.", "id": "Jelas siapa yang akan menjalankan rencana dan apa yang pernah mereka capai." }, "ask": { "en": "Who is going to do this, and have they done it before?", "id": "Siapa yang akan mengerjakannya, dan apakah mereka pernah melakukannya?" } }
+      ],
+      "strings": {
+        "bands": {
+          "strong": { "en": "A case that is ready to be challenged.", "id": "Kajian yang siap diuji." },
+          "gaps": { "en": "A case with gaps a committee will find.", "id": "Kajian dengan celah yang akan ditemukan komite." },
+          "early": { "en": "Not yet a case a committee can approve.", "id": "Belum menjadi kajian yang dapat disetujui komite." }
+        },
+        "areasTitle": { "en": "By area", "id": "Per bidang" },
+        "openTitle": { "en": "The questions to prepare for first", "id": "Pertanyaan yang perlu disiapkan lebih dulu" },
+        "openNone": { "en": "No open items. The next test is a reader who has not seen the case before.", "id": "Tidak ada butir terbuka. Uji berikutnya adalah pembaca yang belum pernah melihat kajian ini." },
+        "expect": { "en": "Expect:", "id": "Bersiaplah untuk:" },
+        "weakest": { "en": "Weakest area: {area}.", "id": "Bidang terlemah: {area}." },
+        "summary": { "en": "Business case check: {pct}% ({yes} of {total} answered yes). Weakest area: {area}. Open items: {open}.", "id": "Cek kajian bisnis: {pct}% ({yes} dari {total} dijawab ya). Bidang terlemah: {area}. Butir terbuka: {open}." }
+      },
+      "caveat": {
+        "en": "A checklist of your own answers. It does not assess the merits of the investment and is not investment advice.",
+        "id": "Daftar periksa atas jawaban Anda sendiri. Alat ini tidak menilai kelayakan investasinya dan bukan nasihat investasi."
+      },
+      "cta": {
+        "title": { "en": "We build the case and the document that carries it, from the same numbers.", "id": "Kami menyusun kajian dan dokumen yang membawanya, dari angka yang sama." },
+        "text": { "en": "Investment analysis, model, investor presentation and data-room narrative, so no page disagrees with the model.", "id": "Analisis investasi, model, presentasi investor, dan narasi data room, sehingga tidak ada halaman yang berbeda dengan model." }
+      }
+    },
+    {
+      "key": "plan",
+      "service": "adv-strategy",
+      "kind": "calc",
+      "tab": { "en": "Plan and target", "id": "Rencana dan target" },
+      "title": { "en": "Does the plan add up to the target?", "id": "Apakah rencana Anda mencapai target?" },
+      "lede": {
+        "en": "Enter where revenue stands, the target, and the initiatives meant to close the distance. The check weighs each initiative by your own confidence in it.",
+        "id": "Isi posisi pendapatan saat ini, target, dan inisiatif yang dimaksudkan untuk menutup selisihnya. Cek ini menimbang setiap inisiatif menurut keyakinan Anda sendiri."
+      },
+      "fields": [
+        { "name": "current", "label": { "en": "Annual revenue today", "id": "Pendapatan tahunan saat ini" }, "value": 500, "min": 0, "step": 1, "suffix": "unit" },
+        { "name": "target", "label": { "en": "Target revenue", "id": "Target pendapatan" }, "value": 800, "min": 0, "step": 1, "suffix": "unit" },
+        { "name": "years", "label": { "en": "Years to reach it", "id": "Tahun untuk mencapainya" }, "value": 3, "min": 1, "max": 10, "step": 1, "suffix": "years" },
+        { "name": "organic", "label": { "en": "Existing business growth", "id": "Pertumbuhan bisnis yang ada" }, "hint": { "en": "A year, without the initiatives below.", "id": "Per tahun, tanpa inisiatif di bawah." }, "value": 5, "min": -50, "max": 100, "step": 0.5, "suffix": "%" }
+      ],
+      "initiatives": {
+        "title": { "en": "Initiatives: added revenue in the target year", "id": "Inisiatif: tambahan pendapatan pada tahun target" },
+        "name": { "en": "Initiative {n}", "id": "Inisiatif {n}" },
+        "nameCol": { "en": "Initiative", "id": "Inisiatif" },
+        "value": { "en": "Added revenue", "id": "Tambahan pendapatan" },
+        "confidence": { "en": "Confidence", "id": "Keyakinan" },
+        "levels": {
+          "high": { "en": "High", "id": "Tinggi" },
+          "medium": { "en": "Medium", "id": "Sedang" },
+          "low": { "en": "Low", "id": "Rendah" }
+        },
+        "rows": [
+          { "name": { "en": "New product line", "id": "Lini produk baru" }, "value": 120, "confidence": "medium" },
+          { "name": { "en": "Second region", "id": "Wilayah kedua" }, "value": 80, "confidence": "low" },
+          { "name": { "en": "Price and mix", "id": "Harga dan bauran" }, "value": 40, "confidence": "high" },
+          { "name": { "en": "", "id": "" }, "value": "", "confidence": "medium" }
+        ]
+      },
+      "strings": {
+        "yearsSuffix": { "en": "years", "id": "tahun" },
+        "headFull": { "en": "The plan reaches the target, even after weighting each initiative for confidence.", "id": "Rencana mencapai target, bahkan setelah setiap inisiatif ditimbang menurut keyakinan." },
+        "headPaper": { "en": "The plan reaches the target on paper, and covers {n}% of the growth after weighting for confidence.", "id": "Rencana mencapai target di atas kertas, dan menutup {n}% pertumbuhan setelah ditimbang menurut keyakinan." },
+        "headShort": { "en": "The plan does not reach the target, even on paper.", "id": "Rencana tidak mencapai target, bahkan di atas kertas." },
+        "kCagr": { "en": "Growth needed a year", "id": "Pertumbuhan yang dibutuhkan per tahun" },
+        "kPaper": { "en": "Growth covered on paper", "id": "Pertumbuhan tertutup di atas kertas" },
+        "kWeighted": { "en": "Covered after weighting", "id": "Tertutup setelah ditimbang" },
+        "kGap": { "en": "Gap after weighting", "id": "Selisih setelah ditimbang" },
+        "kSurplus": { "en": "Margin after weighting", "id": "Kelebihan setelah ditimbang" },
+        "bridgeTitle": { "en": "From today to the target", "id": "Dari hari ini ke target" },
+        "bridgeAlt": { "en": "Bridge from revenue today to the target: growth of the existing business, initiatives after weighting, and the remaining gap.", "id": "Jembatan dari pendapatan saat ini ke target: pertumbuhan bisnis yang ada, inisiatif setelah ditimbang, dan selisih yang tersisa." },
+        "bToday": { "en": "Today", "id": "Hari ini" },
+        "bOrganic": { "en": "Existing business", "id": "Bisnis yang ada" },
+        "bInitiatives": { "en": "Initiatives, weighted", "id": "Inisiatif, ditimbang" },
+        "bGap": { "en": "Gap", "id": "Selisih" },
+        "bSurplus": { "en": "Above target", "id": "Di atas target" },
+        "bTarget": { "en": "Target", "id": "Target" },
+        "notesTitle": { "en": "What to look at", "id": "Yang perlu diperhatikan" },
+        "noteGap": { "en": "The gap of **{gap}** needs a named initiative with an owner, or a different target.", "id": "Selisih **{gap}** memerlukan inisiatif yang jelas dengan penanggung jawab, atau target yang berbeda." },
+        "noteLargest": { "en": "One initiative ({name}) carries **{n}%** of the new revenue. The plan is as strong as that initiative.", "id": "Satu inisiatif ({name}) memikul **{n}%** dari pendapatan baru. Rencana ini sekuat inisiatif tersebut." },
+        "noteLow": { "en": "**{n}%** of the new revenue rests on initiatives you rate low. A board will ask what would raise that rating.", "id": "**{n}%** dari pendapatan baru bergantung pada inisiatif yang Anda nilai rendah. Dewan akan bertanya apa yang dapat menaikkan penilaian itu." },
+        "noteNone": { "en": "No initiatives entered: the existing business alone has to close the distance.", "id": "Belum ada inisiatif: bisnis yang ada harus menutup selisihnya sendiri." },
+        "noteOk": { "en": "The plan holds after weighting. The next test is whether each initiative has an owner, a budget and a date.", "id": "Rencana bertahan setelah ditimbang. Uji berikutnya adalah apakah setiap inisiatif memiliki penanggung jawab, anggaran, dan tanggal." },
+        "weights": { "en": "Weights: high 80%, medium 50%, low 20%. They are our working weights, not statistics. Change a confidence level to test the plan.", "id": "Bobot: tinggi 80%, sedang 50%, rendah 20%. Ini bobot kerja kami, bukan statistik. Ubah tingkat keyakinan untuk menguji rencana." },
+        "unnamed": { "en": "unnamed", "id": "tanpa nama" },
+        "summary": { "en": "Plan and target check: revenue today {current}, target {target} in {years} years, existing business growing {organic}% a year, initiatives {initiatives}. Result: growth needed {cagr}% a year; covered on paper {paper}%; covered after weighting {weighted}%; gap after weighting {gap}.", "id": "Cek rencana dan target: pendapatan saat ini {current}, target {target} dalam {years} tahun, bisnis yang ada tumbuh {organic}% per tahun, inisiatif {initiatives}. Hasil: pertumbuhan yang dibutuhkan {cagr}% per tahun; tertutup di atas kertas {paper}%; tertutup setelah ditimbang {weighted}%; selisih setelah ditimbang {gap}." }
+      },
+      "caveat": {
+        "en": "Arithmetic on your own inputs and your own confidence ratings. It is not a forecast and not advice.",
+        "id": "Hitungan atas isian dan penilaian keyakinan Anda sendiri. Ini bukan proyeksi dan bukan nasihat."
+      },
+      "cta": {
+        "title": { "en": "A strategy refresh turns the gap into choices the board can approve.", "id": "Penyegaran strategi mengubah selisih itu menjadi pilihan yang dapat disetujui dewan." },
+        "text": { "en": "Where to play, what to stop, what each initiative must deliver and who owns it, with the equity story written alongside.", "id": "Di mana bermain, apa yang dihentikan, apa yang harus dicapai setiap inisiatif dan siapa pemiliknya, dengan equity story yang ditulis bersamaan." }
+      }
+    },
+    {
+      "key": "raise",
+      "service": "adv-documentation",
+      "kind": "quiz",
+      "tab": { "en": "Raise readiness", "id": "Kesiapan pendanaan" },
+      "title": { "en": "Are you ready for an investor's or a lender's first look?", "id": "Apakah Anda siap untuk tinjauan pertama investor atau pemberi pinjaman?" },
+      "lede": {
+        "en": "Twelve statements across the story, the numbers, the documents and the process. Answer for the company as it is today.",
+        "id": "Dua belas pernyataan tentang cerita, angka, dokumen, dan proses. Jawab sesuai kondisi perusahaan saat ini."
+      },
+      "select": {
+        "name": "raise_type",
+        "label": { "en": "What are you raising?", "id": "Apa yang Anda galang?" },
+        "options": {
+          "equity": { "en": "Equity from investors", "id": "Ekuitas dari investor" },
+          "debt": { "en": "Debt from a bank or lender", "id": "Pinjaman dari bank atau pemberi pinjaman" },
+          "partner": { "en": "Capital from a strategic partner", "id": "Modal dari mitra strategis" },
+          "listing": { "en": "A listing on the stock exchange", "id": "Pencatatan saham di bursa" }
+        }
+      },
+      "areas": {
+        "numbers": { "en": "The numbers", "id": "Angka" },
+        "story": { "en": "The story", "id": "Cerita" },
+        "documents": { "en": "The documents", "id": "Dokumen" },
+        "process": { "en": "The process", "id": "Proses" }
+      },
+      "questions": [
+        { "id": "r1", "area": "story", "text": { "en": "You can say in two sentences why this company should be funded now.", "id": "Anda dapat menyatakan dalam dua kalimat mengapa perusahaan ini layak didanai sekarang." }, "ask": { "en": "The first meeting starts here. Without the two sentences, the rest is not heard.", "id": "Pertemuan pertama dimulai dari sini. Tanpa dua kalimat itu, sisanya tidak didengar." } },
+        { "id": "r2", "area": "story", "text": { "en": "The use of proceeds is specific: amounts, purposes and timing.", "id": "Penggunaan dana dinyatakan secara spesifik: jumlah, tujuan, dan waktu." }, "ask": { "en": "A general use of proceeds reads as a company that has not decided.", "id": "Penggunaan dana yang umum terbaca sebagai perusahaan yang belum memutuskan." } },
+        { "id": "r3", "area": "story", "text": { "en": "The story told to investors matches the plan the board has approved.", "id": "Cerita yang disampaikan kepada investor sesuai dengan rencana yang disetujui dewan." }, "ask": { "en": "Diligence compares the presentation with the board papers.", "id": "Uji tuntas membandingkan presentasi dengan materi dewan." } },
+        { "id": "r4", "area": "numbers", "text": { "en": "The last three years of financial statements are audited or reviewed.", "id": "Laporan keuangan tiga tahun terakhir telah diaudit atau direviu." }, "ask": { "en": "Unaudited statements slow every later step. Ask your auditor about timing now.", "id": "Laporan yang belum diaudit memperlambat setiap langkah berikutnya. Tanyakan jadwalnya kepada auditor Anda sekarang." } },
+        { "id": "r5", "area": "numbers", "text": { "en": "Monthly management accounts are produced on time and reconcile to the statements.", "id": "Laporan manajemen bulanan terbit tepat waktu dan cocok dengan laporan keuangan." }, "ask": { "en": "Investors ask for the latest months first.", "id": "Investor meminta bulan-bulan terakhir lebih dulu." } },
+        { "id": "r6", "area": "numbers", "text": { "en": "The forecast is built from drivers, has scenarios, and has been checked by someone other than its author.", "id": "Proyeksi disusun dari pendorong, memiliki skenario, dan telah diperiksa oleh orang selain penyusunnya." }, "ask": { "en": "A forecast nobody else has checked fails on its first formula error.", "id": "Proyeksi yang belum diperiksa orang lain gagal pada kesalahan rumus pertamanya." } },
+        { "id": "r7", "area": "documents", "text": { "en": "An information memorandum or investor presentation exists in a current version.", "id": "Memorandum informasi atau presentasi investor tersedia dalam versi terkini." }, "ask": { "en": "The document is asked for after the first call, usually the same day.", "id": "Dokumen diminta setelah percakapan pertama, biasanya pada hari yang sama." } },
+        { "id": "r8", "area": "documents", "text": { "en": "A data room is organised, with corporate, legal, tax and commercial documents in place.", "id": "Data room tertata, dengan dokumen korporasi, hukum, pajak, dan komersial yang lengkap." }, "ask": { "en": "A data room built during diligence costs weeks.", "id": "Data room yang disusun saat uji tuntas memakan waktu berminggu-minggu." } },
+        { "id": "r9", "area": "documents", "text": { "en": "Licences, permits and material contracts are current and in the company's name.", "id": "Izin dan kontrak material masih berlaku dan atas nama perusahaan." }, "ask": { "en": "Your counsel should confirm this before an investor's counsel does.", "id": "Penasihat hukum Anda sebaiknya memastikannya sebelum penasihat hukum investor." } },
+        { "id": "r10", "area": "process", "text": { "en": "A list of target investors or lenders exists, with a reason for each.", "id": "Daftar investor atau pemberi pinjaman sasaran tersedia, dengan alasan untuk masing-masing." }, "ask": { "en": "Without a list, the process is set by whoever replies first.", "id": "Tanpa daftar, prosesnya ditentukan oleh siapa pun yang membalas lebih dulu." } },
+        { "id": "r11", "area": "process", "text": { "en": "One person owns the process and has the time, and management can be available for meetings.", "id": "Satu orang memegang prosesnya dan memiliki waktu, dan manajemen dapat hadir dalam pertemuan." }, "ask": { "en": "A raise is a second job for several months.", "id": "Penggalangan dana adalah pekerjaan kedua selama beberapa bulan." } },
+        { "id": "r12", "area": "process", "text": { "en": "The timetable works back from when the money is needed, with room for diligence.", "id": "Jadwal dihitung mundur dari saat dana dibutuhkan, dengan ruang untuk uji tuntas." }, "ask": { "en": "Starting late moves the negotiation to the other side of the table.", "id": "Memulai terlambat memindahkan posisi tawar ke pihak lain." } }
+      ],
+      "strings": {
+        "bands": {
+          "strong": { "en": "Ready to start conversations.", "id": "Siap memulai percakapan." },
+          "gaps": { "en": "Ready in parts. Close the gaps before the first meeting.", "id": "Siap sebagian. Tutup celahnya sebelum pertemuan pertama." },
+          "early": { "en": "Too early to go out. The first meetings would find the gaps for you.", "id": "Terlalu dini untuk maju. Pertemuan pertama akan menemukan celahnya untuk Anda." }
+        },
+        "areasTitle": { "en": "By area", "id": "Per bidang" },
+        "openTitle": { "en": "What a first look will find", "id": "Yang akan ditemukan pada tinjauan pertama" },
+        "openNone": { "en": "No open items. The next test is a reader who does not know the company.", "id": "Tidak ada butir terbuka. Uji berikutnya adalah pembaca yang belum mengenal perusahaan." },
+        "expect": { "en": "Why it matters:", "id": "Mengapa penting:" },
+        "weakest": { "en": "Start with: {area}.", "id": "Mulai dari: {area}." },
+        "orderTitle": { "en": "A sensible order of work", "id": "Urutan kerja yang wajar" },
+        "order": { "en": "Numbers first, then the story they support, then the documents, then the process.", "id": "Angka lebih dulu, lalu cerita yang didukungnya, lalu dokumen, lalu proses." },
+        "listing": { "en": "For a listing, the prospectus and the offering are the work of your underwriter and counsel. We help with the equity story and the materials around it.", "id": "Untuk pencatatan saham, prospektus dan penawaran merupakan pekerjaan penjamin emisi dan penasihat hukum Anda. Kami membantu equity story dan materi di sekitarnya." },
+        "summary": { "en": "Raise readiness check ({type}): {pct}% ({yes} of {total} answered yes). Start with: {area}. Open items: {open}.", "id": "Cek kesiapan penggalangan dana ({type}): {pct}% ({yes} dari {total} dijawab ya). Mulai dari: {area}. Butir terbuka: {open}." }
+      },
+      "caveat": {
+        "en": "A checklist of your own answers. It is not legal, tax or investment advice, and it does not assess whether or on what terms capital can be raised.",
+        "id": "Daftar periksa atas jawaban Anda sendiri. Ini bukan nasihat hukum, pajak, atau investasi, dan tidak menilai apakah atau dengan syarat apa dana dapat diperoleh."
+      },
+      "cta": {
+        "title": { "en": "A readiness programme closes the gaps in the order diligence will look.", "id": "Program kesiapan menutup celah menurut urutan pemeriksaan uji tuntas." },
+        "text": { "en": "Equity story, information memorandum, business plan and data-room narrative, built to stand up to investor and lender diligence.", "id": "Equity story, memorandum informasi, rencana bisnis, dan narasi data room, disusun agar bertahan menghadapi uji tuntas investor dan pemberi pinjaman." }
+      }
+    }
+  ]
+}
