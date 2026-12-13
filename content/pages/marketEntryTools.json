@@ -1,0 +1,88 @@
+{
+  "_comment": "The Indonesia entry readiness check on the Market Entry page. Shared strings (answers, the send form, privacy line) come from advisoryTools.json. Each area of the check belongs to one of the four market-entry services (areaServices), so the result can point to the service to start with.",
+  "formKey": "marketEntryTool",
+  "kicker": { "en": "Readiness check", "id": "Cek kesiapan" },
+  "title": { "en": "Test the entry plan *before you commit*", "id": "Uji rencana masuk pasar *sebelum berkomitmen*" },
+  "text": {
+    "en": "One short check across the four services. It takes about three minutes and tells you which part of the plan to work on first.",
+    "id": "Satu cek singkat yang mencakup keempat layanan. Memakan sekitar tiga menit dan memberi tahu bagian rencana mana yang perlu dikerjakan lebih dulu."
+  },
+  "tabsLabel": { "en": "Choose a check", "id": "Pilih cek" },
+  "tools": [
+    {
+      "key": "entry",
+      "service": "me-assessment",
+      "kind": "quiz",
+      "tab": { "en": "Indonesia entry readiness", "id": "Kesiapan masuk pasar Indonesia" },
+      "title": { "en": "Is your Indonesia entry ready for a board decision?", "id": "Apakah rencana masuk pasar Indonesia Anda siap untuk keputusan dewan?" },
+      "lede": {
+        "en": "Twelve statements across the entry case, the partner, the product and the people. Answer for the plan as it stands today.",
+        "id": "Dua belas pernyataan tentang kajian masuk pasar, mitra, produk, dan tim. Jawab sesuai kondisi rencana saat ini."
+      },
+      "select": {
+        "name": "entry_mode",
+        "label": { "en": "How do you expect to enter?", "id": "Bagaimana Anda berencana masuk?" },
+        "options": {
+          "undecided": { "en": "Not decided yet", "id": "Belum diputuskan" },
+          "subsidiary": { "en": "Our own subsidiary", "id": "Anak perusahaan sendiri" },
+          "partner": { "en": "A local partner or distributor", "id": "Mitra atau distributor lokal" },
+          "acquisition": { "en": "An acquisition", "id": "Akuisisi" }
+        }
+      },
+      "areas": {
+        "case": { "en": "The entry case", "id": "Kajian masuk pasar" },
+        "partner": { "en": "Partner and site", "id": "Mitra dan lokasi" },
+        "market": { "en": "Product and go-to-market", "id": "Produk dan go-to-market" },
+        "people": { "en": "People on the ground", "id": "Tim di lapangan" }
+      },
+      "areaServices": {
+        "case": "me-assessment",
+        "partner": "me-partner-search",
+        "market": "me-localisation",
+        "people": "me-representation"
+      },
+      "questions": [
+        { "id": "e1", "area": "case", "text": { "en": "Demand in Indonesia is sized from Indonesian data, not scaled down from a regional figure.", "id": "Permintaan di Indonesia dihitung dari data Indonesia, bukan diturunkan dari angka regional." }, "ask": { "en": "Head office will ask where the number comes from. A regional average rarely survives that question.", "id": "Kantor pusat akan bertanya dari mana angkanya berasal. Rata-rata regional jarang bertahan menghadapi pertanyaan itu." } },
+        { "id": "e2", "area": "case", "text": { "en": "You have confirmed with counsel whether, and on what conditions, a foreign-owned company may carry out your business activity.", "id": "Anda telah memastikan kepada penasihat hukum apakah, dan dengan syarat apa, perusahaan milik asing boleh menjalankan kegiatan usaha Anda." }, "ask": { "en": "Ownership and licensing conditions differ by business activity. This is a question for counsel, and it shapes every entry mode.", "id": "Syarat kepemilikan dan perizinan berbeda menurut kegiatan usaha. Ini pertanyaan untuk penasihat hukum, dan menentukan setiap pilihan cara masuk." } },
+        { "id": "e3", "area": "case", "text": { "en": "The ways of entering have been compared on one model: own subsidiary, local partner or distributor, and acquisition.", "id": "Pilihan cara masuk telah dibandingkan dalam satu model: anak perusahaan sendiri, mitra atau distributor lokal, dan akuisisi." }, "ask": { "en": "A board approves a choice between options more readily than a single proposal.", "id": "Dewan lebih mudah menyetujui pilihan di antara beberapa opsi daripada satu usulan tunggal." } },
+        { "id": "e4", "area": "partner", "text": { "en": "The criteria for a partner or distributor are written down, including the ones you will not compromise on.", "id": "Kriteria mitra atau distributor sudah tertulis, termasuk yang tidak dapat ditawar." }, "ask": { "en": "Without criteria, the partner is whoever was introduced first.", "id": "Tanpa kriteria, mitranya adalah siapa pun yang diperkenalkan lebih dulu." } },
+        { "id": "e5", "area": "partner", "text": { "en": "More than one candidate has been met and checked: ownership, finances, reputation and conflicts.", "id": "Lebih dari satu kandidat telah ditemui dan diperiksa: kepemilikan, keuangan, reputasi, dan benturan kepentingan." }, "ask": { "en": "A single candidate leaves no alternative when the terms are negotiated.", "id": "Satu kandidat saja tidak menyisakan alternatif saat syarat dinegosiasikan." } },
+        { "id": "e6", "area": "partner", "text": { "en": "The main terms you need are drafted: territory, exclusivity, targets, and how the arrangement ends.", "id": "Syarat utama yang Anda perlukan sudah dirancang: wilayah, eksklusivitas, target, dan cara kerja sama berakhir." }, "ask": { "en": "How a partnership ends is easiest to agree before it starts. Your counsel should review the terms.", "id": "Cara kerja sama berakhir paling mudah disepakati sebelum dimulai. Penasihat hukum Anda sebaiknya meninjau syaratnya." } },
+        { "id": "e7", "area": "market", "text": { "en": "The price has been tested against local competitors after duties, taxes and distributor margin.", "id": "Harga telah diuji terhadap pesaing lokal setelah bea, pajak, dan margin distributor." }, "ask": { "en": "A price built at head office can land above the local shelf price.", "id": "Harga yang disusun di kantor pusat bisa jatuh di atas harga pasar lokal." } },
+        { "id": "e8", "area": "market", "text": { "en": "You know which registrations or certifications the product needs, who applies, and you have a time estimate from someone who has done it.", "id": "Anda mengetahui registrasi atau sertifikasi yang diperlukan produk, siapa yang mengajukan, dan memiliki perkiraan waktu dari pihak yang pernah mengurusnya." }, "ask": { "en": "Registration and certification can set the launch date. Confirm the requirements with the authority concerned or your adviser.", "id": "Registrasi dan sertifikasi dapat menentukan tanggal peluncuran. Pastikan persyaratannya kepada otoritas terkait atau penasihat Anda." } },
+        { "id": "e9", "area": "market", "text": { "en": "Product, packaging and messaging have been adapted for Indonesian customers and tested with some of them.", "id": "Produk, kemasan, dan pesan telah disesuaikan untuk pelanggan Indonesia dan diuji kepada sebagian dari mereka." }, "ask": { "en": "Translation is not localisation. Customers show the difference quickly.", "id": "Penerjemahan bukan lokalisasi. Pelanggan cepat menunjukkan perbedaannya." } },
+        { "id": "e10", "area": "people", "text": { "en": "One named person is accountable for Indonesia and spends real time in the country.", "id": "Satu orang yang jelas bertanggung jawab atas Indonesia dan benar-benar meluangkan waktu di negara ini." }, "ask": { "en": "Partners and customers respond to presence. An entry run from abroad by email slows down.", "id": "Mitra dan pelanggan merespons kehadiran. Masuk pasar yang dijalankan dari luar negeri lewat email akan melambat." } },
+        { "id": "e11", "area": "people", "text": { "en": "Head office has approved a budget and a timetable for the first 12 to 24 months, with decision points.", "id": "Kantor pusat telah menyetujui anggaran dan jadwal untuk 12 sampai 24 bulan pertama, dengan titik keputusan." }, "ask": { "en": "Entries stall when each next step needs a new approval.", "id": "Masuk pasar tersendat ketika setiap langkah berikutnya memerlukan persetujuan baru." } },
+        { "id": "e12", "area": "people", "text": { "en": "You have agreed what will be reported to the board, and what result would make you stop or change course.", "id": "Anda telah menyepakati apa yang dilaporkan kepada dewan, dan hasil seperti apa yang membuat Anda berhenti atau mengubah arah." }, "ask": { "en": "A stop rule agreed at the start is easier to use than one invented under pressure.", "id": "Aturan berhenti yang disepakati di awal lebih mudah dipakai daripada yang dibuat di bawah tekanan." } }
+      ],
+      "strings": {
+        "bands": {
+          "strong": { "en": "Ready to commit. The next test is the detail.", "id": "Siap berkomitmen. Uji berikutnya ada pada rinciannya." },
+          "gaps": { "en": "Ready in parts. Close the gaps before you commit capital.", "id": "Siap sebagian. Tutup celahnya sebelum menanamkan modal." },
+          "early": { "en": "Too early to commit. The first year would find the gaps for you.", "id": "Terlalu dini untuk berkomitmen. Tahun pertama akan menemukan celahnya untuk Anda." }
+        },
+        "areasTitle": { "en": "By area", "id": "Per bidang" },
+        "openTitle": { "en": "What the first year will test", "id": "Yang akan diuji pada tahun pertama" },
+        "openNone": { "en": "No open items. The next test is someone who knows the market reading the plan.", "id": "Tidak ada butir terbuka. Uji berikutnya adalah pembaca yang mengenal pasarnya." },
+        "expect": { "en": "Why it matters:", "id": "Mengapa penting:" },
+        "weakest": { "en": "Start with: {area}.", "id": "Mulai dari: {area}." },
+        "serviceLink": { "en": "The service for this:", "id": "Layanan untuk ini:" },
+        "orderTitle": { "en": "A sensible order of work", "id": "Urutan kerja yang wajar" },
+        "order": { "en": "The case first, then the partner, then the product and the price, then the people who will run it.", "id": "Kajian lebih dulu, lalu mitra, lalu produk dan harga, lalu tim yang akan menjalankannya." },
+        "notes": {
+          "subsidiary": { "en": "Setting up the company, its licences and its tax registration is work for your counsel and a corporate-services firm. This check does not cover it.", "id": "Pendirian perusahaan, perizinan, dan pendaftaran pajaknya merupakan pekerjaan penasihat hukum dan penyedia jasa korporasi. Cek ini tidak mencakupnya." },
+          "acquisition": { "en": "For an acquisition, legal, tax and financial due diligence is the work of your counsel and accountants. This check covers the commercial case only.", "id": "Untuk akuisisi, uji tuntas hukum, pajak, dan keuangan merupakan pekerjaan penasihat hukum dan akuntan Anda. Cek ini hanya mencakup sisi komersial." }
+        },
+        "summary": { "en": "Indonesia entry readiness check ({type}): {pct}% ({yes} of {total} answered yes). Start with: {area}. Open items: {open}.", "id": "Cek kesiapan masuk pasar Indonesia ({type}): {pct}% ({yes} dari {total} dijawab ya). Mulai dari: {area}. Butir terbuka: {open}." }
+      },
+      "caveat": {
+        "en": "A checklist of your own answers. It is not legal, tax or investment advice, and it does not assess whether your business may operate in Indonesia or on what terms.",
+        "id": "Daftar periksa atas jawaban Anda sendiri. Ini bukan nasihat hukum, pajak, atau investasi, dan tidak menilai apakah usaha Anda boleh beroperasi di Indonesia atau dengan syarat apa."
+      },
+      "cta": {
+        "title": { "en": "An entry assessment answers the open items with Indonesian evidence.", "id": "Penilaian masuk pasar menjawab butir terbuka dengan bukti dari Indonesia." },
+        "text": { "en": "A market and regulatory map, the ways of entering compared on one model, and a recommendation your board can act on.", "id": "Peta pasar dan regulasi, pilihan cara masuk yang dibandingkan dalam satu model, dan rekomendasi yang dapat ditindaklanjuti dewan Anda." }
+      }
+    }
+  ]
+}

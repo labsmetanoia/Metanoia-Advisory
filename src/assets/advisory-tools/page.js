@@ -66,7 +66,7 @@ function start(root, data) {
     if (!leadForm) return;
     leadForm.elements.tool.value = tool.tab;
     leadForm.elements.tool_result.value = summary;
-    if (leadForm.elements.topic) leadForm.elements.topic.value = tool.service;
+    if (leadForm.elements.topic) leadForm.elements.topic.value = tool.topic || tool.service;
     lead.querySelector("[data-at-summary]").textContent = summary;
   };
   const openLead = (tool, summary) => {
@@ -195,22 +195,26 @@ function start(root, data) {
     const d = diagnose(tool.questions, answers);
     if (!d.complete) {
       out.innerHTML = `<div class="at-progress"><p class="at-progress__n">${esc(fill(C.progress, { n: d.answered, total: d.total }))}</p><div class="at-progress__bar" aria-hidden="true"><i style="width:${((d.answered / d.total) * 100).toFixed(1)}%"></i></div><p class="at-out__empty">${esc(C.pending)}</p></div>`;
+      if (tool.areaLinks) { tool.topic = tool.service; if (tool.talk) tool.talk.href = tool.talk.href.replace(/topic=[^#&]*/, "topic=" + tool.service); }
       out.dataset.head = ""; out.classList.add("is-sticky"); return "";
     }
     const justDone = out.classList.contains("is-sticky");
     out.classList.remove("is-sticky");
     const yes = tool.questions.filter((q) => answers[q.id] === 2).length;
     const area = tool.areas[d.weakest.key];
+    // a tool whose areas belong to different services points to the service behind the weakest area
+    const link = tool.areaLinks && d.open.length ? tool.areaLinks[d.weakest.key] : null;
+    if (tool.areaLinks) { tool.topic = link ? link.key : tool.service; if (tool.talk) tool.talk.href = tool.talk.href.replace(/topic=[^#&]*/, "topic=" + tool.topic); }
     const byId = Object.fromEntries(tool.questions.map((q, i) => [q.id, { ...q, n: i + 1 }]));
     const tag = { 1: "partly", 0: "no" };
     const open = d.open.map((o) => { const q = byId[o.id]; return `<li class="at-open"><p class="at-open__q"><span class="at-open__tag at-open__tag--${tag[o.score]}">${esc(tool.answerLabels[tag[o.score]])}</span>${esc(q.text)}</p><p class="at-open__ask"><span>${esc(S.expect)}</span> ${esc(q.ask)}</p></li>`; }).join("");
-    const type = named(form, "raise_type");
+    const type = tool.select ? named(form, tool.select.name) : null;
     out.innerHTML = `<div class="at-score at-score--${d.band}"><p class="at-score__n">${d.pct}<span>%</span></p><div><p class="at-out__head">${esc(S.bands[d.band])}</p><p class="at-note">${esc(fill(C.scoreNote, { yes, total: d.total }))}</p></div></div>
       <p class="dc-sub">${esc(S.areasTitle)}</p><div class="at-areas">${d.areas.map((a) => `<div class="at-areas__row${a.key === d.weakest.key && a.pct < 100 ? " is-weak" : ""}"><p>${esc(tool.areas[a.key])}</p><div class="at-areas__bar" aria-hidden="true"><i style="width:${Math.max(2, a.pct)}%"></i></div><p class="at-areas__n">${a.pct}%</p></div>`).join("")}</div>
-      ${d.open.length ? `<p class="at-note at-note--strong">${esc(fill(S.weakest, { area }))}</p>` : ""}
+      ${d.open.length ? `<p class="at-note at-note--strong">${esc(fill(S.weakest, { area }))}</p>${link ? `<p class="at-note at-next">${esc(S.serviceLink)} <a href="${esc(link.url)}">${esc(link.title)}</a></p>` : ""}` : ""}
       <p class="dc-sub">${esc(S.openTitle)}</p>${d.open.length ? `<ol class="at-opens">${open}</ol>` : `<p class="at-note">${esc(S.openNone)}</p>`}
       ${S.order ? `<p class="dc-sub">${esc(S.orderTitle)}</p><p class="at-note">${esc(S.order)}</p>` : ""}
-      ${type && type.value === "listing" && S.listing ? `<p class="at-note at-note--box">${esc(S.listing)}</p>` : ""}`;
+      ${type && S.notes && S.notes[type.value] ? `<p class="at-note at-note--box">${esc(S.notes[type.value])}</p>` : ""}`;
     out.dataset.head = d.pct + "%. " + S.bands[d.band];
     if (justDone) out.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     const openText = d.open.map((o) => `${byId[o.id].n} (${tag[o.score]})`).join(", ") || "-";
@@ -221,7 +225,7 @@ function start(root, data) {
   const views = { viability: viabilityView, plan: planView };
   panels.forEach((panel) => {
     const tool = data.tools.find((t) => t.key === panel.dataset.tool); if (!tool) return;
-    tool.answerLabels = data.answers;
+    tool.answerLabels = data.answers; tool.areaLinks = (data.links || {})[tool.key] || null; tool.talk = panel.querySelector("[data-at-talk]");
     const form = panel.querySelector("[data-at-form]"), out = panel.querySelector("[data-at-out]"), send = panel.querySelector("[data-at-send]");
     const flag = panel.querySelector("[data-at-flag]"), flagText = flag ? flag.textContent : "", live = panel.querySelector("[data-at-live]");
     const view = tool.kind === "quiz" ? quizView : views[tool.key];

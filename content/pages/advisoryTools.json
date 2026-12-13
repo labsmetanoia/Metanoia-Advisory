@@ -297,7 +297,9 @@
         "weakest": { "en": "Start with: {area}.", "id": "Mulai dari: {area}." },
         "orderTitle": { "en": "A sensible order of work", "id": "Urutan kerja yang wajar" },
         "order": { "en": "Numbers first, then the story they support, then the documents, then the process.", "id": "Angka lebih dulu, lalu cerita yang didukungnya, lalu dokumen, lalu proses." },
-        "listing": { "en": "For a listing, the prospectus and the offering are the work of your underwriter and counsel. We help with the equity story and the materials around it.", "id": "Untuk pencatatan saham, prospektus dan penawaran merupakan pekerjaan penjamin emisi dan penasihat hukum Anda. Kami membantu equity story dan materi di sekitarnya." },
+        "notes": {
+          "listing": { "en": "For a listing, the prospectus and the offering are the work of your underwriter and counsel. We help with the equity story and the materials around it.", "id": "Untuk pencatatan saham, prospektus dan penawaran merupakan pekerjaan penjamin emisi dan penasihat hukum Anda. Kami membantu equity story dan materi di sekitarnya." }
+        },
         "summary": { "en": "Raise readiness check ({type}): {pct}% ({yes} of {total} answered yes). Start with: {area}. Open items: {open}.", "id": "Cek kesiapan penggalangan dana ({type}): {pct}% ({yes} dari {total} dijawab ya). Mulai dari: {area}. Butir terbuka: {open}." }
       },
       "caveat": {

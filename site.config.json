@@ -66,10 +66,11 @@
     "turnstileSiteKey": ""
   },
   "tools": {
-    "_comment": "deckCheck: the free in-browser deck check. 'preview' builds the page at its address but keeps it out of search engines, the sitemap and the site's own links, so it can be tried on real decks first. 'live' links it from the Deck Audit page and the footer. 'off' does not build it. headlineCheck: the free headline checker, same three modes. advisoryTools: the four decision tools inside the four-services section of the Advisory page; 'live' shows them, 'off' leaves the page as four service cards.",
+    "_comment": "deckCheck: the free in-browser deck check. 'preview' builds the page at its address but keeps it out of search engines, the sitemap and the site's own links, so it can be tried on real decks first. 'live' links it from the Deck Audit page and the footer. 'off' does not build it. headlineCheck: the free headline checker, same three modes. advisoryTools: the four decision tools inside the four-services section of the Advisory page; 'live' shows them, 'off' leaves the page as four service cards. marketEntryTools: the Indonesia entry readiness check inside the four-services section of the Market Entry page, same two modes.",
     "deckCheck": "live",
     "headlineCheck": "live",
     "disclosureCalendar": "preview",
-    "advisoryTools": "live"
+    "advisoryTools": "live",
+    "marketEntryTools": "live"
   }
 }

@@ -1,23 +1,27 @@
-{# Advisory decision tools: one short check per advisory service, inside the four-services section. Everything is
+{# Advisory decision tools: one short check per advisory service, inside the four-services section of a practice page. Everything is
    computed in the browser by /assets/advisory-tools/page.js from what the visitor types; nothing is sent unless they
    use the form at the foot. The block stays hidden until the script runs, so a visitor without JavaScript sees the
-   four services and nothing that does not work. expects `list` (the four services), `lang` #}
-{% set at = pages.advisoryTools %}{% set hasForm = site.forms.provider != "none" %}
-<div class="at" id="tools" data-at hidden>
+   four services and nothing that does not work. expects `toolset` (kicker, title, text, tools: advisoryTools.json or marketEntryTools.json), `list` (the practice's
+   services), `lang`. Shared strings (answers, send form, privacy line) always come from advisoryTools.json. A set with one tool
+   has no tabs. #}
+{% set at = pages.advisoryTools %}{% set ts = toolset or pages.advisoryTools %}{% set solo = ts.tools | length == 1 %}{% set leadKey = ts.formKey or "advisoryTool" %}{% set hasForm = site.forms.provider != "none" %}
+<div class="at{% if solo %} at--solo{% endif %}" id="tools" data-at hidden>
   <div class="at-head">
-    <span class="kicker kicker--rule">{{ at.kicker | L(lang) }}</span>
-    <h3 class="gold-em" id="at-title">{{ at.title | L(lang) | mdInline | safe }}</h3>
-    <p>{{ at.text | L(lang) }}</p>
+    <span class="kicker kicker--rule">{{ ts.kicker | L(lang) }}</span>
+    <h3 class="gold-em" id="at-title">{{ ts.title | L(lang) | mdInline | safe }}</h3>
+    <p>{{ ts.text | L(lang) }}</p>
   </div>
 
-  <div class="at-tabs" role="tablist" aria-label="{{ at.tabsLabel | L(lang) }}">
-    {% for tool in at.tools %}<button class="at-tab" type="button" role="tab" id="at-tab-{{ tool.key }}" aria-controls="tool-{{ tool.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-event="tool_open" data-location="advisory-tools" data-asset="{{ tool.key }}"><span class="at-tab__num" aria-hidden="true">{{ loop.index | pad2 }}</span><span class="at-tab__name">{{ tool.tab | L(lang) }}</span></button>{% endfor %}
+  {% if not solo %}
+  <div class="at-tabs" role="tablist" aria-label="{{ ts.tabsLabel | L(lang) }}">
+    {% for tool in ts.tools %}<button class="at-tab" type="button" role="tab" id="at-tab-{{ tool.key }}" aria-controls="tool-{{ tool.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %} data-event="tool_open" data-location="advisory-tools" data-asset="{{ tool.key }}"><span class="at-tab__num" aria-hidden="true">{{ loop.index | pad2 }}</span><span class="at-tab__name">{{ tool.tab | L(lang) }}</span></button>{% endfor %}
   </div>
+  {% endif %}
 
-  {% for tool in at.tools %}{% set svc = list | where("key", tool.service) | first %}
-  <div class="at-panel" role="tabpanel" id="tool-{{ tool.key }}" aria-labelledby="at-tab-{{ tool.key }}" data-tool="{{ tool.key }}" data-kind="{{ tool.kind }}" data-service="{{ tool.service }}" tabindex="-1"{% if not loop.first %} hidden{% endif %}>
+  {% for tool in ts.tools %}{% set svc = list | where("key", tool.service) | first %}
+  <div class="at-panel" {% if solo %}role="region" aria-label="{{ tool.tab | L(lang) }}"{% else %}role="tabpanel" aria-labelledby="at-tab-{{ tool.key }}"{% endif %} id="tool-{{ tool.key }}" data-tool="{{ tool.key }}" data-kind="{{ tool.kind }}" data-service="{{ tool.service }}" tabindex="-1"{% if not loop.first %} hidden{% endif %}>
     <div class="at-panel__head">
-      <p class="at-panel__svc"><span>{{ loop.index | pad2 }}</span>{% if svc %}<a href="{{ svc | serviceUrl(lang) }}">{{ svc.title | L(lang) }}</a>{% endif %}</p>
+      {% if not tool.areaServices %}<p class="at-panel__svc"><span>{{ loop.index | pad2 }}</span>{% if svc %}<a href="{{ svc | serviceUrl(lang) }}">{{ svc.title | L(lang) }}</a>{% endif %}</p>{% endif %}
       <h4>{{ tool.title | L(lang) }}</h4>
       <p>{{ tool.lede | L(lang) }}</p>
     </div>
@@ -61,7 +65,7 @@
     <div class="dc-cta at-cta">
       <div><h4>{{ tool.cta.title | L(lang) }}</h4><p>{{ tool.cta.text | L(lang) }}</p></div>
       <div class="dc-cta__actions">
-        <a class="btn btn--primary" href="{{ 'contact' | pageUrl(lang) }}?topic={{ tool.service }}#book" data-event="cta_click" data-location="advisory-tool-{{ tool.key }}"><span>{{ at.common.talk | L(lang) }}</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--primary" href="{{ 'contact' | pageUrl(lang) }}?topic={{ tool.service }}#book" data-at-talk data-event="cta_click" data-location="advisory-tool-{{ tool.key }}"><span>{{ at.common.talk | L(lang) }}</span><span class="btn__arrow" aria-hidden="true">→</span></a>
         {% if hasForm %}<button class="btn btn--secondary" type="button" data-at-send data-event="tool_send_open" data-location="advisory-tools" data-asset="{{ tool.key }}" disabled><span>{{ at.common.send | L(lang) }}</span></button>{% endif %}
       </div>
     </div>
@@ -78,7 +82,7 @@
       <p class="at-lead__summary" data-at-summary></p>
     </div>
     <div class="at-lead__card">
-      <form class="form form--compact" id="at-lead-form" {% set formKey = "advisoryTool" %}{% include "components/form-attrs.njk" %} data-form-type="advisory_tool" novalidate>
+      <form class="form form--compact" id="at-lead-form" {% set formKey = leadKey %}{% include "components/form-attrs.njk" %} data-form-type="{{ "market_entry_tool" if leadKey == "marketEntryTool" else "advisory_tool" }}" novalidate>
         <div class="form__row">
           <div class="field"><label for="at-name" class="visually-hidden">{{ ui | t(lang, "form.name") }}</label><input id="at-name" name="name" type="text" required autocomplete="name" placeholder="{{ ui | t(lang, 'form.name') }}"><span class="field__error" role="alert">{{ ui | t(lang, "form.errors.name") }}</span></div>
           <div class="field"><label for="at-company" class="visually-hidden">{{ ui | t(lang, "form.company") }}</label><input id="at-company" name="company" type="text" required autocomplete="organization" placeholder="{{ ui | t(lang, 'form.company') }}"><span class="field__error" role="alert">{{ ui | t(lang, "form.errors.company") }}</span></div>
@@ -90,7 +94,7 @@
         <div class="field"><label for="at-note" class="visually-hidden">{{ at.lead.note | L(lang) }}</label><textarea id="at-note" name="message" rows="3" placeholder="{{ at.lead.note | L(lang) }}"></textarea></div>
         <div class="field field--check"><input id="at-consent" name="consent" type="checkbox" required><label for="at-consent">{{ ui | t(lang, "form.consent") }}</label><span class="field__error" role="alert">{{ ui | t(lang, "form.errors.consent") }}</span></div>
         <input type="hidden" name="tool" value=""><input type="hidden" name="tool_result" value="">
-        {% set formKey = "advisoryTool" %}{% include "components/form-hidden.njk" %}
+        {% set formKey = leadKey %}{% include "components/form-hidden.njk" %}
         <div class="at-lead__actions"><button class="btn btn--primary" type="submit" data-label="{{ at.lead.submit | L(lang) }}" data-submitting="{{ ui | t(lang, 'form.submitting') }}">{{ at.lead.submit | L(lang) }}</button><button class="dc-link" type="button" data-at-lead-close>{{ at.lead.close | L(lang) }}</button></div>
         <p class="form__status" role="alert" data-generic="{{ ui | t(lang, 'form.errors.generic') }}"></p>
       </form>
@@ -101,5 +105,5 @@
 
   <p class="dc-drop__privacy at-privacy"><span aria-hidden="true">{% set icon = "shield" %}{% include "components/icon.njk" %}</span>{{ at.privacy | L(lang) }}</p>
 </div>
-<script type="application/json" id="at-data">{{ { common: at.common, answers: at.answers, tools: at.tools } | jsonFor(lang) | safe }}</script>
+<script type="application/json" id="at-data">{{ { common: at.common, answers: at.answers, tools: ts.tools, links: ts.tools | areaLinks(services, lang) } | jsonFor(lang) | safe }}</script>
 <script type="module" src="/assets/advisory-tools/page.js?v={{ assetVersion }}"></script>

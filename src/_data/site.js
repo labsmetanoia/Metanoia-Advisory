@@ -58,7 +58,7 @@ export default {
   // the firm's own profiles elsewhere (footer links; "sameAs" in the organisation's structured data)
   sameAs: [cfg.linkedin, cfg.instagram].filter(Boolean),
   portal: { enabled: Boolean(process.env.PORTAL === "1" || (cfg.portal && cfg.portal.enabled)) },
-  tools: { ...(cfg.tools || {}), deckCheck: process.env.DECK_CHECK || (cfg.tools && cfg.tools.deckCheck) || "off", headlineCheck: process.env.HEADLINE_CHECK || (cfg.tools && cfg.tools.headlineCheck) || "off", disclosureCalendar: process.env.DISCLOSURE_CALENDAR || (cfg.tools && cfg.tools.disclosureCalendar) || "off", advisoryTools: process.env.ADVISORY_TOOLS || (cfg.tools && cfg.tools.advisoryTools) || "off" },
+  tools: { ...(cfg.tools || {}), deckCheck: process.env.DECK_CHECK || (cfg.tools && cfg.tools.deckCheck) || "off", headlineCheck: process.env.HEADLINE_CHECK || (cfg.tools && cfg.tools.headlineCheck) || "off", disclosureCalendar: process.env.DISCLOSURE_CALENDAR || (cfg.tools && cfg.tools.disclosureCalendar) || "off", advisoryTools: process.env.ADVISORY_TOOLS || (cfg.tools && cfg.tools.advisoryTools) || "off", marketEntryTools: process.env.MARKET_ENTRY_TOOLS || (cfg.tools && cfg.tools.marketEntryTools) || "off" },
   baseUrl: cfg.domain ? cfg.domain.replace(/\/$/, "") : "",
   buildDate: new Date().toISOString(),
   practiceNames: {

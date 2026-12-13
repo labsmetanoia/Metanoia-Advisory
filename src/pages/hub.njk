@@ -26,9 +26,9 @@ pageKey: hub
     <div class="svc-grid stagger">{% for s in list %}{% set num = loop.index %}{% include "components/service-tile.njk" %}{% endfor %}</div>
     {% include "components/services-folder.njk" %}
     {% else %}<div class="svc4-head"><h2 id="services-title" class="gold-em">{{ hub.servicesTitle | L(lang) | mdInline | safe }}</h2><p>{{ hub.servicesText | L(lang) | mc(hub.servicesTextM | L(lang)) | safe }}</p></div>
-    {% set showTools = pr.key == "advisory" and site.tools.advisoryTools == "live" %}{% set toolFor = pages.advisoryTools.tools | keyBy("service") if showTools else false %}
+    {% set toolset = pages.advisoryTools if (pr.key == "advisory" and site.tools.advisoryTools == "live") else (pages.marketEntryTools if (pr.key == "marketEntry" and site.tools.marketEntryTools == "live") else false) %}{% set toolFor = toolset.tools | toolLinks if toolset else false %}
     <div class="svc4-grid stagger">{% for s in list %}{% set num = loop.index %}{% include "components/service-card.njk" %}{% endfor %}</div>
-    {% if showTools %}{% include "components/advisory-tools.njk" %}{% endif %}{% endif %}
+    {% if toolset %}{% include "components/advisory-tools.njk" %}{% endif %}{% endif %}
   </div>
 </section>
 

@@ -2451,6 +2451,9 @@ body.menu-open { overflow: hidden; }
 .at-tab[aria-selected="true"] .at-tab__num { color: var(--gold); }
 .at-panel { background: #fff; border: 1px solid var(--grey-3); border-top: 3px solid var(--ink); border-radius: 0 0 16px 16px; padding: var(--s-4); }
 .at-panel:focus { outline: none; }
+.at--solo .at-panel { border-radius: 16px; }
+.at-next a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.at-next a:hover { text-decoration-color: var(--ink); }
 .at-panel__head { max-width: 760px; margin-bottom: var(--s-4); }
 .at-panel__svc { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 12.5px; line-height: 18px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
 .at-panel__svc span { font-family: var(--font-display); font-size: 18px; letter-spacing: 0; color: #7A5B00; }

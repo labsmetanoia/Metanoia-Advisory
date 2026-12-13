@@ -1229,3 +1229,22 @@ Switch: `site.config.json` → `tools.advisoryTools` (`live` or `off`; `ADVISORY
 Checks: `scripts/check-advisory-tools.mjs` (part of `npm test`) tests the arithmetic against hand-worked cases, confirms that every break-even really brings the value to zero, that every string exists in both languages, that each tool is tied to an existing service, and that the built pages carry the block inside the four-services section. Checked in a browser at 1440 and 390 px in both languages: tabs by mouse, keyboard and link; editing, units and "Start again"; the send form's payload; no horizontal overflow, no script errors, and no findings from the automated accessibility check on any of the four panels.
 
 Measurement: Cloudflare Web Analytics counts page views only. The tabs, card links and buttons carry `data-event` attributes (`tool_open`, `tool_send_open`, `cta_click`), which are recorded only if GA4 or Plausible is switched on. Until then, the count of tool use is the number of "advisoryTool" messages received.
+
+## 82. Entry readiness check on the Market Entry page (13 December 2026)
+
+Built at the founder's instruction of 13 December, after the four Advisory tools (section 81): one check, "Is your Indonesia entry ready for a board decision?", inside the "Four services, one entry path" section of `/en/indonesia-market-entry/` and `/id/masuk-pasar-indonesia/`.
+
+How it differs from the Advisory tools:
+
+- **One check for four services.** Twelve statements in four areas, and each area belongs to one service (`areaServices` in `content/pages/marketEntryTools.json`): the entry case → market assessment; partner and site → partner search; product and go-to-market → localization; people on the ground → market representation. All four service cards link to the check, each labelled with its own area.
+- **The result points to a service.** "Start with" names the weakest area and links to the service behind it. The "Talk it through with us" button and the send form then carry that service as the topic. Until every statement is answered they carry the assessment service.
+- **No tabs.** A set with one tool renders as a single panel.
+- **Entry mode.** A select (not decided, own subsidiary, local partner or distributor, acquisition) goes into the result. Subsidiary and acquisition each add one line saying which work belongs to counsel, a corporate-services firm or accountants and is not covered.
+
+Wording rules specific to this check: it states no legal requirement, threshold, fee or timeline for Indonesia. Where a statement touches ownership, licensing, registration or contract terms, it asks whether the visitor has confirmed the point with counsel or the authority concerned. The caveat says the check does not assess whether a business may operate in Indonesia or on what terms. The automated check fails the build if the content gains phrases such as "minimum capital".
+
+What changed in the shared code: `components/advisory-tools.njk` now takes a `toolset` (set in `hub.njk` from the practice) and reads the shared strings (answers, send form, privacy line) from `advisoryTools.json`; two filters in `eleventy.config.js` (`toolLinks`, `areaLinks`) replace `keyBy`; in `page.js` the note under a result is looked up by the select's value (`strings.notes`), which the raise-readiness tool's listing note now uses too. The send form's name for this page is `marketEntryTool`.
+
+Switch: `site.config.json` → `tools.marketEntryTools` (`live` or `off`; `MARKET_ENTRY_TOOLS` overrides).
+
+Checks: `scripts/check-advisory-tools.mjs` now covers both content files and both pairs of pages. Checked in a browser at 1440 and 390 px in both languages: card links, scoring, the service pointer, the entry-mode notes, the send form's payload, "Start again", no horizontal overflow, no script errors, no accessibility findings; and the Advisory page's four tools rechecked after the shared code changed.

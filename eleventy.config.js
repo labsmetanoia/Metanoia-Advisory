@@ -87,7 +87,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("where", (arr, key, val) => (arr || []).filter((x) => x[key] === val));
   eleventyConfig.addFilter("whereIncludes", (arr, key, val) => (arr || []).filter((x) => Array.isArray(x[key]) && x[key].includes(val)));
   eleventyConfig.addFilter("find", (arr, key, val) => (arr || []).find((x) => x[key] === val));
-  eleventyConfig.addFilter("keyBy", (arr, key) => Object.fromEntries((arr || []).map((x) => [x[key], x])));
+  // Decision tools: which tool each service card links to, and (for a tool whose areas belong to different services)
+  // the service behind each area, so the result can point to it.
+  eleventyConfig.addFilter("toolLinks", (tools) => Object.fromEntries((tools || []).flatMap((t) => (t.areaServices ? Object.entries(t.areaServices).map(([area, svc]) => [svc, { key: t.key, tab: t.areas[area] }]) : [[t.service, { key: t.key, tab: t.tab }]]))));
+  eleventyConfig.addFilter("areaLinks", (tools, services, lang) => Object.fromEntries((tools || []).filter((t) => t.areaServices).map((t) => [t.key, Object.fromEntries(Object.entries(t.areaServices).map(([area, key]) => { const svc = (services || []).find((x) => x.key === key); return [area, svc ? { key, title: svc.title[lang], url: serviceUrl(svc, lang) } : null]; }))])));
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
   eleventyConfig.addFilter("initials", (name) => String(name || "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join(""));
   eleventyConfig.addFilter("readFile", (p) => readFileSync(p, "utf8"));

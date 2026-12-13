@@ -1,5 +1,5 @@
 // Checks the advisory decision tools: the arithmetic in src/assets/advisory-tools/calc.js against hand-worked cases,
-// the content file for both languages, and the built Advisory pages for the tool block and its links.
+// the content files for both languages (Advisory and Market Entry), and the built pages for the tool block and its links.
 // Run after a build: node scripts/check-advisory-tools.mjs
 import { readFileSync, existsSync } from "node:fs";
 import { cashFlows, npv, irr, payback, viability, diagnose, planGap, CONFIDENCE } from "../src/assets/advisory-tools/calc.js";
@@ -53,47 +53,62 @@ near(p.coverNominal, ((578.8125 + 240 - 500) / 300) * 100, 1e-9, "growth covered
 near(p.largestShare, 50, 1e-9, "share of the largest initiative");
 ok(CONFIDENCE.high === 0.8 && CONFIDENCE.medium === 0.5 && CONFIDENCE.low === 0.2, "confidence weights match the text shown to the visitor");
 
-/* ---- content: every string in both languages, each tool tied to an advisory service ---- */
-const content = JSON.parse(readFileSync("content/pages/advisoryTools.json", "utf8"));
-const missing = [];
-(function walk(node, path) {
-  if (Array.isArray(node)) return node.forEach((n, i) => walk(n, `${path}[${i}]`));
-  if (!node || typeof node !== "object") return;
-  if ("en" in node) { if (typeof node.en !== "string" || typeof node.id !== "string" || (!!node.en !== !!node.id)) missing.push(path); return; }
-  Object.entries(node).forEach(([k, n]) => walk(n, path ? `${path}.${k}` : k));
-})(content, "");
-ok(missing.length === 0, "strings missing a language: " + missing.join(", "));
-ok(content.tools.length === 4, "four tools");
-content.tools.forEach((t) => {
-  ok(existsSync(`content/services/${t.service}.json`), `${t.key}: service ${t.service} exists`);
-  ok(t.caveat && t.cta && t.strings && t.strings.summary, `${t.key}: caveat, call to action and summary present`);
-  if (t.kind === "quiz") { ok(t.questions.every((q) => t.areas[q.area] && q.text && q.ask), `${t.key}: every question has an area and a follow-up`); ok(new Set(t.questions.map((q) => q.id)).size === t.questions.length, `${t.key}: question ids are unique`); }
-});
-ok(/80%.*50%.*20%/.test(content.tools.find((t) => t.key === "plan").strings.weights.en), "plan tool states its weights");
-// the firm gives no investment advice and no valuation: the tools must say so and must not promise either
-const text = JSON.stringify(content).toLowerCase();
-ok(content.tools.every((t) => /not .*advice|bukan .*nasihat/i.test(t.caveat.en + t.caveat.id)), "every tool says it is not advice");
-["guarantee", "benchmark against", "industry average", "you should invest", "fair value"].forEach((w) => ok(!text.includes(w), `content avoids "${w}"`));
-
-/* ---- built pages ---- */
+/* ---- content: every string in both languages, each tool tied to services that exist ---- */
+const sets = [
+  { name: "advisoryTools", flag: "advisoryTools", count: 4, pages: [["en", "_site/en/advisory/index.html"], ["id", "_site/id/strategi-investasi/index.html"]] },
+  { name: "marketEntryTools", flag: "marketEntryTools", count: 1, pages: [["en", "_site/en/indonesia-market-entry/index.html"], ["id", "_site/id/masuk-pasar-indonesia/index.html"]] },
+];
 const site = JSON.parse(readFileSync("site.config.json", "utf8"));
-if (existsSync("_site") && site.tools.advisoryTools === "live") {
-  for (const [lang, file] of [["en", "_site/en/advisory/index.html"], ["id", "_site/id/strategi-investasi/index.html"]]) {
-    ok(existsSync(file), `${lang}: advisory page built`); if (!existsSync(file)) continue;
+const shared = JSON.parse(readFileSync("content/pages/advisoryTools.json", "utf8"));
+for (const set of sets) {
+  const content = JSON.parse(readFileSync(`content/pages/${set.name}.json`, "utf8"));
+  const missing = [];
+  (function walk(node, path) {
+    if (Array.isArray(node)) return node.forEach((n, i) => walk(n, `${path}[${i}]`));
+    if (!node || typeof node !== "object") return;
+    if ("en" in node) { if (typeof node.en !== "string" || typeof node.id !== "string" || (!!node.en !== !!node.id)) missing.push(path); return; }
+    Object.entries(node).forEach(([k, n]) => walk(n, path ? `${path}.${k}` : k));
+  })(content, "");
+  ok(missing.length === 0, `${set.name}: strings missing a language: ` + missing.join(", "));
+  ok(content.tools.length === set.count, `${set.name}: ${set.count} tool(s)`);
+  content.tools.forEach((t) => {
+    ok(existsSync(`content/services/${t.service}.json`), `${t.key}: service ${t.service} exists`);
+    ok(t.caveat && t.cta && t.strings && t.strings.summary, `${t.key}: caveat, call to action and summary present`);
+    if (t.kind === "quiz") {
+      ok(t.questions.every((q) => t.areas[q.area] && q.text && q.ask), `${t.key}: every question has an area and a follow-up`);
+      ok(new Set(t.questions.map((q) => q.id)).size === t.questions.length, `${t.key}: question ids are unique`);
+      ok(["strong", "gaps", "early"].every((b) => t.strings.bands[b]), `${t.key}: a reading for every band`);
+      if (t.select && t.strings.notes) ok(Object.keys(t.strings.notes).every((k) => t.select.options[k]), `${t.key}: every note belongs to an option`);
+    }
+    if (t.areaServices) ok(Object.keys(t.areas).every((a) => t.areaServices[a] && existsSync(`content/services/${t.areaServices[a]}.json`)), `${t.key}: every area belongs to a service that exists`);
+  });
+  // the firm gives no investment, legal or tax advice and no valuation: the tools must say so and must not promise either
+  const text = JSON.stringify(content).toLowerCase();
+  ok(content.tools.every((t) => /not .*advice|bukan .*nasihat/i.test(t.caveat.en + t.caveat.id)), `${set.name}: every tool says it is not advice`);
+  ["guarantee", "benchmark against", "industry average", "you should invest", "fair value", "minimum capital"].forEach((w) => ok(!text.includes(w), `${set.name}: content avoids "${w}"`));
+
+  /* ---- built pages ---- */
+  if (!existsSync("_site") || site.tools[set.flag] !== "live") continue;
+  for (const [lang, file] of set.pages) {
+    ok(existsSync(file), `${set.name} ${lang}: page built`); if (!existsSync(file)) continue;
     const html = readFileSync(file, "utf8");
     const section = html.slice(html.indexOf('aria-labelledby="services-title"'));
-    ok(section.indexOf("svc4-grid") < section.indexOf("data-at ") && section.indexOf("data-at ") < section.indexOf("</section>"), `${lang}: tools sit inside the four-services section, after the cards`);
+    ok(section.indexOf("svc4-grid") < section.indexOf("data-at ") && section.indexOf("data-at ") < section.indexOf("</section>"), `${set.name} ${lang}: tools sit inside the four-services section, after the cards`);
     content.tools.forEach((t) => {
-      ok(html.includes(`id="tool-${t.key}"`) && html.includes(`href="#tool-${t.key}"`), `${lang}: ${t.key} panel and its service-card link`);
-      ok(html.includes(`?topic=${t.service}#book`), `${lang}: ${t.key} links to the contact page with its service`);
-      ok(html.includes(t.title[lang].replace(/&/g, "&amp;").replace(/'/g, "&#39;")) || html.includes(t.title[lang]), `${lang}: ${t.key} title in the page language`);
+      const cards = t.areaServices ? Object.keys(t.areaServices).length : 1;
+      ok(html.includes(`id="tool-${t.key}"`) && (html.match(new RegExp(`href="#tool-${t.key}"`, "g")) || []).length === cards, `${set.name} ${lang}: ${t.key} panel and ${cards} service-card link(s)`);
+      ok(html.includes(`?topic=${t.service}#book`), `${set.name} ${lang}: ${t.key} links to the contact page with its service`);
+      ok(html.includes(t.title[lang]), `${set.name} ${lang}: ${t.key} title in the page language`);
     });
-    ok((html.match(/role="tab"/g) || []).length === 4 && (html.match(/role="tabpanel"/g) || []).length === 4, `${lang}: four tabs and four panels`);
-    ok(html.includes('id="at-data"') && html.includes("/assets/advisory-tools/page.js"), `${lang}: data block and script`);
-    ok(/<div class="at"[^>]* hidden>/.test(html), `${lang}: block stays hidden until the script runs`);
+    const tabs = (html.match(/role="tab"/g) || []).length;
+    ok(set.count === 1 ? tabs === 0 : tabs === set.count && (html.match(/role="tabpanel"/g) || []).length === set.count, `${set.name} ${lang}: tabs match the number of tools`);
+    ok(html.includes('id="at-data"') && html.includes("/assets/advisory-tools/page.js"), `${set.name} ${lang}: data block and script`);
+    ok(/<div class="at[^"]*"[^>]* hidden>/.test(html), `${set.name} ${lang}: block stays hidden until the script runs`);
+    ok(html.includes(shared.privacy[lang]), `${set.name} ${lang}: privacy line present`);
   }
-  ok(existsSync("_site/assets/advisory-tools/calc.js") && existsSync("_site/assets/advisory-tools/page.js"), "scripts copied to the site");
 }
+ok(/80%.*50%.*20%/.test(shared.tools.find((t) => t.key === "plan").strings.weights.en), "plan tool states its weights");
+ok(!existsSync("_site") || (existsSync("_site/assets/advisory-tools/calc.js") && existsSync("_site/assets/advisory-tools/page.js")), "scripts copied to the site");
 
 if (failed) { console.error(`check-advisory-tools: ${failed} failure(s)`); process.exit(1); }
 console.log("check-advisory-tools: arithmetic, content and pages pass");
