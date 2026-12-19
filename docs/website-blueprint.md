@@ -1267,3 +1267,14 @@ Nothing was added that makes a claim: no new figures, benchmarks or statements. 
 Files: `src/_includes/components/advisory-tools.njk` (rewritten; now included from `src/pages/hub.njk` after the content column, still inside the four-services section), `src/assets/advisory-tools/page.js` (stepper, scorecard, sheet; `calc.js` untouched), and the `at-*` block at the end of `main.css` (replaced).
 
 Checks: `npm test` and `scripts/check-a11y.mjs` on the four pages; in a browser at 1440 and 390 px, in both languages, by clicking, tapping and keyboard: every tool start to result, the rail, card links and deep links, the currency switch, "Start again", the stepper (auto-advance, arrow keys, Enter, ticks, Back), the service pointer on the entry check, the send form's payload for both form names, no element wider than the screen, no script errors, and no accessibility findings on any panel in any state.
+
+## 84. Mailbox live; forms deliver to it (19 December 2026)
+
+`hello@metanoiaadvisors.com` is now a working mailbox on Google Workspace (the owner's account; one user). The audit of November 2026 recorded that the address had no MX records and bounced; that no longer applies.
+
+- **DNS (in Cloudflare, added by the owner):** MX to `smtp.google.com`; SPF `v=spf1 include:_spf.google.com ~all`; DKIM at `google._domainkey`; DMARC at `_dmarc` with `p=none` and reports to the mailbox. The website records were not touched.
+- **Checked by the owner:** mail in both directions; SPF, DKIM and DMARC each pass on a message sent from the mailbox; 2-Step Verification is on.
+- **Forms:** the Web3Forms recipient was changed to the mailbox in the Web3Forms dashboard. The access key is the same, so `WEB3FORMS_KEY` and the site are unchanged. Real submissions were received from the contact form and, for the first time, from the two tool forms (`advisoryTool`, `marketEntryTool`); a reply goes to the enquirer's address.
+- **One wording fix:** the English summaries sent with the project viability and plan-and-target results read "1 years" when a value was 1. They now read "operating years: 10, years before first revenue: 1" and "years to reach it: 3" (`content/pages/advisoryTools.json`). Indonesian was already correct.
+
+Open for the owner: the privacy policy's "Who processes it" paragraph does not name the email host; DMARC stays at `p=none` until a few weeks of reports show only the firm's own mail; the bare domain answers alongside `www` (each page names the `www` address as canonical), so a redirect is a tidy-up, not a fault.
