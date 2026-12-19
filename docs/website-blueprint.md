@@ -1277,4 +1277,6 @@ Checks: `npm test` and `scripts/check-a11y.mjs` on the four pages; in a browser 
 - **Forms:** the Web3Forms recipient was changed to the mailbox in the Web3Forms dashboard. The access key is the same, so `WEB3FORMS_KEY` and the site are unchanged. Real submissions were received from the contact form and, for the first time, from the two tool forms (`advisoryTool`, `marketEntryTool`); a reply goes to the enquirer's address.
 - **One wording fix:** the English summaries sent with the project viability and plan-and-target results read "1 years" when a value was 1. They now read "operating years: 10, years before first revenue: 1" and "years to reach it: 3" (`content/pages/advisoryTools.json`). Indonesian was already correct.
 
-Open for the owner: the privacy policy's "Who processes it" paragraph does not name the email host; DMARC stays at `p=none` until a few weeks of reports show only the firm's own mail; the bare domain answers alongside `www` (each page names the `www` address as canonical), so a redirect is a tidy-up, not a fault.
+The privacy policy's "Who processes it" paragraph now names Google Workspace as the business email where enquiries are received, in both languages, and its date is 19 December 2026 (the owner asked for this; the legal pages remain drafts pending counsel).
+
+Open for the owner: DMARC stays at `p=none` until a few weeks of reports show only the firm's own mail; the bare domain answers alongside `www` (each page names the `www` address as canonical), so a redirect is a tidy-up, not a fault.
