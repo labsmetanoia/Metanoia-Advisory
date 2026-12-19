@@ -1280,3 +1280,15 @@ Checks: `npm test` and `scripts/check-a11y.mjs` on the four pages; in a browser 
 The privacy policy's "Who processes it" paragraph now names Google Workspace as the business email where enquiries are received, in both languages, and its date is 19 December 2026 (the owner asked for this; the legal pages remain drafts pending counsel).
 
 Open for the owner: DMARC stays at `p=none` until a few weeks of reports show only the firm's own mail; the bare domain answers alongside `www` (each page names the `www` address as canonical), so a redirect is a tidy-up, not a fault.
+
+## 85. Legal entity name shown (19 December 2026)
+
+The firm was registered on 19 December 2026 and the owner asked for the legal name to appear on the site. The brand stays "Metanoia Advisory" everywhere else.
+
+- `site.config.json`: `legalName` is `PT Metanoia Advisory Indonesia`. The footer's © line on every page now carries it (the template already preferred `legalName` over `name`).
+- Privacy policy, "Who we are", both languages: the site is operated by PT Metanoia Advisory Indonesia, trading as Metanoia Advisory.
+- Terms of use, "Intellectual property", both languages: content belongs to PT Metanoia Advisory Indonesia, which operates the site as Metanoia Advisory. Updated date 19 December 2026.
+- Organisation structured data (`components/org-ld.njk`): `legalName` added; `name` is unchanged.
+- The conflicts and confidentiality page names no entity in its text and was left as it is; it shows the legal name in its footer.
+
+No registration number, tax number or address was added. The legal pages remain drafts pending counsel.

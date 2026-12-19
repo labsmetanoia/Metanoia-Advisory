@@ -1,7 +1,7 @@
 {
   "_comment": "Firm-owned configuration. Fill these before launch. Empty values hide the related element and print a build warning. Never commit secrets here; everything in this file is public in the built site.",
   "name": "Metanoia Advisory",
-  "legalName": "",
+  "legalName": "PT Metanoia Advisory Indonesia",
   "domain": "https://www.metanoiaadvisors.com",
   "defaultLang": "id",
   "route": "journal",
