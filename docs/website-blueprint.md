@@ -1316,3 +1316,7 @@ The owner decided the same day to keep the website's original wordmark and to re
 - The credentials PDFs were restored at first and then, on the owner's decision the same day, regenerated with the new logo: they are a business document that happens to be downloaded from the site. `scripts/credentials-pdf.mjs` reads the logo from `assets-src/brand/`, which is not published.
 
 Kept from section 86, because they are business documents produced outside the site: the proposal (`proposals/doc.js`) and the benchmark report (`audit/benchmark.js`) carry the new logo from `tools/magic-layers/app/js/audit/logo.js`. That module is no longer copied to the public site. The logo files themselves live outside the repository, in the owner's logo pack.
+
+## 88. LinkedIn page linked (20 December 2026)
+
+The owner created the firm's LinkedIn page. `site.config.json`: `linkedin` is `https://www.linkedin.com/company/metanoia-advisory-id/`. Every page's footer now shows a LinkedIn link, and the organisation structured data lists the page under `sameAs`. LinkedIn refuses automated requests, so the address was not machine-checked; the owner supplied it.
