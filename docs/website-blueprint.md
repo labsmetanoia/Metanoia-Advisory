@@ -1312,6 +1312,7 @@ The owner decided the same day to keep the website's original wordmark and to re
 
 - Header, footer, language chooser and 404 page: the text wordmark again ("Metanoia", gold bar, ADVISORY; stacked with gold rules in the footer). The `.brand-logo` CSS and `src/assets/img/brand/` are removed; the Cormorant preload is back.
 - Icons, manifest, share images and the organisation `logo` in structured data: the earlier files and values. `scripts/og-images.mjs` draws the wordmark and the favicon fallbacks as before.
-- The credentials PDFs and the deck check's report (`audit/report.js`, which the public deck check runs) carry the wordmark again, since both are served by the site.
+- The deck check's report (`audit/report.js`, which the public deck check runs) carries the wordmark again, since the site produces it.
+- The credentials PDFs were restored at first and then, on the owner's decision the same day, regenerated with the new logo: they are a business document that happens to be downloaded from the site. `scripts/credentials-pdf.mjs` reads the logo from `assets-src/brand/`, which is not published.
 
 Kept from section 86, because they are business documents produced outside the site: the proposal (`proposals/doc.js`) and the benchmark report (`audit/benchmark.js`) carry the new logo from `tools/magic-layers/app/js/audit/logo.js`. That module is no longer copied to the public site. The logo files themselves live outside the repository, in the owner's logo pack.
