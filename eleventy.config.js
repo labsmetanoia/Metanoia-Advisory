@@ -29,7 +29,7 @@ export default function (eleventyConfig) {
   if (process.env.SITE_PREVIEW === "1") eleventyConfig.addPassthroughCopy({ "preview-assets": "assets" });
   // The in-browser deck check runs the Deck Auditor's own modules (tools/magic-layers) in the visitor's browser.
   // They expect their libraries at /vendor/…, the same paths the desktop tool serves.
-  for (const f of ["pptx", "pdfdeck", "numbers", "checks", "id", "report", "titles"]) eleventyConfig.addPassthroughCopy({ [`tools/magic-layers/app/js/audit/${f}.js`]: `assets/deck-check/audit/${f}.js` });
+  for (const f of ["pptx", "pdfdeck", "numbers", "checks", "id", "report", "titles", "logo"]) eleventyConfig.addPassthroughCopy({ [`tools/magic-layers/app/js/audit/${f}.js`]: `assets/deck-check/audit/${f}.js` });
   eleventyConfig.addPassthroughCopy({ "tools/magic-layers/app/sample/audit-sample.pptx": "assets/deck-check/sample-deck.pptx" });
   eleventyConfig.addPassthroughCopy({ "tools/magic-layers/app/js/proposals/brief.js": "assets/brief/brief-code.js" });
   // The content editor at /admin/ (Sveltia CMS), served from this site rather than a CDN

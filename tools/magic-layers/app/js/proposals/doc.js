@@ -4,6 +4,7 @@
 import { offerByKey } from "./offers.js";
 import { standardTerms } from "./terms.js";
 import { money, moneyWords } from "./words.js";
+import { LOGO } from "../audit/logo.js";
 
 const B = (en, id) => ({ en, id });
 const copy = (v) => JSON.parse(JSON.stringify(v ?? null));
@@ -188,7 +189,7 @@ function blockHtml(b) {
 }
 function coverHtml(c, c2) {
   const meta = (c2 ? c.meta.map((m, i) => [`${m[0]} / ${c2.meta[i] ? c2.meta[i][0] : ""}`, m[1] === (c2.meta[i] || [])[1] ? m[1] : `${m[1]} / ${(c2.meta[i] || [])[1] || ""}`]) : c.meta);
-  return `<div class="cover"><div class="brand">Metanoia<i></i><b>Advisory</b></div><div class="k">${esc(c.kicker)}${c2 ? ` · ${esc(c2.kicker)}` : ""}</div><h1>${esc(c.title)}</h1>${c2 ? `<p class="h1b">${esc(c2.title)}</p>` : ""}
+  return `<div class="cover"><div class="brand">${LOGO}</div><div class="k">${esc(c.kicker)}${c2 ? ` · ${esc(c2.kicker)}` : ""}</div><h1>${esc(c.title)}</h1>${c2 ? `<p class="h1b">${esc(c2.title)}</p>` : ""}
 <table class="meta">${meta.map((m) => `<tr><th>${esc(m[0])}</th><td>${esc(m[1])}</td></tr>`).join("")}</table>${c.draft ? `<p class="draft">${esc(c.draft)}${c2 ? `<br>${esc(c2.draft)}` : ""}</p>` : ""}</div>`;
 }
 function signHtml(g, g2) {
@@ -211,7 +212,7 @@ export function proposalHtml(p, s) {
   const firm = s.legalName || s.tradingName, draft = termsReviewed(p, s) ? "" : ` · ${b ? "DRAF / DRAFT" : p.mode === "id" ? "DRAF" : "DRAFT"}`;
   return `<!doctype html><html lang="${langs[0]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(p.ref || "Proposal")} ${esc(a[0].title)}</title><style>
 @page{size:A4;margin:18mm 16mm 20mm}*{box-sizing:border-box}body{font:12.5px/1.55 Inter,"Segoe UI",Arial,sans-serif;color:#111;max-width:820px;margin:0 auto;padding:36px 28px;background:#fff}
-.cover{padding:4px 0 22px;border-bottom:2px solid #C09200;margin-bottom:18px}.brand{font:600 21px "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em}.brand i{display:inline-block;width:1.5px;height:14px;background:#C09200;margin:0 9px -1px}.brand b{font:600 7.5px Manrope,Inter,Arial,sans-serif;letter-spacing:.42em;text-transform:uppercase;vertical-align:3px}
+.cover{padding:4px 0 22px;border-bottom:2px solid #C09200;margin-bottom:18px}.brand{line-height:0}.brand svg{display:block;height:26px;width:auto}
 .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7A5B00;font-weight:600;margin-top:28px}h1{font:600 28px/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:8px 0 4px}.h1b{font:500 17px/1.3 Fraunces,Georgia,serif;color:#55524C;margin:0 0 12px}
 .keep{break-inside:avoid}.meta{border-collapse:collapse;margin-top:12px;width:auto}.meta th,.meta td{border:0}.meta th{font:600 10.5px Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6B6862;text-align:left;padding:3px 18px 3px 0;vertical-align:top;white-space:nowrap}.meta td{padding:3px 0;font-size:13px}
 .draft{margin:14px 0 0;padding:8px 11px;background:#FBEDE9;border-left:3px solid #B3402F;color:#5C1F15;font-size:11.5px}

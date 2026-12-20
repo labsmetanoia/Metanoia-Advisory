@@ -1,4 +1,5 @@
 // Deck Auditor — the benchmark: many published decks audited one by one, then counted together. Only aggregate
+import { LOGO } from "./logo.js";
 // figures leave this module; no deck, company name or slide text is written into the report. Each deck is kept as a
 // row of numbers (its metrics), so a study can grow over several sessions without holding the decks in memory.
 
@@ -106,7 +107,7 @@ export function benchmarkHtml(agg, meta = {}, lang = "en") {
   const meta2 = [[t.decks, t.formats(agg)], [t.period, meta.period], [t.by, meta.author], [t.date, date]].filter((r) => r[1]);
   return `<!doctype html><html lang="${lang === "id" ? "id" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(meta.title || t.kicker)}</title><style>
 @page{size:A4;margin:17mm 16mm}*{box-sizing:border-box}body{font:13.5px/1.55 Inter,"Segoe UI",system-ui,sans-serif;color:#111;max-width:820px;margin:0 auto;padding:40px 28px;background:#FAF8F4}
-.cover{padding:8px 0 24px;border-bottom:2px solid #C09200;margin-bottom:22px}.brand{font:600 22px "Cormorant Garamond",Georgia,serif}.brand i{display:inline-block;width:1.5px;height:15px;background:#C09200;margin:0 9px -1px}.brand b{font:600 8px Manrope,Inter,sans-serif;letter-spacing:.42em;text-transform:uppercase;vertical-align:3px}
+.cover{padding:8px 0 24px;border-bottom:2px solid #C09200;margin-bottom:22px}.brand{line-height:0}.brand svg{display:block;height:27px;width:auto}
 .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7A5B00;font-weight:600;margin-top:32px}h1{font:600 34px/1.12 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:8px 0 16px}
 .meta{border-collapse:collapse}.meta th{font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B6862;text-align:left;padding:3px 22px 3px 0;white-space:nowrap}.meta td{padding:3px 0;font-size:14px}
 h2{font:600 21px Fraunces,Georgia,serif;margin:32px 0 6px;padding-bottom:8px;border-bottom:1px solid #E3DED3;break-after:avoid}.lead{color:#44423E;margin:8px 0 14px}p.prose{font-size:15px;line-height:1.6;white-space:pre-line;margin:8px 0}
@@ -115,7 +116,7 @@ h2{font:600 21px Fraunces,Georgia,serif;margin:32px 0 6px;padding-bottom:8px;bor
 .track{height:12px;background:#EEE7DA;border-radius:0 4px 4px 0}.track i{display:block;height:100%;background:#A07C00;border-radius:0 4px 4px 0}.val{font-weight:700;font-size:14px;text-align:right}.val small{display:block;font-weight:500;font-size:11.5px;color:#6B6862}
 table.p{border-collapse:collapse;width:100%;background:#fff;border:1px solid #E3DED3}table.p td{padding:7px 10px;border-bottom:1px solid #EEE7DA}table.p td:last-child{text-align:right;font-weight:600}
 footer{margin-top:36px;color:#6B6862;font-size:11.5px;border-top:1px solid #E3DED3;padding-top:12px}@media print{body{background:#fff;padding:0;max-width:none}}@media (max-width:640px){.tiles{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr 70px}.track{grid-column:1/-1;grid-row:2}}</style></head><body>
-<div class="cover"><div class="brand">Metanoia<i></i><b>Advisory</b></div><div class="k">${t.kicker}</div><h1>${esc(meta.title || "")}</h1><table class="meta">${meta2.map((r) => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</table></div>
+<div class="cover"><div class="brand">${LOGO}</div><div class="k">${t.kicker}</div><h1>${esc(meta.title || "")}</h1><table class="meta">${meta2.map((r) => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</table></div>
 <section><h2 style="margin-top:0">${t.headline}</h2><div class="tiles">${tiles}</div></section>
 ${(meta.commentary || "").trim() ? `<section><h2>${t.reading}</h2><p class="prose">${esc(meta.commentary.trim())}</p></section>` : ""}
 ${(meta.selection || "").trim() ? `<section><h2>${t.chosen}</h2><p class="prose">${esc(meta.selection.trim())}</p></section>` : ""}

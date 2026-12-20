@@ -1292,3 +1292,16 @@ The firm was registered on 19 December 2026 and the owner asked for the legal na
 - The conflicts and confidentiality page names no entity in its text and was left as it is; it shows the legal name in its footer.
 
 No registration number, tax number or address was added. The legal pages remain drafts pending counsel.
+
+## 86. The founder's logo, applied across the site (20 December 2026)
+
+The owner settled on their own logo (a folded-ribbon M above METANOIA in a wide sans, ADVISORY between two gold rules) and asked for it to be finalised and applied everywhere without design changes. The picture was rebuilt as vector artwork: the M traced edge by edge with its fold shading, METANOIA redrawn letter by letter, ADVISORY set in Archivo (open licence) at the measured positions, all lettering converted to shapes. The only adjustments are technical: straight edges, the three parts centred on one axis, equal rule lengths. Logo colours are sampled from the picture (black `#000000`, cream `#FBF2E9`, gold `#DCA027`) and belong to the logo only; the site's own palette is unchanged.
+
+- `src/assets/img/brand/`: `logo-horizontal.svg`, `logo-stacked.svg`, `logo-mark.svg` (black and gold, for light grounds) and the `-light` versions (cream and gold, for dark grounds). These are generated files; do not edit, recolour or re-set them in CSS.
+- Header, language chooser and 404 page: the horizontal logo as an image (`.brand-logo`), 27 to 32 px tall. Footer: the stacked logo, 112 to 132 px tall. The text wordmark (`.wordmark`, Cormorant Garamond and Manrope) is no longer used in any template; its CSS is left in place, and the Cormorant preload was removed from `base.njk`.
+- Icons (`src/root`): `favicon.svg`, `favicon.ico` (16, 32, 48), `favicon-32.png`, `apple-touch-icon.png`, and new `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, listed in `site.webmanifest`. All are the M on black. `scripts/og-images.mjs` no longer redraws the icons.
+- Share images (`src/assets/img/og/`): regenerated with the horizontal logo in place of the text wordmark.
+- Organisation structured data: `logo` now points to `/icon-512.png`.
+- Documents: the deck report, the benchmark report and the proposal carry the logo inline (`tools/magic-layers/app/js/audit/logo.js`, also copied to the public deck check); the credentials PDFs were regenerated with it. The internal tool's own toolbar still shows the old text lockup.
+
+The Hero section and the AI band images were not touched. No trademark search has been made for the logo.
