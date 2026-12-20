@@ -8,7 +8,7 @@ layout: false
 <script>(function(){var m=location.pathname.match(/^\/(id|en)\//);if(m){document.documentElement.lang=m[1];document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-l]").forEach(function(el){el.hidden=el.getAttribute("data-l")!==m[1];});});}})();</script></head>
 <body>
 <main class="wrap" style="padding-top:96px">
-  <p class="brand-logo brand-logo--page"><a href="/"><img src="/assets/img/brand/logo-horizontal.svg" alt="Metanoia Advisory" width="291" height="35"></a></p>
+  <p class="wordmark" style="font-size:28px"><a class="link-ink" href="/">Metanoia<span class="wordmark__sub">Advisory</span></a></p>
   {% for l in langs %}
   <section data-l="{{ l }}" lang="{{ l }}" style="margin-top:48px">
     <h1>{{ ui | t(l, "notFound.title") }}</h1>

@@ -1305,3 +1305,13 @@ The owner settled on their own logo (a folded-ribbon M above METANOIA in a wide 
 - Documents: the deck report, the benchmark report and the proposal carry the logo inline (`tools/magic-layers/app/js/audit/logo.js`, also copied to the public deck check); the credentials PDFs were regenerated with it. The internal tool's own toolbar still shows the old text lockup.
 
 The Hero section and the AI band images were not touched. No trademark search has been made for the logo.
+
+## 87. Website logo restored; the new logo is for use outside the site (20 December 2026)
+
+The owner decided the same day to keep the website's original wordmark and to reserve the new logo (section 86) for social media, presentations, business documents and other marketing material. Everything the website serves was restored from history to its state before section 86, byte for byte:
+
+- Header, footer, language chooser and 404 page: the text wordmark again ("Metanoia", gold bar, ADVISORY; stacked with gold rules in the footer). The `.brand-logo` CSS and `src/assets/img/brand/` are removed; the Cormorant preload is back.
+- Icons, manifest, share images and the organisation `logo` in structured data: the earlier files and values. `scripts/og-images.mjs` draws the wordmark and the favicon fallbacks as before.
+- The credentials PDFs and the deck check's report (`audit/report.js`, which the public deck check runs) carry the wordmark again, since both are served by the site.
+
+Kept from section 86, because they are business documents produced outside the site: the proposal (`proposals/doc.js`) and the benchmark report (`audit/benchmark.js`) carry the new logo from `tools/magic-layers/app/js/audit/logo.js`. That module is no longer copied to the public site. The logo files themselves live outside the repository, in the owner's logo pack.

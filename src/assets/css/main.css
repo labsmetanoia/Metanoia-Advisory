@@ -1677,15 +1677,6 @@ body.menu-open { overflow: hidden; }
 .wordmark__bar { display: inline-block; flex: none; width: 1.5px; height: .72em; background: var(--gold-dark); margin: 0 .38em 0 .34em; }
 .wordmark__sub { font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 600; font-size: .34em; letter-spacing: .42em; text-transform: uppercase; color: var(--ink); line-height: 1; margin-right: -.42em; position: relative; top: .04em; }
 @media (min-width: 1024px) { .wordmark { font-size: 30px; } }
-/* Brand logo (Dec 2026): the founder's logo as vector files (src/assets/img/brand). It replaces the text wordmark in the
-   header, the footer, the language chooser and the 404 page. The file is never recoloured, stretched or re-set in CSS. */
-.brand-logo { display: inline-flex; align-items: center; flex: none; margin: 0; line-height: 0; }
-.brand-logo a { display: inline-flex; }
-.brand-logo img { display: block; width: auto; height: 27px; }
-@media (min-width: 400px) { .brand-logo img { height: 30px; } }
-@media (min-width: 1024px) { .brand-logo img { height: 32px; } }
-.brand-logo--stack img, .footer .brand-logo--stack img { height: 132px; }
-@media (max-width: 767.98px) { .brand-logo--stack img, .footer .brand-logo--stack img { height: 112px; } }
 /* Stacked lockup (footer): ADVISORY sits under the wordmark between two gold rules. */
 .wordmark--stack { flex-direction: column; align-items: center; gap: .34em; }
 .footer .wordmark--footer { font-size: 44px; line-height: 1; }
