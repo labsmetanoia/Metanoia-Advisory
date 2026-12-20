@@ -1320,3 +1320,14 @@ Kept from section 86, because they are business documents produced outside the s
 ## 88. LinkedIn page linked (20 December 2026)
 
 The owner created the firm's LinkedIn page. `site.config.json`: `linkedin` is `https://www.linkedin.com/company/metanoia-advisory-id/`. Every page's footer now shows a LinkedIn link, and the organisation structured data lists the page under `sameAs`. LinkedIn refuses automated requests, so the address was not machine-checked; the owner supplied it.
+
+## 89. Favicon and app icons use the new logo's M (20 December 2026)
+
+The owner asked for the small icon in browser tabs and search results to be the M of the new logo, while the page header and footer keep the site's text wordmark (section 87).
+
+- `src/root`: `favicon.svg`, `favicon.ico` (16, 32, 48), `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` are the cream M on black; `site.webmanifest` lists the three app icons.
+- Page head: a 192 px icon link was added beside the SVG and 32 px ones, since Google asks for a square icon larger than 48 px. The icon addresses are unchanged, which Google also asks for.
+- Organisation structured data: `logo` points to `/icon-512.png`.
+- `scripts/og-images.mjs` no longer redraws the icons from the SVG. Share images still show the text wordmark.
+
+Search engines replace the icon on their own schedule after they next crawl the home page; that can take days or weeks.

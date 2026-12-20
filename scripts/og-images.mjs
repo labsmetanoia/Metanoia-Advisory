@@ -43,16 +43,5 @@ for (const [key, [kicker, line]] of Object.entries(types)) {
 await browser.close();
 console.log("OG images written to src/assets/img/og/");
 
-// Favicon PNG fallbacks from the SVG monogram.
-{
-  const b = await chromium.launch();
-  const svg = readFileSync("src/root/favicon.svg", "utf8");
-  for (const [size, name] of [[32, "src/root/favicon-32.png"], [180, "src/root/apple-touch-icon.png"]]) {
-    const p = await b.newPage({ viewport: { width: size, height: size } });
-    await p.setContent(`<html><body style="margin:0;background:transparent">${svg.replace("<svg ", `<svg width="${size}" height="${size}" `)}</body></html>`);
-    writeFileSync(name, await p.screenshot({ type: "png", omitBackground: true }));
-    await p.close();
-  }
-  await b.close();
-  console.log("Favicons written.");
-}
+// Favicons and app icons are not drawn here: they are the M of the firm logo, exported from the logo artwork and kept
+// as files in src/root (favicon.svg, favicon.ico, favicon-32.png, apple-touch-icon.png, icon-192/512, icon-maskable-512).
